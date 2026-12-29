@@ -135,7 +135,7 @@ else
 fi
 
 if ! [ -d "$OUT_DIR/share/python" ]; then
-  eval $(curl -sSf "sh.davidalsh.com/python.sh" | sh -s -- --version=3.13 --out-dir="$OUT_DIR/share/python")
+  eval $(curl -sSf "https://alshlabs.github.io/mirrors/python.sh" | sh -s -- --version=3.13 --out-dir="$OUT_DIR/share/python")
 
   python -m pip install --upgrade pip 1>&2
   python -m pip install --upgrade wheel 1>&2
@@ -242,7 +242,7 @@ if [ "$OS" = "windows" ]; then
 
   # Create a shortcut for Windows
   echo "\$powershell -File .\\bin\\comfyui.ps1" >> $OUT_DIR/ComfyUI.bat
-  curl -o $OUT_DIR/share/icon.ico https://sh.davidalsh.com/assets/comfyui.ico
+  curl -o $OUT_DIR/share/icon.ico https://alshlabs.github.io/mirrors/assets/comfyui.ico
 else
   # Create a shell script for unix
   rm -rf $COMFYUI_BIN
@@ -358,13 +358,13 @@ if [ "$CADDY" = "true" ]; then
     chmod +x "${OUT_DIR}/bin/caddy"
 
     if ! [ "$CADDY_SSL_KEY" = "" ]; then
-      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://sh.davidalsh.com/assets/comfyui.ssl-caddyfile"
+      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://alshlabs.github.io/mirrors/assets/comfyui.ssl-caddyfile"
       CADDY_SSL_CERT=$(echo "$CADDY_SSL_CERT" | sed 's/\//\\\//g')
       CADDY_SSL_KEY=$(echo "$CADDY_SSL_KEY" | sed 's/\//\\\//g')
       sed -i "s/path_to_cert/$CADDY_SSL_CERT/g" "${OUT_DIR}/share/Caddyfile"
       sed -i "s/path_to_key/$CADDY_SSL_KEY/g" "${OUT_DIR}/share/Caddyfile"
     else
-      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://sh.davidalsh.com/assets/comfyui.caddyfile"
+      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://alshlabs.github.io/mirrors/assets/comfyui.caddyfile"
     fi
 
     echo "[Unit]" >> $UNIT
@@ -408,13 +408,13 @@ if [ "$CADDY" = "true" ]; then
     chmod +x "${OUT_DIR}/bin/caddy"
 
     if ! [ "$CADDY_SSL_KEY" = "" ]; then
-      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://sh.davidalsh.com/assets/comfyui.ssl-caddyfile"
+      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://alshlabs.github.io/mirrors/assets/comfyui.ssl-caddyfile"
       CADDY_SSL_CERT=$(echo "$CADDY_SSL_CERT" | sed 's/\//\\\//g')
       CADDY_SSL_KEY=$(echo "$CADDY_SSL_KEY" | sed 's/\//\\\//g')
       sed -i "s/path_to_cert/$CADDY_SSL_CERT/g" "${OUT_DIR}/share/Caddyfile"
       sed -i "s/path_to_key/$CADDY_SSL_KEY/g" "${OUT_DIR}/share/Caddyfile"
     else
-      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://sh.davidalsh.com/assets/comfyui.caddyfile"
+      curl --progress-bar -L -o "${OUT_DIR}/share/Caddyfile" "https://alshlabs.github.io/mirrors/assets/comfyui.caddyfile"
     fi
   fi
 fi

@@ -6,7 +6,7 @@ NAME="uutils"
 # Default to current latest
 VERSION="$UUTILS_VERSION"
 if [ "$VERSION" = "" ]; then
-  VERSION=$(curl -s https://sh.davidalsh.com/versions/$NAME/latest)
+  VERSION=$(curl -s https://alshlabs.github.io/mirrors/versions/$NAME/latest)
 fi
 
 if [ "$VERSION" = "" ]; then

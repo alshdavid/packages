@@ -1,6 +1,6 @@
 # Package Mirrors & Install Scripts
 
-### [https://sh.davidalsh.com](https://sh.davidalsh.com)
+### [https://alshlabs.github.io/mirrors](https://alshlabs.github.io/mirrors)
 
 This repo contains mirrors for commonly used applications. Applications are repackaged into multiple archive formats with names and package directory structures normalized.
 

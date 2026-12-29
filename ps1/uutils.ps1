@@ -31,7 +31,7 @@ $arch = switch ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitect
     }
 }
 
-$url_api = "https://sh.davidalsh.com/versions/uutils/latest"
+$url_api = "https://alshlabs.github.io/mirrors/versions/uutils/latest"
 Write-Host "URL GitHub:  $url_api"
 
 $response = Invoke-WebRequest -Uri "$url_api" -UseBasicParsing

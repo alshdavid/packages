@@ -5,17 +5,17 @@
 
 <h4>AMD</h4>
 <code>
-curl -sSf "sh.davidalsh.com/comfyui.bash" | bash -s -- --gpu=amd --platform=gfx120X-all
+curl -sSf "https://alshlabs.github.io/mirrors/comfyui.bash" | bash -s -- --gpu=amd --platform=gfx120X-all
 </code>
 
 <h4>NVIDIA</h4>
 <code>
-curl -sSf "sh.davidalsh.com/comfyui.bash" | bash -s -- --gpu=nvidia --platform=cu118
+curl -sSf "https://alshlabs.github.io/mirrors/comfyui.bash" | bash -s -- --gpu=nvidia --platform=cu118
 </code>
 
 <h4>CPU</h4>
 <code>
-curl -sSf "sh.davidalsh.com/comfyui.bash" | bash -s -- --gpu=cpu
+curl -sSf "https://alshlabs.github.io/mirrors/comfyui.bash" | bash -s -- --gpu=cpu
 </code>
 
 <h4>Options</h4>
