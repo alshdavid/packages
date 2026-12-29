@@ -91,27 +91,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 1
  
-  # Custom Builds
-  pkg_eza_build_macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v6
-      - run: curl -L https://github.com/alshlabs/8zip/releases/latest/download/8zip-macos-arm64.tar.gz | tar -xzf - -C /usr/local/bin
-      - run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && echo "$HOME/.cargo/bin" >> $GITHUB_PATH
-      - run: bash ./scripts/pkg_eza_build_macos.bash
-      - uses: actions/upload-artifact@v6
-        with:
-          name: binaries_${{ github.job }}
-          path: ${{ github.workspace }}/binaries/**/*
-          if-no-files-found: warn
-          retention-days: 1
-
   publish-github-release:
     name: "🔄 Publish Github Release"
     runs-on: ubuntu-24.04
     needs:
       - repackage
-      - pkg_eza_build_macos
     steps:
       - uses: actions/checkout@v6
       - uses: actions/download-artifact@v7
