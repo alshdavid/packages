@@ -135,7 +135,6 @@ jobs:
       - run: npm install
       - run: node ./site/bin/generate-package-index.mts --run
       - run: node ./site/bin/copy-files.mts --run
-      - run: node ./site/bin/build-shell-scripts.mts --run
       - run: node ./site/bin/build-page.mts --run
       - uses: actions/upload-pages-artifact@v3
         with: { path: 'dist' }

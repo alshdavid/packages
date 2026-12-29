@@ -9,12 +9,10 @@
   "dependencies": {
     "@napi-rs/lzma": "*",
     "@types/adm-zip": "*",
-    "@types/ejs": "*",
     "@types/node": "*",
     "@types/semver": "*",
     "@types/tar-stream": "*",
     "adm-zip": "*",
-    "ejs": "*",
     "prettier": "*",
     "semver": "*",
     "tar-stream": "*",

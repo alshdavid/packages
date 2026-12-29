@@ -1,4 +1,4 @@
-# Package Mirrors & Install Scripts
+# Package Mirrors
 
 ### [https://alshdavid.github.io/mirrors](https://alshdavid.github.io/mirrors)
 
