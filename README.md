@@ -38,18 +38,16 @@ Binary support depends on the project but most projects have.
 
 Some, but not all projects have.
 
-- MacOS AMD64
 - Windows ARM64
 
 Where possible, projects are recompiled to add support for these targets.
 
 ```
 https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-linux-amd64.tar.gz
-https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-linux-amd64.tar.gz
-https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-macos-amd64.tar.gz
-https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-macos-amd64.tar.gz
+https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-linux-arm64.tar.gz
+https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-macos-arm64.tar.gz
 https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-windows-amd64.tar.gz
-https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-windows-amd64.tar.gz
+https://github.com/alshlabs/mirrors/releases/download/nodejs-latest/nodejs-windows-arm64.tar.gz
 ```
 
 ### Archive Formats

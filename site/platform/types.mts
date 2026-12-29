@@ -5,7 +5,6 @@ export type OsArch =
   | "linux-arm64"
   | "macos-amd64"
   | "macos-arm64"
-  | "macos-amd64"
   | "windows-amd64"
   | "windows-arm64";
 export type ArchiveFormat = "tar.gz" | "tar.xz" | "zip" | "bin";
