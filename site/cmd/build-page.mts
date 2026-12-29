@@ -15,7 +15,7 @@ export async function main() {
     if (linkPath.endsWith(".gitkeep")) continue;
 
     html += `
-      <a href="${linkPath}">${linkPath}</a>
+      <a href=".${linkPath}">${linkPath}</a>
     `;
   }
 
