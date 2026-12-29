@@ -3,6 +3,7 @@ node_modules
 index.html
 dist
 tmp
+tmp.*/
 target
 binaries
 build
