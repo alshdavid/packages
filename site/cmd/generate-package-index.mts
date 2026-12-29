@@ -74,7 +74,7 @@ export async function main() {
 
   const index: VersionIndex = {};
 
-  for await (const release of getReleases("alshlabs/mirrors")) {
+  for await (const release of getReleases("alshdavid/mirrors")) {
     if (!release.body) {
       continue;
     }
