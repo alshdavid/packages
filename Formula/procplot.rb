@@ -2,9 +2,9 @@
 class Procplot < Formula
   desc "Record a command's resource usage as CSV"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/procplot-0.0.8/procplot-0.0.8-macos-arm64.tar.xz"
-  version "0.0.8"
-  sha256 "0c917f40b648bc221ccea91c08bcffa4db3192e63f22717b8fe0d117a4fca5c1"
+  url "https://github.com/alshdavid/packages/releases/download/procplot-0.0.10/procplot-0.0.10-macos-arm64.tar.xz"
+  version "0.0.10"
+  sha256 "ff431db9424089f7456f7eefbbbd692bd75a83176473317a074a60275b81b383"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64

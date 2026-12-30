@@ -2,9 +2,9 @@
 class Rrm < Formula
   desc "Recursively find and remove files"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/rrm-0.0.12/rrm-0.0.12-macos-arm64.tar.xz"
-  version "0.0.12"
-  sha256 "53d87d875df8a9e9cb084bef5b1fcbe385baf5af88409a6907d27d96974c8b2d"
+  url "https://github.com/alshdavid/packages/releases/download/rrm-0.0.14/rrm-0.0.14-macos-arm64.tar.xz"
+  version "0.0.14"
+  sha256 "2dc101c8472fa9859f68af7ec88d5a22b20a6fa788af2e2b66a9f53e9f6c491c"
   license "MIT"
 
   depends_on arch: :arm64

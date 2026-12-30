@@ -2,9 +2,9 @@
 class Flatdir < Formula
   desc "Flatten a directory tree"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.5/flatdir-0.0.5-macos-arm64.tar.xz"
-  version "0.0.5"
-  sha256 "dd79f8ac304133d373141fb2f276354a6c738dcb361d88ac36e4ddd2c4a107c4"
+  url "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.7/flatdir-0.0.7-macos-arm64.tar.xz"
+  version "0.0.7"
+  sha256 "b324a835c99f28b05e06fbb92f56cdfaa41f03ae6b92b72c8632b6ed4e741e28"
   license "MIT"
 
   depends_on arch: :arm64

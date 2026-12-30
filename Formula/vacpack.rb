@@ -2,9 +2,9 @@
 class Vacpack < Formula
   desc "Compression utility with a consistent command line"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.25/vacpack-0.0.25-macos-arm64.tar.xz"
-  version "0.0.25"
-  sha256 "34fee94fd205c912cc00b5dec814f21c93edb9430351dac7db49b1b5d9845530"
+  url "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.27/vacpack-0.0.27-macos-arm64.tar.xz"
+  version "0.0.27"
+  sha256 "0f008a2d477e7a5536bf2999d3f7f8292a4b283a20cfbb76c3fbc7a41c976133"
   license "MIT"
 
   depends_on arch: :arm64

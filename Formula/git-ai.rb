@@ -2,9 +2,9 @@
 class GitAi < Formula
   desc "Write commit messages and pull requests with an AI model"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.56/git-ai-0.0.56-macos-arm64.tar.xz"
-  version "0.0.56"
-  sha256 "03cb79eb2b798b11d6736ad58f92c5f0c78e4b99dea9464c81d04b8848a8215f"
+  url "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.58/git-ai-0.0.58-macos-arm64.tar.xz"
+  version "0.0.58"
+  sha256 "3a6ff9bd5bfae917a05f39dd7d2e7188624ca8e35d29f1d4a217ddfc0ec35029"
   license "MIT"
 
   depends_on arch: :arm64

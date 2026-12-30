@@ -2,9 +2,9 @@
 class SailProxyRs < Formula
   desc "OpenAI Chat Completions proxy for Sail Research"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.34/sail-proxy-rs-0.0.34-macos-arm64.tar.xz"
-  version "0.0.34"
-  sha256 "7dc5eac5301fae5a09933c7e8d71084dd538b211b9a3fd6b959d80d3297a5989"
+  url "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.36/sail-proxy-rs-0.0.36-macos-arm64.tar.xz"
+  version "0.0.36"
+  sha256 "0891220e7cb9a3d22f799ea7a929a4e1909539dcdff4191c035ee62af64ee5ef"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64
