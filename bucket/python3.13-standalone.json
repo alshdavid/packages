@@ -7,11 +7,11 @@
     "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/mirrors/releases/download/python-3.13.18/python-3.13.18-windows-amd64.zip",
+            "url": "https://github.com/alshdavid/packages/releases/download/python-3.13.18/python-3.13.18-windows-amd64.zip",
             "hash": "efdb6de6b760dad501d93c28bb3bdc1f05587eed7b5b5f331e2d4b82869949ba"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/mirrors/releases/download/python-3.13.18/python-3.13.18-windows-arm64.zip",
+            "url": "https://github.com/alshdavid/packages/releases/download/python-3.13.18/python-3.13.18-windows-arm64.zip",
             "hash": "e40565878ae29fa869bc03b87fcb012ddf7dad59f416f910255bf9c64c9c3a91"
         }
     },

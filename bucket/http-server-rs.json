@@ -9,11 +9,11 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/mirrors/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-windows-amd64.zip",
+            "url": "https://github.com/alshdavid/packages/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-windows-amd64.zip",
             "hash": "9081429c14088f2a4dcae863d4a4dd719f106bb2d6278783056776a2046db276"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/mirrors/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-windows-arm64.zip",
+            "url": "https://github.com/alshdavid/packages/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-windows-arm64.zip",
             "hash": "1aaa2c4ab047e91b1fbd02b3d9e3238b4b0e44effa935d8a67e195e10e56e03f"
         }
     },

@@ -6,7 +6,7 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/mirrors/releases/download/deno-2.9.10/deno-2.9.10-windows-amd64.zip",
+            "url": "https://github.com/alshdavid/packages/releases/download/deno-2.9.10/deno-2.9.10-windows-amd64.zip",
             "hash": "0d7e06109df44286ac42f3255131980c247102017f332c4117bf4defd75108ac"
         }
     },
