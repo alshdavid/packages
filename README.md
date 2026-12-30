@@ -29,21 +29,28 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/nodejs-latest/nod
 
 ### Linux Packages
 
-The newest release of each package also has `.deb` and `.rpm` files for amd64 and arm64. The `.rpm` files are signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
+Packages are available for amd64 and arm64, signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
+
+On Debian and Ubuntu, add the apt repository:
 
 ```bash
-# Debian, Ubuntu
-curl -LO https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just_1.60.0-1_amd64.deb
-sudo apt install ./just_1.60.0-1_amd64.deb
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://alshdavid.github.io/mirrors/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/mirrors/apt/mirrors.txt apt/" \
+  | sudo tee /etc/apt/sources.list.d/alshdavid.list
+sudo apt update && sudo apt install just
+```
 
-# Fedora, Amazon Linux
+On Fedora and Amazon Linux, install the `.rpm` file from the newest release of a package:
+
+```bash
 sudo rpm --import https://alshdavid.github.io/mirrors/alshdavid.asc
 sudo dnf install https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just-1.60.0-1.x86_64.rpm
 ```
 
-Packages use the upstream name, so they can replace your distro's package of the same name.
+Packages use the upstream name, so they can replace your distro's package of the same name, including during `apt upgrade`. For example, `nodejs` can move up several major versions.
 
-- **Node.js:** `nodejs` is the LTS version and `nodejs-next` is the newest. Only one can be installed at a time. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first, and use the name `nodejs-lts` because `nodejs` gets Amazon's version.
+- **Node.js:** `nodejs` is the LTS version and `nodejs-next` is the newest. Only one can be installed at a time. Global npm tools stay when you switch, but ones with compiled parts may need `sudo npm rebuild -g`. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first, and use the name `nodejs-lts` because `nodejs` gets Amazon's version.
 - **Python:** `python3.11-standalone` to `python3.15-standalone` can be installed side by side and leave the system Python alone. Each adds one command, such as `python3.13`, in `/usr/local/bin`, which normally runs instead of the distro's `python3.13`. Use a virtual environment for your projects: `python3.13 -m venv .venv`.
 
 ### Supported Platforms
