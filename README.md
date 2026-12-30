@@ -24,6 +24,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith`
 | `nodejs-lts` | Node.js, LTS version |
 | `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) |
 | `oha` | HTTP load generator |
+| `opencode` | AI coding agent for the terminal |
 | `pi` | AI coding agent for the terminal |
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` |
 | `rrm` | Find and remove files recursively |

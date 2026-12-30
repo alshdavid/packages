@@ -720,6 +720,38 @@
     }
   },
   {
+    "name": "opencode",
+    "mirror": "opencode",
+    "version": {
+      "release": "opencode-latest"
+    },
+    "release": 1,
+    "description": "AI coding agent for the terminal",
+    "homepage": "https://opencode.ai",
+    "repo": "anomalyco/opencode",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "opencode",
+        "dst": "/usr/bin/opencode"
+      }
+    ],
+    "elf": [
+      "opencode"
+    ],
+    "test": "opencode --version",
+    "brew": {
+      "commands": [],
+      "install": [
+        "(bin/\"opencode\").write_env_script libexec/\"opencode\", OPENCODE_DISABLE_AUTOUPDATE: \"1\""
+      ]
+    }
+  },
+  {
     "name": "pi",
     "mirror": "pi",
     "version": {

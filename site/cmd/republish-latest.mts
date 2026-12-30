@@ -30,6 +30,7 @@ const latest: Array<string> = [
   "lightpanda",
   "nodejs", // mismatched names
   "oha",
+  "opencode",
   "pi",
   "rrm",
   "terraform",
