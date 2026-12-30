@@ -39,8 +39,8 @@ jobs:
       - name: pkg_cargo-xfmt
         run: bash ./scripts/pkg_cargo-xfmt.bash
 
-      - name: pkg_claude-code
-        run: bash ./scripts/pkg_claude-code.bash
+      - name: pkg_claude
+        run: bash ./scripts/pkg_claude.bash
 
       - name: pkg_deno
         run: bash ./scripts/pkg_deno.bash

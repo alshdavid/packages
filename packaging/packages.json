@@ -58,39 +58,62 @@
     }
   },
   {
-    "name": "claude-code",
-    "mirror": "claude-code",
+    "name": "claude",
+    "mirror": "claude",
     "version": {
-      "release": "claude-code-latest"
+      "release": "claude-latest"
     },
     "release": 1,
-    "description": "Claude Code, Anthropic's AI coding agent for the terminal",
-    "homepage": "https://claude.com/product/claude-code",
-    "repo": "anthropics/claude-code",
+    "description": "Claude Code, Anthropic's AI coding agent, in a wrapper that sets defaults",
+    "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/claude",
+    "repo": "alshlabs/binutils",
+    "tag": "claude-v{version}",
     "license": "LicenseRef-Claude-Code",
     "licenseFiles": [
+      "LICENSE",
       "LICENSE.md"
     ],
     "contents": [
       {
-        "src": "claude",
+        "src": ".",
+        "dst": "/opt/alshdavid/claude"
+      },
+      {
+        "link": "/opt/alshdavid/claude/bin/claude",
         "dst": "/usr/bin/claude"
       }
     ],
     "elf": [
-      "claude"
+      "bin/claude",
+      "lib/claude"
     ],
+    "conflicts": {
+      "deb": [
+        "claude-code"
+      ],
+      "rpm": [
+        "claude-code"
+      ]
+    },
+    "replaces": {
+      "deb": [
+        "claude-code"
+      ],
+      "rpm": [
+        "claude-code <= 2.1.352-1"
+      ]
+    },
     "test": "claude --version",
     "brew": {
-      "commands": [],
-      "install": [
-        "(bin/\"claude\").write_env_script libexec/\"claude\", DISABLE_AUTOUPDATER: \"1\""
+      "commands": [
+        "bin/claude"
       ]
     },
     "scoop": {
       "bin": [
-        "claude.exe"
-      ]
+        "bin\\claude.exe"
+      ],
+      "vcredist": true
     }
   },
   {
