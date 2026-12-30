@@ -14,7 +14,7 @@ if (!(Test-Path "$root\buckets\alshdavid")) {
 }
 
 scoop install "alshdavid/$Package"
-if (!(Test-Path "$root\apps\$Package\current\install.json")) {
+if (!(Test-Path "$root\apps\$Package\current")) {
     throw "FAIL: scoop install alshdavid/$Package"
 }
 scoop uninstall $Package

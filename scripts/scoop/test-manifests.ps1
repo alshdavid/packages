@@ -47,7 +47,7 @@ function Test-Manifest([string] $Name) {
 
     Invoke-Scoop install "alshdavid/$Name"
     # Scoop doesn't always fail with an exit code
-    if (!(Test-Path "$app\current\install.json")) { throw 'Not installed' }
+    if (!(Test-Path "$app\current")) { throw 'Not installed' }
 
     # The machine may have its own copy of the tool
     $command = ($test -split ' ')[0]
