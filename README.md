@@ -29,14 +29,14 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/nodejs-latest/nod
 
 ### Linux Packages
 
-Packages are available for amd64 and arm64, signed with [this key](https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc).
+Packages are available for amd64 and arm64, signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
 
 On Debian and Ubuntu, add the apt repository:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://github.com/alshdavid/mirrors/releases/download/apt/mirrors.txt apt/" \
+curl -fsSL https://alshdavid.github.io/mirrors/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/mirrors/apt/mirrors.txt apt/" \
   | sudo tee /etc/apt/sources.list.d/alshdavid.list
 sudo apt update && sudo apt install just
 ```
@@ -44,7 +44,7 @@ sudo apt update && sudo apt install just
 On Fedora and Amazon Linux 2023, add the dnf repository:
 
 ```bash
-sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://github.com/alshdavid/mirrors/releases/download/dnf/alshdavid.repo
+sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/mirrors/alshdavid.repo
 sudo dnf install gh
 ```
 
