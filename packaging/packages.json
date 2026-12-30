@@ -1,0 +1,800 @@
+[
+  {
+    "name": "8zip",
+    "mirror": "8zip",
+    "version": {
+      "release": "8zip-latest"
+    },
+    "release": 1,
+    "description": "Compression utility with a consistent command line",
+    "homepage": "https://github.com/alshlabs/8zip",
+    "repo": "alshlabs/8zip",
+    "tag": "{version}",
+    "license": "LicenseRef-None",
+    "contents": [
+      {
+        "src": "8zip",
+        "dst": "/usr/bin/8zip"
+      }
+    ],
+    "elf": [
+      "8zip"
+    ],
+    "test": "8zip --help"
+  },
+  {
+    "name": "deno",
+    "mirror": "deno",
+    "version": {
+      "release": "deno-latest"
+    },
+    "release": 1,
+    "description": "Runtime for JavaScript and TypeScript",
+    "homepage": "https://github.com/denoland/deno",
+    "repo": "denoland/deno",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE.md"
+    ],
+    "contents": [
+      {
+        "src": "deno",
+        "dst": "/usr/bin/deno"
+      }
+    ],
+    "elf": [
+      "deno"
+    ],
+    "test": "deno --version"
+  },
+  {
+    "name": "eza",
+    "mirror": "eza",
+    "version": {
+      "release": "eza-latest"
+    },
+    "release": 1,
+    "description": "Modern alternative to ls",
+    "homepage": "https://github.com/eza-community/eza",
+    "repo": "eza-community/eza",
+    "tag": "v{version}",
+    "license": "EUPL-1.2",
+    "licenseUpstream": [
+      "LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": "eza",
+        "dst": "/usr/bin/eza"
+      }
+    ],
+    "elf": [
+      "eza"
+    ],
+    "test": "eza --version"
+  },
+  {
+    "name": "flatdir",
+    "mirror": "flatdir",
+    "version": {
+      "release": "flatdir-latest"
+    },
+    "release": 1,
+    "description": "Flatten a directory tree",
+    "homepage": "https://github.com/alshlabs/flatdir",
+    "repo": "alshlabs/flatdir",
+    "tag": "{version}",
+    "license": "LicenseRef-None",
+    "contents": [
+      {
+        "src": "flatdir",
+        "dst": "/usr/bin/flatdir"
+      }
+    ],
+    "elf": [
+      "flatdir"
+    ],
+    "test": "flatdir --help"
+  },
+  {
+    "name": "fnm",
+    "mirror": "fnm",
+    "version": {
+      "release": "fnm-latest"
+    },
+    "release": 1,
+    "description": "Fast and simple Node.js version manager",
+    "homepage": "https://github.com/Schniz/fnm",
+    "repo": "Schniz/fnm",
+    "tag": "v{version}",
+    "license": "GPL-3.0-only",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "fnm",
+        "dst": "/usr/bin/fnm"
+      }
+    ],
+    "elf": [
+      "fnm"
+    ],
+    "test": "fnm --version"
+  },
+  {
+    "name": "gh",
+    "mirror": "gh",
+    "version": {
+      "release": "gh-latest"
+    },
+    "release": 1,
+    "description": "GitHub command line tool",
+    "homepage": "https://github.com/cli/cli",
+    "repo": "cli/cli",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "gh",
+        "dst": "/usr/bin/gh"
+      }
+    ],
+    "elf": [
+      "gh"
+    ],
+    "test": "gh --version"
+  },
+  {
+    "name": "go",
+    "mirror": "go",
+    "version": {
+      "release": "go-latest"
+    },
+    "release": 1,
+    "description": "Go programming language toolchain",
+    "homepage": "https://go.dev",
+    "repo": "golang/go",
+    "tag": "go{version}",
+    "license": "BSD-3-Clause",
+    "licenseFiles": [
+      "LICENSE",
+      "PATENTS"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/go"
+      },
+      {
+        "link": "/opt/alshdavid/go/bin/go",
+        "dst": "/usr/bin/go"
+      },
+      {
+        "link": "/opt/alshdavid/go/bin/gofmt",
+        "dst": "/usr/bin/gofmt"
+      }
+    ],
+    "elf": [
+      "bin/go",
+      "bin/gofmt"
+    ],
+    "conflicts": {
+      "deb": [
+        "golang-go",
+        "gccgo-go"
+      ],
+      "rpm": [
+        "golang-bin",
+        "gcc-go"
+      ]
+    },
+    "replaces": {
+      "deb": [
+        "golang-go",
+        "gccgo-go"
+      ]
+    },
+    "test": "go version && printf 'package main\\nfunc main() { println(\"built\") }\\n' > /tmp/m.go && go run /tmp/m.go && gofmt -l /tmp/m.go",
+    "posttrans": "go-posttrans.sh"
+  },
+  {
+    "name": "http-server-rs",
+    "mirror": "http-server-rs",
+    "version": {
+      "release": "http-server-rs-latest"
+    },
+    "release": 1,
+    "description": "Static HTTP server for local development",
+    "homepage": "https://github.com/alshlabs/http-server-rs",
+    "repo": "alshlabs/http-server-rs",
+    "tag": "{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "http-server-rs",
+        "dst": "/usr/bin/http-server-rs"
+      }
+    ],
+    "elf": [
+      "http-server-rs"
+    ],
+    "test": "http-server-rs --version"
+  },
+  {
+    "name": "hyperfine",
+    "mirror": "hyperfine",
+    "version": {
+      "release": "hyperfine-latest"
+    },
+    "release": 1,
+    "description": "Command-line benchmarking tool",
+    "homepage": "https://github.com/sharkdp/hyperfine",
+    "repo": "sharkdp/hyperfine",
+    "tag": "v{version}",
+    "license": "MIT OR Apache-2.0",
+    "licenseFiles": [
+      "LICENSE-MIT",
+      "LICENSE-APACHE"
+    ],
+    "contents": [
+      {
+        "src": "hyperfine",
+        "dst": "/usr/bin/hyperfine"
+      },
+      {
+        "src": "autocomplete/hyperfine.bash",
+        "dst": "/usr/share/bash-completion/completions/hyperfine"
+      },
+      {
+        "src": "autocomplete/hyperfine.fish",
+        "dst": "/usr/share/fish/vendor_completions.d/hyperfine.fish"
+      },
+      {
+        "src": "autocomplete/_hyperfine",
+        "dst": "/usr/share/zsh/vendor-completions/_hyperfine",
+        "format": "deb"
+      },
+      {
+        "src": "autocomplete/_hyperfine",
+        "dst": "/usr/share/zsh/site-functions/_hyperfine",
+        "format": "rpm"
+      },
+      {
+        "src": "hyperfine.1",
+        "dst": "/usr/share/man/man1/hyperfine.1"
+      }
+    ],
+    "elf": [
+      "hyperfine"
+    ],
+    "test": "hyperfine --version"
+  },
+  {
+    "name": "just",
+    "mirror": "just",
+    "version": {
+      "release": "just-latest"
+    },
+    "release": 1,
+    "description": "Command runner",
+    "homepage": "https://github.com/casey/just",
+    "repo": "casey/just",
+    "tag": "{version}",
+    "license": "CC0-1.0",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "just",
+        "dst": "/usr/bin/just"
+      },
+      {
+        "src": "completions/just.bash",
+        "dst": "/usr/share/bash-completion/completions/just"
+      },
+      {
+        "src": "completions/just.fish",
+        "dst": "/usr/share/fish/vendor_completions.d/just.fish"
+      },
+      {
+        "src": "completions/just.zsh",
+        "dst": "/usr/share/zsh/vendor-completions/_just",
+        "format": "deb"
+      },
+      {
+        "src": "completions/just.zsh",
+        "dst": "/usr/share/zsh/site-functions/_just",
+        "format": "rpm"
+      },
+      {
+        "src": "just.1",
+        "dst": "/usr/share/man/man1/just.1"
+      }
+    ],
+    "elf": [
+      "just"
+    ],
+    "test": "just --version"
+  },
+  {
+    "name": "nodejs",
+    "mirror": "nodejs",
+    "version": {
+      "release": "nodejs-lts"
+    },
+    "release": 1,
+    "description": "Node.js JavaScript runtime (LTS)",
+    "homepage": "https://nodejs.org",
+    "repo": "nodejs/node",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "bin/*",
+        "dst": "/usr/bin/"
+      },
+      {
+        "src": "include/*",
+        "dst": "/usr/include/"
+      },
+      {
+        "src": "lib/node_modules/*",
+        "dst": "/usr/lib/node_modules/"
+      },
+      {
+        "src": "share/doc/*",
+        "dst": "/usr/share/doc/"
+      },
+      {
+        "src": "share/man/man1/*",
+        "dst": "/usr/share/man/man1/"
+      },
+      {
+        "src": "README.md",
+        "dst": "/usr/share/doc/nodejs/README.md"
+      },
+      {
+        "src": "CHANGELOG.md",
+        "dst": "/usr/share/doc/nodejs/CHANGELOG.md"
+      }
+    ],
+    "elf": [
+      "bin/node"
+    ],
+    "preinstall": "nodejs-preinstall.sh",
+    "epoch": {
+      "rpm": 1
+    },
+    "provides": {
+      "deb": [
+        "nodejs-lts",
+        "npm"
+      ],
+      "rpm": [
+        "nodejs-lts",
+        "npm"
+      ]
+    },
+    "conflicts": {
+      "deb": [
+        "nodejs-next",
+        "npm",
+        "libnode-dev"
+      ],
+      "rpm": [
+        "nodejs-next",
+        "/usr/bin/node",
+        "/usr/bin/npm",
+        "nodejs-devel",
+        "nodejs18-devel",
+        "nodejs20-devel",
+        "nodejs22-devel",
+        "nodejs24-devel",
+        "nodejs26-devel",
+        "nodejs28-devel"
+      ]
+    },
+    "replaces": {
+      "deb": [
+        "nodejs-next",
+        "npm",
+        "libnode-dev"
+      ]
+    },
+    "test": "node --version && npm --version && npx --version"
+  },
+  {
+    "name": "nodejs-next",
+    "mirror": "nodejs",
+    "version": {
+      "release": "nodejs-latest"
+    },
+    "release": 1,
+    "description": "Node.js JavaScript runtime (newest version)",
+    "homepage": "https://nodejs.org",
+    "repo": "nodejs/node",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "bin/*",
+        "dst": "/usr/bin/"
+      },
+      {
+        "src": "include/*",
+        "dst": "/usr/include/"
+      },
+      {
+        "src": "lib/node_modules/*",
+        "dst": "/usr/lib/node_modules/"
+      },
+      {
+        "src": "share/doc/*",
+        "dst": "/usr/share/doc/"
+      },
+      {
+        "src": "share/man/man1/*",
+        "dst": "/usr/share/man/man1/"
+      },
+      {
+        "src": "README.md",
+        "dst": "/usr/share/doc/nodejs-next/README.md"
+      },
+      {
+        "src": "CHANGELOG.md",
+        "dst": "/usr/share/doc/nodejs-next/CHANGELOG.md"
+      }
+    ],
+    "elf": [
+      "bin/node"
+    ],
+    "preinstall": "nodejs-preinstall.sh",
+    "epoch": {
+      "rpm": 1
+    },
+    "provides": {
+      "deb": [
+        "nodejs (= {version})",
+        "npm"
+      ],
+      "rpm": [
+        "nodejs = 1:{version}",
+        "npm"
+      ]
+    },
+    "conflicts": {
+      "deb": [
+        "nodejs",
+        "npm",
+        "libnode-dev"
+      ],
+      "rpm": [
+        "/usr/bin/node",
+        "/usr/bin/npm",
+        "nodejs-devel",
+        "nodejs18-devel",
+        "nodejs20-devel",
+        "nodejs22-devel",
+        "nodejs24-devel",
+        "nodejs26-devel",
+        "nodejs28-devel"
+      ]
+    },
+    "replaces": {
+      "deb": [
+        "nodejs",
+        "npm",
+        "libnode-dev"
+      ]
+    },
+    "test": "node --version && npm --version && npx --version"
+  },
+  {
+    "name": "oha",
+    "mirror": "oha",
+    "version": {
+      "release": "oha-latest"
+    },
+    "release": 1,
+    "description": "HTTP load generator with a terminal interface",
+    "homepage": "https://github.com/hatoo/oha",
+    "repo": "hatoo/oha",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "oha",
+        "dst": "/usr/bin/oha"
+      }
+    ],
+    "elf": [
+      "oha"
+    ],
+    "test": "oha --version"
+  },
+  {
+    "name": "python3.11-standalone",
+    "mirror": "python",
+    "version": {
+      "series": "3.11"
+    },
+    "release": 1,
+    "description": "Self-contained build of Python 3.11",
+    "homepage": "https://github.com/astral-sh/python-build-standalone",
+    "repo": "astral-sh/python-build-standalone",
+    "license": "Python-2.0.1",
+    "licenseFiles": [
+      "lib/python3.11/LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/python3.11"
+      },
+      {
+        "link": "/opt/alshdavid/python3.11/bin/python3.11",
+        "dst": "/usr/local/bin/python3.11"
+      }
+    ],
+    "elf": [
+      "bin/python3.11",
+      "lib/**/*.so*"
+    ],
+    "preinstall": "python-preinstall.sh",
+    "postremove": "python-postremove.sh",
+    "test": "python3.11 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.11 -m venv /tmp/v && /tmp/v/bin/pip --version",
+    "prepare": "python-prepare.bash"
+  },
+  {
+    "name": "python3.12-standalone",
+    "mirror": "python",
+    "version": {
+      "series": "3.12"
+    },
+    "release": 1,
+    "description": "Self-contained build of Python 3.12",
+    "homepage": "https://github.com/astral-sh/python-build-standalone",
+    "repo": "astral-sh/python-build-standalone",
+    "license": "Python-2.0.1",
+    "licenseFiles": [
+      "lib/python3.12/LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/python3.12"
+      },
+      {
+        "link": "/opt/alshdavid/python3.12/bin/python3.12",
+        "dst": "/usr/local/bin/python3.12"
+      }
+    ],
+    "elf": [
+      "bin/python3.12",
+      "lib/**/*.so*"
+    ],
+    "preinstall": "python-preinstall.sh",
+    "postremove": "python-postremove.sh",
+    "test": "python3.12 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.12 -m venv /tmp/v && /tmp/v/bin/pip --version",
+    "prepare": "python-prepare.bash"
+  },
+  {
+    "name": "python3.13-standalone",
+    "mirror": "python",
+    "version": {
+      "series": "3.13"
+    },
+    "release": 1,
+    "description": "Self-contained build of Python 3.13",
+    "homepage": "https://github.com/astral-sh/python-build-standalone",
+    "repo": "astral-sh/python-build-standalone",
+    "license": "Python-2.0.1",
+    "licenseFiles": [
+      "lib/python3.13/LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/python3.13"
+      },
+      {
+        "link": "/opt/alshdavid/python3.13/bin/python3.13",
+        "dst": "/usr/local/bin/python3.13"
+      }
+    ],
+    "elf": [
+      "bin/python3.13",
+      "lib/**/*.so*"
+    ],
+    "preinstall": "python-preinstall.sh",
+    "postremove": "python-postremove.sh",
+    "test": "python3.13 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.13 -m venv /tmp/v && /tmp/v/bin/pip --version",
+    "prepare": "python-prepare.bash"
+  },
+  {
+    "name": "python3.14-standalone",
+    "mirror": "python",
+    "version": {
+      "series": "3.14"
+    },
+    "release": 1,
+    "description": "Self-contained build of Python 3.14",
+    "homepage": "https://github.com/astral-sh/python-build-standalone",
+    "repo": "astral-sh/python-build-standalone",
+    "license": "Python-2.0.1",
+    "licenseFiles": [
+      "lib/python3.14/LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/python3.14"
+      },
+      {
+        "link": "/opt/alshdavid/python3.14/bin/python3.14",
+        "dst": "/usr/local/bin/python3.14"
+      }
+    ],
+    "elf": [
+      "bin/python3.14",
+      "lib/**/*.so*"
+    ],
+    "preinstall": "python-preinstall.sh",
+    "postremove": "python-postremove.sh",
+    "test": "python3.14 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.14 -m venv /tmp/v && /tmp/v/bin/pip --version",
+    "prepare": "python-prepare.bash"
+  },
+  {
+    "name": "python3.15-standalone",
+    "mirror": "python",
+    "version": {
+      "series": "3.15"
+    },
+    "release": 1,
+    "description": "Self-contained build of Python 3.15",
+    "homepage": "https://github.com/astral-sh/python-build-standalone",
+    "repo": "astral-sh/python-build-standalone",
+    "license": "Python-2.0.1",
+    "licenseFiles": [
+      "lib/python3.15/LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/python3.15"
+      },
+      {
+        "link": "/opt/alshdavid/python3.15/bin/python3.15",
+        "dst": "/usr/local/bin/python3.15"
+      }
+    ],
+    "elf": [
+      "bin/python3.15",
+      "lib/**/*.so*"
+    ],
+    "preinstall": "python-preinstall.sh",
+    "postremove": "python-postremove.sh",
+    "test": "python3.15 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.15 -m venv /tmp/v && /tmp/v/bin/pip --version",
+    "prepare": "python-prepare.bash"
+  },
+  {
+    "name": "rrm",
+    "mirror": "rrm",
+    "version": {
+      "release": "rrm-latest"
+    },
+    "release": 1,
+    "description": "Recursively find and remove files",
+    "homepage": "https://github.com/alshlabs/rrm",
+    "repo": "alshlabs/rrm",
+    "tag": "{version}",
+    "license": "LicenseRef-None",
+    "contents": [
+      {
+        "src": "rrm",
+        "dst": "/usr/bin/rrm"
+      }
+    ],
+    "elf": [
+      "rrm"
+    ],
+    "test": "rrm --help"
+  },
+  {
+    "name": "terraform",
+    "mirror": "terraform",
+    "version": {
+      "release": "terraform-latest"
+    },
+    "release": 1,
+    "description": "Infrastructure as code tool",
+    "homepage": "https://github.com/hashicorp/terraform",
+    "repo": "hashicorp/terraform",
+    "tag": "v{version}",
+    "license": "BUSL-1.1",
+    "licenseFiles": [
+      "LICENSE.txt"
+    ],
+    "contents": [
+      {
+        "src": "terraform",
+        "dst": "/usr/bin/terraform"
+      }
+    ],
+    "elf": [
+      "terraform"
+    ],
+    "test": "terraform --version"
+  },
+  {
+    "name": "vultr-cli",
+    "mirror": "vultr-cli",
+    "version": {
+      "release": "vultr-cli-latest"
+    },
+    "release": 1,
+    "description": "Command line tool for Vultr services",
+    "homepage": "https://github.com/vultr/vultr-cli",
+    "repo": "vultr/vultr-cli",
+    "tag": "v{version}",
+    "license": "Apache-2.0",
+    "licenseUpstream": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "contents": [
+      {
+        "src": "vultr-cli",
+        "dst": "/usr/bin/vultr-cli"
+      }
+    ],
+    "elf": [
+      "vultr-cli"
+    ],
+    "test": "vultr-cli --help"
+  },
+  {
+    "name": "zenith",
+    "mirror": "zenith",
+    "version": {
+      "release": "zenith-latest"
+    },
+    "release": 1,
+    "description": "Terminal system monitor with zoomable charts",
+    "homepage": "https://github.com/bvaisvil/zenith",
+    "repo": "bvaisvil/zenith",
+    "tag": "{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "zenith",
+        "dst": "/usr/bin/zenith"
+      }
+    ],
+    "elf": [
+      "zenith"
+    ],
+    "test": "zenith --version"
+  }
+]

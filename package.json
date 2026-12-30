@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "check": "npx tsc --noEmit",
+    "check": "npx tsc --noEmit && node ./scripts/linux/check-packages.mts",
     "format": "npx prettier -w ./site"
   },
   "dependencies": {

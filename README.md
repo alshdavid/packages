@@ -27,6 +27,25 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/nodejs-latest/nod
 ./bin/node --version
 ```
 
+### Linux Packages
+
+The newest release of each package also has `.deb` and `.rpm` files for amd64 and arm64. The `.rpm` files are signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
+
+```bash
+# Debian, Ubuntu
+curl -LO https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just_1.60.0-1_amd64.deb
+sudo apt install ./just_1.60.0-1_amd64.deb
+
+# Fedora, Amazon Linux
+sudo rpm --import https://alshdavid.github.io/mirrors/alshdavid.asc
+sudo dnf install https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just-1.60.0-1.x86_64.rpm
+```
+
+Packages use the upstream name, so they can replace your distro's package of the same name.
+
+- **Node.js:** `nodejs` is the LTS version and `nodejs-next` is the newest. Only one can be installed at a time. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first, and use the name `nodejs-lts` because `nodejs` gets Amazon's version.
+- **Python:** `python3.11-standalone` to `python3.15-standalone` can be installed side by side and leave the system Python alone. Each adds one command, such as `python3.13`, in `/usr/local/bin`, which normally runs instead of the distro's `python3.13`. Use a virtual environment for your projects: `python3.13 -m venv .venv`.
+
 ### Supported Platforms
 
 Binary support depends on the project but most projects have.

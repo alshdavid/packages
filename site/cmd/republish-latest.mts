@@ -33,6 +33,10 @@ const latest: Array<string> = [
   "zenith",
 ];
 
+/// Linux packages are listed by the apt and dnf repositories, not by "-latest"
+const isArchive = ({ name }: { name: string }): boolean =>
+  !name.endsWith(".deb") && !name.endsWith(".rpm");
+
 export async function main() {
   await generateIndex.main()
 
@@ -78,7 +82,7 @@ export async function main() {
     fs.mkdirSync(Paths["~/tmp"], { recursive: true })
 
     const release = await getRelease(REPO, `${entry}-${manifest.version}`)
-    for (const asset of release.assets) {
+    for (const asset of release.assets.filter(isArchive)) {
       await wget(asset.browser_download_url, Paths['~/tmp/'](asset.name.replace(`-${manifest.version}-`, '-')))
     }
     if (!fs.existsSync(Paths['~/tmp/']('meta.json'))) {
@@ -161,7 +165,7 @@ export async function main() {
     }
     fs.mkdirSync(Paths["~/tmp"], { recursive: true })
 
-    for (const asset of release.assets) {
+    for (const asset of release.assets.filter(isArchive)) {
       await wget(asset.browser_download_url, Paths['~/tmp/'](asset.name.replace(`-${version}-`, '-')))
     }
     if (!fs.existsSync(Paths['~/tmp/']('meta.json'))) {
