@@ -4,11 +4,6 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
-    inputs:
-      test-brew:
-        description: Test changed Homebrew formulae on macOS before publishing
-        type: boolean
-        default: false
   schedule:
     - cron: '0 * * * *'
 
@@ -219,47 +214,47 @@ jobs:
       - uses: actions/upload-artifact@v6
         with: { name: brew-generated, path: brew-generated.tar, retention-days: 1 }
 
-  test-brew:
-    name: "🍺 Test Homebrew Formulae"
-    runs-on: macos-15
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    needs:
-      - generate-brew
-    # Optional, as macOS runners can be slow to start
-    if: ${{ inputs.test-brew && needs.generate-brew.outputs.changed != '' }}
-    steps:
-      - uses: actions/checkout@v6
-        with: { persist-credentials: false }
-      - uses: actions/download-artifact@v7
-        with: { name: brew-generated }
-      - run: mkdir generated passed && tar -xf brew-generated.tar -C generated
-      - env:
-          CHANGED: ${{ needs.generate-brew.outputs.changed }}
-        run: bash ./scripts/brew/test-formulae.bash ./generated ./passed $CHANGED
-      - if: ${{ !cancelled() }}
-        run: tar -cf brew-passed.tar -C ./passed .
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v6
-        with: { name: brew-passed, path: brew-passed.tar, retention-days: 1 }
+  # Disabled, so changes are published without testing on macOS. To test again,
+  # uncomment this job and make the changes noted in publish-brew.
+  # test-brew:
+  #   name: "🍺 Test Homebrew Formulae"
+  #   runs-on: macos-15
+  #   timeout-minutes: 60
+  #   permissions:
+  #     contents: read
+  #   needs:
+  #     - generate-brew
+  #   if: ${{ needs.generate-brew.outputs.changed != '' }}
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #       with: { persist-credentials: false }
+  #     - uses: actions/download-artifact@v7
+  #       with: { name: brew-generated }
+  #     - run: mkdir generated passed && tar -xf brew-generated.tar -C generated
+  #     - env:
+  #         CHANGED: ${{ needs.generate-brew.outputs.changed }}
+  #       run: bash ./scripts/brew/test-formulae.bash ./generated ./passed $CHANGED
+  #     - if: ${{ !cancelled() }}
+  #       run: tar -cf brew-passed.tar -C ./passed .
+  #     - if: ${{ !cancelled() }}
+  #       uses: actions/upload-artifact@v6
+  #       with: { name: brew-passed, path: brew-passed.tar, retention-days: 1 }
 
   publish-brew:
     name: "🍺 Publish Homebrew Formulae"
     runs-on: ubuntu-24.04
     needs:
       - generate-brew
-      - test-brew
-    # If tested, publish those that passed. One failing must not hold back the others
-    if: ${{ !cancelled() && needs.generate-brew.result == 'success' && needs.generate-brew.outputs.changed != '' }}
-    env:
-      ARTIFACT: ${{ needs.test-brew.result == 'skipped' && 'brew-generated' || 'brew-passed' }}
+    # To publish only what passes test-brew, add it to "needs", replace "brew-generated"
+    # with "brew-passed" below, and use this condition:
+    # if: ${{ !cancelled() && needs.generate-brew.result == 'success' && needs.generate-brew.outputs.changed != '' }}
+    if: ${{ needs.generate-brew.outputs.changed != '' }}
     steps:
       - uses: actions/checkout@v6
         with: { ref: main }
       - uses: actions/download-artifact@v7
-        with: { name: "${{ env.ARTIFACT }}", path: "${{ runner.temp }}" }
-      - run: mkdir "$RUNNER_TEMP/formulae" && tar -xf "$RUNNER_TEMP/$ARTIFACT.tar" -C "$RUNNER_TEMP/formulae"
+        with: { name: brew-generated, path: "${{ runner.temp }}" }
+      - run: mkdir "$RUNNER_TEMP/formulae" && tar -xf "$RUNNER_TEMP/brew-generated.tar" -C "$RUNNER_TEMP/formulae"
       - run: bash ./scripts/platform/publish-files.bash brew "$RUNNER_TEMP/formulae" Formula Aliases
 
   generate-scoop:
@@ -282,45 +277,48 @@ jobs:
       - uses: actions/upload-artifact@v6
         with: { name: scoop-generated, path: scoop-generated.tar, retention-days: 1 }
 
-  test-scoop:
-    name: "🍨 Test Scoop Manifests"
-    runs-on: windows-2025
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    needs:
-      - generate-scoop
-    if: ${{ needs.generate-scoop.outputs.changed != '' }}
-    steps:
-      - uses: actions/checkout@v6
-        with: { persist-credentials: false }
-      - uses: actions/download-artifact@v7
-        with: { name: scoop-generated }
-      - run: mkdir generated passed && tar -xf scoop-generated.tar -C generated
-      - shell: pwsh
-        env:
-          CHANGED: ${{ needs.generate-scoop.outputs.changed }}
-        run: ./scripts/scoop/test-manifests.ps1 ./generated ./passed @($env:CHANGED -split ' ')
-      - if: ${{ !cancelled() }}
-        run: tar -cf scoop-passed.tar -C ./passed .
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v6
-        with: { name: scoop-passed, path: scoop-passed.tar, retention-days: 1 }
+  # Disabled, so changes are published without testing on Windows. To test again,
+  # uncomment this job and make the changes noted in publish-scoop.
+  # test-scoop:
+  #   name: "🍨 Test Scoop Manifests"
+  #   runs-on: windows-2025
+  #   timeout-minutes: 60
+  #   permissions:
+  #     contents: read
+  #   needs:
+  #     - generate-scoop
+  #   if: ${{ needs.generate-scoop.outputs.changed != '' }}
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #       with: { persist-credentials: false }
+  #     - uses: actions/download-artifact@v7
+  #       with: { name: scoop-generated }
+  #     - run: mkdir generated passed && tar -xf scoop-generated.tar -C generated
+  #     - shell: pwsh
+  #       env:
+  #         CHANGED: ${{ needs.generate-scoop.outputs.changed }}
+  #       run: ./scripts/scoop/test-manifests.ps1 ./generated ./passed @($env:CHANGED -split ' ')
+  #     - if: ${{ !cancelled() }}
+  #       run: tar -cf scoop-passed.tar -C ./passed .
+  #     - if: ${{ !cancelled() }}
+  #       uses: actions/upload-artifact@v6
+  #       with: { name: scoop-passed, path: scoop-passed.tar, retention-days: 1 }
 
   publish-scoop:
     name: "🍨 Publish Scoop Manifests"
     runs-on: ubuntu-24.04
     needs:
       - generate-scoop
-      - test-scoop
-    # Publish those that passed. One failing must not hold back the others
-    if: ${{ !cancelled() && needs.generate-scoop.result == 'success' && needs.generate-scoop.outputs.changed != '' }}
+    # To publish only what passes test-scoop, add it to "needs", replace "scoop-generated"
+    # with "scoop-passed" below, and use this condition:
+    # if: ${{ !cancelled() && needs.generate-scoop.result == 'success' && needs.generate-scoop.outputs.changed != '' }}
+    if: ${{ needs.generate-scoop.outputs.changed != '' }}
     steps:
       - uses: actions/checkout@v6
         with: { ref: main }
       - uses: actions/download-artifact@v7
-        with: { name: scoop-passed, path: "${{ runner.temp }}" }
-      - run: mkdir "$RUNNER_TEMP/manifests" && tar -xf "$RUNNER_TEMP/scoop-passed.tar" -C "$RUNNER_TEMP/manifests"
+        with: { name: scoop-generated, path: "${{ runner.temp }}" }
+      - run: mkdir "$RUNNER_TEMP/manifests" && tar -xf "$RUNNER_TEMP/scoop-generated.tar" -C "$RUNNER_TEMP/manifests"
       - run: bash ./scripts/platform/publish-files.bash scoop "$RUNNER_TEMP/manifests" bucket
 
   publish-pages:

@@ -24,6 +24,9 @@ Invoke-RestMethod https://get.scoop.sh -OutFile "$work/install.ps1"
 & "$work/install.ps1" -ScoopDir $env:SCOOP -RunAsAdmin
 $env:PATH = "$env:SCOOP\shims;$env:PATH"
 
+# GitHub's machines set this, which overrides the folder our Node.js packages use
+Remove-Item Env:npm_config_prefix -ErrorAction Ignore
+
 # Runs in this process, so that changes to PATH reach the tests
 function Invoke-Scoop {
     $ErrorActionPreference = 'Continue'
