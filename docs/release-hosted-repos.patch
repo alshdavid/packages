@@ -1,0 +1,437 @@
+diff --git a/.github/workflows/static.yml b/.github/workflows/static.yml
+index 489b016..2d50df9 100644
+--- a/.github/workflows/static.yml
++++ b/.github/workflows/static.yml
+@@ -209,16 +209,11 @@ jobs:
+       - run: npm install
+       - run: node ./site/bin/generate-package-index.mts --run
+       - run: node ./site/bin/copy-files.mts --run
+-      - name: Restore apt and dnf repositories
++      # For anyone who added the repositories when they were hosted on Pages
++      - name: Copy apt and dnf repositories
+         run: |
+-          restore() {
+-            status=0
+-            bash ./scripts/linux/fetch-metadata.bash "$1" "$2" || status=$?
+-            # 3 and 4 mean that nothing has been published yet
+-            case "$status" in 0|3|4) ;; *) exit 1 ;; esac
+-          }
+-          restore apt ./dist/apt
+-          restore dnf ./dist/rpm
++          bash ./scripts/linux/fetch-metadata.bash apt ./dist/apt
++          bash ./scripts/linux/fetch-metadata.bash dnf ./dist/rpm
+       - run: node ./site/bin/build-page.mts --run
+       - run: cp ./packaging/alshdavid.asc ./packaging/alshdavid.repo ./dist/
+       - uses: actions/upload-pages-artifact@v3
+diff --git a/README.md b/README.md
+index 97fa9f3..fbb511d 100644
+--- a/README.md
++++ b/README.md
+@@ -29,14 +29,14 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/nodejs-latest/nod
+ 
+ ### Linux Packages
+ 
+-Packages are available for amd64 and arm64, signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
++Packages are available for amd64 and arm64, signed with [this key](https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc).
+ 
+ On Debian and Ubuntu, add the apt repository:
+ 
+ ```bash
+ sudo install -d -m 0755 /etc/apt/keyrings
+-curl -fsSL https://alshdavid.github.io/mirrors/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
+-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/mirrors/apt/mirrors.txt apt/" \
++curl -fsSL https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
++echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://github.com/alshdavid/mirrors/releases/download/apt/mirrors.txt apt/" \
+   | sudo tee /etc/apt/sources.list.d/alshdavid.list
+ sudo apt update && sudo apt install just
+ ```
+@@ -44,7 +44,7 @@ sudo apt update && sudo apt install just
+ On Fedora and Amazon Linux 2023, add the dnf repository:
+ 
+ ```bash
+-sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/mirrors/alshdavid.repo
++sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://github.com/alshdavid/mirrors/releases/download/dnf/alshdavid.repo
+ sudo dnf install gh
+ ```
+ 
+diff --git a/packaging/alshdavid.repo b/packaging/alshdavid.repo
+index f2f48b1..a565aea 100644
+--- a/packaging/alshdavid.repo
++++ b/packaging/alshdavid.repo
+@@ -1,7 +1,7 @@
+ [alshdavid]
+ name=alshdavid mirrors
+-baseurl=https://alshdavid.github.io/mirrors/rpm/
++baseurl=https://github.com/alshdavid/mirrors/releases/download/rpm/
+ enabled=1
+ gpgcheck=1
+ repo_gpgcheck=1
+-gpgkey=https://alshdavid.github.io/mirrors/alshdavid.asc
++gpgkey=https://github.com/alshdavid/mirrors/releases/download/dnf/alshdavid.asc
+diff --git a/scripts/linux/check-apt.bash b/scripts/linux/check-apt.bash
+index cb937d1..f66ce16 100755
+--- a/scripts/linux/check-apt.bash
++++ b/scripts/linux/check-apt.bash
+@@ -25,9 +25,5 @@ for file in Packages Packages.gz; do
+     /^[^ ]/ { section = $1 }
+     section == "SHA512:" && $3 == file { print $1 }' "$TEMP/Release")"
+   [ -n "$sha512" ] || { echo "$file is not listed in InRelease" >&2; exit 1; }
+-  # apt downloads the by-hash copy
+-  sha512sum --check --quiet <<< "$sha512  $DIR/$file
+-$sha512  $DIR/by-hash/SHA512/$sha512"
++  sha512sum --check --quiet <<< "$sha512  $DIR/$file"
+ done
+-
+-[ -s "$DIR/mirrors.txt" ] || { echo "mirrors.txt is missing" >&2; exit 1; }
+diff --git a/scripts/linux/fetch-metadata.bash b/scripts/linux/fetch-metadata.bash
+index 6ae75a0..e6aff3d 100755
+--- a/scripts/linux/fetch-metadata.bash
++++ b/scripts/linux/fetch-metadata.bash
+@@ -1,13 +1,11 @@
+ #!/usr/bin/env bash
+-# Downloads the newest valid repository metadata and unpacks it.
++# Downloads the published metadata of a package repository and checks it.
+ #
+ #   scripts/linux/fetch-metadata.bash <apt|dnf> <new directory>
+ #
+ # Exit codes:
+-#   0   unpacked
+-#   3   the release does not exist, so the repository has not been launched
+-#   4   the release exists but has no metadata yet
+-#   5   there is metadata, but none of it is valid
++#   0   downloaded
++#   3   there is no metadata, or it is not valid
+ #   any other   error, such as a failed request
+ set -euo pipefail
+ 
+@@ -15,47 +13,45 @@ LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ REPO="alshdavid/mirrors"
+ KIND="$1"
+ OUT="$2"
+-CHECK="$LINUX_DIR/check-$KIND.bash"
+-
+-[ -f "$CHECK" ] || { echo "Unknown repository: $KIND" >&2; exit 1; }
+-[ ! -e "$OUT" ] || { echo "$OUT already exists" >&2; exit 1; }
+ 
+ TEMP="$(mktemp -d)"
+ trap 'rm -rf "$TEMP"' EXIT
+ 
+-if ! gh api "repos/$REPO/releases/tags/$KIND" > "$TEMP/release.json" 2> "$TEMP/error"; then
++case "$KIND" in
++  apt) TAG=apt FILES="$TEMP/out" ENTRY=InRelease ;;
++  dnf) TAG=rpm/repodata FILES="$TEMP/out/repodata" ENTRY=repomd.xml ;;
++  *) echo "Unknown repository: $KIND" >&2; exit 1 ;;
++esac
++[ ! -e "$OUT" ] || { echo "$OUT already exists" >&2; exit 1; }
++
++if ! gh api "repos/$REPO/releases/tags/$TAG" > "$TEMP/release.json" 2> "$TEMP/error"; then
+   if grep -qF "(HTTP 404)" "$TEMP/error"; then
+-    echo "::notice::There is no \"$KIND\" release"
++    echo "::warning::There is no \"$TAG\" release"
+     exit 3
+   fi
+   cat "$TEMP/error" >&2
+   exit 1
+ fi
+ 
+-# Newest first
+-jq -r --arg kind "$KIND" '
+-  [.assets[] | select(.state == "uploaded")
+-    | select(.name | test("^" + $kind + "-metadata-.*\\.tar\\.gz$"))]
+-  | sort_by(.created_at, .id) | reverse | .[] | [.id, .name] | @tsv' \
+-  "$TEMP/release.json" > "$TEMP/assets"
++# "new." files are left by an upload that did not finish
++jq -r '.assets[]
++  | select(.state == "uploaded")
++  | select(.name | test("^new\\.|-metadata-.*\\.tar\\.gz$") | not)
++  | [.id, .name] | @tsv' "$TEMP/release.json" > "$TEMP/assets"
+ 
+-if [ ! -s "$TEMP/assets" ]; then
+-  echo "::warning::The \"$KIND\" release has no metadata yet"
+-  exit 4
++if ! cut -f2 "$TEMP/assets" | grep -qxF "$ENTRY"; then
++  echo "::warning::The \"$TAG\" release has no $ENTRY"
++  exit 3
+ fi
+ 
++mkdir -p "$FILES"
+ while IFS=$'\t' read -r id name <&3; do
+-  # A failed download is an error. Falling back would undo the last update.
+-  gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$id" > "$TEMP/$name"
+-  mkdir "$TEMP/$id"
+-  if tar -xzf "$TEMP/$name" -C "$TEMP/$id" --no-same-owner && bash "$CHECK" "$TEMP/$id"; then
+-    echo "FOUND $name"
+-    mkdir -p "$(dirname "$OUT")"
+-    mv "$TEMP/$id" "$OUT"
+-    exit 0
+-  fi
+-  echo "::warning::$name is not valid"
++  gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$id" > "$FILES/$name"
+ done 3< "$TEMP/assets"
+ 
+-echo "::error::The \"$KIND\" release has no valid metadata"
+-exit 5
++if ! bash "$LINUX_DIR/check-$KIND.bash" "$TEMP/out"; then
++  echo "::warning::The metadata in the \"$TAG\" release is not valid"
++  exit 3
++fi
++mkdir -p "$(dirname "$OUT")"
++mv "$TEMP/out" "$OUT"
+diff --git a/scripts/linux/publish-repo.bash b/scripts/linux/publish-repo.bash
+index 20733b8..299d517 100755
+--- a/scripts/linux/publish-repo.bash
++++ b/scripts/linux/publish-repo.bash
+@@ -1,6 +1,11 @@
+ #!/usr/bin/env bash
+ # Generates and signs the metadata of a package repository, if the packages
+-# have changed.
++# have changed, and publishes it as release assets:
++#
++#   apt            apt metadata, mirrors.txt and the public key
++#   rpm/repodata   dnf metadata. dnf adds "repodata/" to the baseurl, and asset
++#                  names cannot contain a "/", so it is part of the tag
++#   dnf            alshdavid.repo and the public key
+ #
+ #   SIGNING_KEY=/path/to/private.asc scripts/linux/publish-repo.bash <apt|dnf> [--upload]
+ #
+@@ -14,7 +19,7 @@ set -euo pipefail
+ LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ ROOT_DIR="$(dirname "$(dirname "$LINUX_DIR")")"
+ REPO="alshdavid/mirrors"
+-SITE_URL="https://alshdavid.github.io/mirrors/"
++PUBLIC_KEY="${PUBLIC_KEY:-$ROOT_DIR/packaging/alshdavid.asc}"
+ RELEASES_URL="https://github.com/$REPO/releases/download/"
+ 
+ KIND="${1:-}"
+@@ -58,20 +63,8 @@ generate_apt() {
+     -o APT::FTPArchive::Release::Suite=apt/ \
+     -o APT::FTPArchive::Release::Codename=apt/ \
+     -o APT::FTPArchive::Release::Architectures="amd64 arm64" \
+-    -o APT::FTPArchive::Release::Acquire-By-Hash=yes \
+     release . > "$WORK/Release")
+   gpg --batch --quiet --digest-algo SHA512 --clearsign -o "$WORK/new/InRelease" "$WORK/Release"
+-
+-  # The previous files stay, for anyone whose InRelease is still the old one
+-  mkdir -p "$WORK/new/by-hash/SHA256" "$WORK/new/by-hash/SHA512"
+-  for file in "$WORK"/{current,new}/Packages{,.gz}; do
+-    [ -f "$file" ] || continue
+-    cp "$file" "$WORK/new/by-hash/SHA256/$(sha256sum "$file" | cut -d' ' -f1)"
+-    cp "$file" "$WORK/new/by-hash/SHA512/$(sha512sum "$file" | cut -d' ' -f1)"
+-  done
+-
+-  # Metadata comes from the site and packages from GitHub Releases
+-  printf '%s\ttype:index\n%s\ttype:deb\n' "$SITE_URL" "$RELEASES_URL" > "$WORK/new/mirrors.txt"
+ }
+ 
+ # Paths of the metadata files that repomd.xml lists
+@@ -101,12 +94,7 @@ generate_dnf() {
+ 
+ found=0
+ bash "$LINUX_DIR/fetch-metadata.bash" "$KIND" "$WORK/current" || found=$?
+-case "$found" in
+-  0 | 4) ;;
+-  3) [ "$UPLOAD" = "0" ] || exit 0 ;;
+-  5) echo "Replacing the invalid metadata" ;;
+-  *) exit 1 ;;
+-esac
++case "$found" in 0 | 3) ;; *) exit 1 ;; esac
+ 
+ node "$LINUX_DIR/select-packages.mts" "$FORMAT" > "$WORK/selected.tsv"
+ [ -s "$WORK/selected.tsv" ] || { echo "No packages to publish" >&2; exit 1; }
+@@ -115,47 +103,49 @@ node "$LINUX_DIR/select-packages.mts" "$FORMAT" > "$WORK/selected.tsv"
+ awk -F'\t' '{ sub(/^sha256:/, "", $4); print $4 "  " $1 "/" $2 }' "$WORK/selected.tsv" |
+   sort > "$WORK/SHA256SUMS"
+ 
+-if [ "$found" = "0" ]; then
++up_to_date() {
++  [ "$found" = "0" ] || return 1
+   "list_$KIND" "$WORK/current" | sort > "$WORK/current-SHA256SUMS"
+-  if cmp -s "$WORK/current-SHA256SUMS" "$WORK/SHA256SUMS"; then
+-    echo "UP TO DATE"
+-    exit 0
+-  fi
++  cmp -s "$WORK/current-SHA256SUMS" "$WORK/SHA256SUMS"
++}
++
++if up_to_date; then
++  echo "UP TO DATE"
++  mv "$WORK/current" "$WORK/new"
++else
++  # Uses the addresses users will use, so this also proves that they work
++  echo "DOWNLOADING $(wc -l < "$WORK/SHA256SUMS") packages"
++  mkdir "$WORK/store"
++  cut -d' ' -f3 "$WORK/SHA256SUMS" |
++    xargs -P 8 -I{} curl -fsSL --retry 3 --create-dirs -o "$WORK/store/{}" "$RELEASES_URL{}"
++  (cd "$WORK/store" && sha256sum --check --quiet "$WORK/SHA256SUMS")
++
++  echo "GENERATING"
++  mkdir -m 700 "$GNUPGHOME"
++  gpg --batch --quiet --import "$SIGNING_KEY"
++  mkdir "$WORK/new"
++  "generate_$KIND"
++  "list_$KIND" "$WORK/new" | sort | diff - "$WORK/SHA256SUMS"
++  bash "$LINUX_DIR/check-$KIND.bash" "$WORK/new"
+ fi
+ 
+-# Uses the addresses users will use, so this also proves that they work
+-echo "DOWNLOADING $(wc -l < "$WORK/SHA256SUMS") packages"
+-mkdir "$WORK/store"
+-cut -d' ' -f3 "$WORK/SHA256SUMS" |
+-  xargs -P 8 -I{} curl -fsSL --retry 3 --create-dirs -o "$WORK/store/{}" "$RELEASES_URL{}"
+-(cd "$WORK/store" && sha256sum --check --quiet "$WORK/SHA256SUMS")
+-
+-echo "GENERATING"
+-mkdir -m 700 "$GNUPGHOME"
+-gpg --batch --quiet --import "$SIGNING_KEY"
+-mkdir "$WORK/new"
+-"generate_$KIND"
+-"list_$KIND" "$WORK/new" | sort | diff - "$WORK/SHA256SUMS"
+-bash "$LINUX_DIR/check-$KIND.bash" "$WORK/new"
++# Files that do not depend on the packages
++if [ "$KIND" = "apt" ]; then
++  cp "$PUBLIC_KEY" "$WORK/new/alshdavid.asc"
++  echo "$RELEASES_URL" > "$WORK/new/mirrors.txt"
++else
++  mkdir "$WORK/setup"
++  cp "$PUBLIC_KEY" "$WORK/setup/alshdavid.asc"
++  cp "$ROOT_DIR/packaging/alshdavid.repo" "$WORK/setup/"
++fi
+ 
+ if [ "$UPLOAD" = "0" ]; then
+   rm -rf "$OUT_DIR"
+   mv "$WORK/new" "$OUT_DIR"
+   echo "WROTE $OUT_DIR"
+-  exit 0
++elif [ "$KIND" = "apt" ]; then
++  bash "$LINUX_DIR/sync-release.bash" apt "$WORK/new"
++else
++  bash "$LINUX_DIR/sync-release.bash" rpm/repodata "$WORK/new/repodata"
++  bash "$LINUX_DIR/sync-release.bash" dnf "$WORK/setup"
+ fi
+-
+-echo "UPLOADING"
+-name="$KIND-metadata-${GITHUB_RUN_ID:?}-${GITHUB_RUN_ATTEMPT:?}.tar.gz"
+-tar -czf "$WORK/$name" -C "$WORK/new" .
+-gh release upload "$KIND" --repo "$REPO" "$WORK/$name"
+-
+-# Keep the newest two
+-gh api "repos/$REPO/releases/tags/$KIND" > "$WORK/release.json"
+-jq -r --arg kind "$KIND" '
+-  [.assets[] | select(.name | test("^" + $kind + "-metadata-.*\\.tar\\.gz$"))]
+-  | sort_by(.created_at, .id) | reverse | .[2:][] | [.id, .name] | @tsv' "$WORK/release.json" |
+-  while IFS=$'\t' read -r id old; do
+-    echo "DELETING $old"
+-    gh api -X DELETE "repos/$REPO/releases/assets/$id"
+-  done
+diff --git a/scripts/linux/sync-release.bash b/scripts/linux/sync-release.bash
+new file mode 100755
+index 0000000..9a749df
+--- /dev/null
++++ b/scripts/linux/sync-release.bash
+@@ -0,0 +1,68 @@
++#!/usr/bin/env bash
++# Makes the assets of a release match a directory. Creates the release if needed.
++#
++#   scripts/linux/sync-release.bash <tag> <directory>
++#
++# Assets cannot be overwritten, so changed files are first uploaded as
++# "new.{name}" and then renamed. This keeps the time without a file short.
++set -euo pipefail
++
++REPO="alshdavid/mirrors"
++TAG="$1"
++DIR="$2"
++
++TEMP="$(mktemp -d)"
++trap 'rm -rf "$TEMP"' EXIT
++
++fetch_release() {
++  gh api "repos/$REPO/releases/tags/$TAG" > "$TEMP/release.json"
++}
++
++# Prints a field of the asset with this name, or nothing
++asset() {
++  jq -r --arg name "$1" ".assets[] | select(.name == \$name) | .$2 // empty" "$TEMP/release.json"
++}
++
++if ! fetch_release 2> "$TEMP/error"; then
++  grep -qF "(HTTP 404)" "$TEMP/error" || { cat "$TEMP/error" >&2; exit 1; }
++  echo "[$TAG] CREATING RELEASE"
++  # The site reads release notes as JSON, so they must be empty
++  gh release create "$TAG" --repo "$REPO" --title "$TAG" --notes "" --latest=false
++  fetch_release
++fi
++
++# The files that list the others go last
++mapfile -t names < <(
++  find "$DIR" -maxdepth 1 -type f -printf '%f\n' |
++    awk '{ print (/^(InRelease|repomd\.xml.*)$/ ? 1 : 0) "\t" $0 }' | sort | cut -f2
++)
++[ "${#names[@]}" -gt 0 ] || { echo "$DIR is empty" >&2; exit 1; }
++
++changed=()
++for name in "${names[@]}"; do
++  digest="sha256:$(sha256sum < "$DIR/$name" | cut -d' ' -f1)"
++  [ "$(asset "$name" digest)" != "$digest" ] || continue
++  echo "[$TAG] UPLOADING $name"
++  cp "$DIR/$name" "$TEMP/new.$name"
++  gh release upload "$TAG" --repo "$REPO" --clobber "$TEMP/new.$name"
++  changed+=("$name")
++done
++
++if [ "${#changed[@]}" -gt 0 ]; then
++  fetch_release
++  for name in "${changed[@]}"; do
++    old="$(asset "$name" id)"
++    new="$(asset "new.$name" id)"
++    [ -n "$new" ] || { echo "new.$name was not uploaded" >&2; exit 1; }
++    [ -z "$old" ] || gh api -X DELETE "repos/$REPO/releases/assets/$old"
++    gh api -X PATCH "repos/$REPO/releases/assets/$new" -f name="$name" --silent
++  done
++  fetch_release
++fi
++
++jq -r '.assets[] | [.id, .name] | @tsv' "$TEMP/release.json" |
++  while IFS=$'\t' read -r id name; do
++    [ ! -f "$DIR/$name" ] || continue
++    echo "[$TAG] DELETING $name"
++    gh api -X DELETE "repos/$REPO/releases/assets/$id"
++  done
+diff --git a/testing/apt.bash b/testing/apt.bash
+index e0fc751..8c680ee 100755
+--- a/testing/apt.bash
++++ b/testing/apt.bash
+@@ -13,14 +13,14 @@ echo "TESTING: apt install $PACKAGE ($IMAGE)"
+ if podman run --rm -i --env PACKAGE="$PACKAGE" "docker.io/library/$IMAGE" bash -s <<'CONTAINER'
+ set -euo pipefail
+ export DEBIAN_FRONTEND=noninteractive
+-BASE_URL="https://alshdavid.github.io/mirrors"
++BASE_URL="https://github.com/alshdavid/mirrors/releases/download"
+ 
+ apt-get update -qq
+ apt-get install -y -qq curl ca-certificates >/dev/null 2>&1
+ 
+ echo "ADDING REPO"
+ install -d -m 0755 /etc/apt/keyrings
+-curl -fsSL "$BASE_URL/alshdavid.asc" -o /etc/apt/keyrings/alshdavid.asc
++curl -fsSL "$BASE_URL/apt/alshdavid.asc" -o /etc/apt/keyrings/alshdavid.asc
+ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+$BASE_URL/apt/mirrors.txt apt/" \
+   > /etc/apt/sources.list.d/alshdavid.list
+ apt-get update -o APT::Update::Error-Mode=any
+diff --git a/testing/dnf.bash b/testing/dnf.bash
+index 11ff312..a3ab271 100755
+--- a/testing/dnf.bash
++++ b/testing/dnf.bash
+@@ -12,10 +12,10 @@ echo "TESTING: dnf install $PACKAGE ($IMAGE)"
+ 
+ if podman run --rm -i --env PACKAGE="$PACKAGE" "docker.io/library/$IMAGE" bash -s <<'CONTAINER'
+ set -euo pipefail
+-BASE_URL="https://alshdavid.github.io/mirrors"
++BASE_URL="https://github.com/alshdavid/mirrors/releases/download"
+ 
+ echo "ADDING REPO"
+-curl -fsSL "$BASE_URL/alshdavid.repo" -o /etc/yum.repos.d/alshdavid.repo
++curl -fsSL "$BASE_URL/dnf/alshdavid.repo" -o /etc/yum.repos.d/alshdavid.repo
+ 
+ echo "INSTALLING"
+ dnf install -y "$PACKAGE"
