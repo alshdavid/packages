@@ -162,7 +162,32 @@ jobs:
       - name: Publish metadata
         env:
           SIGNING_KEY: ${{ runner.temp }}/signing-key.asc
-        run: bash ./scripts/linux/publish-apt.bash --upload
+        run: bash ./scripts/linux/publish-repo.bash apt --upload
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/signing-key.asc"
+
+  publish-dnf:
+    name: "📦 Publish dnf Repository"
+    runs-on: ubuntu-24.04
+    environment: linux-packages
+    needs:
+      - release-latest
+      - build-linux-packages
+    # One tool failing to build must not hold back the others
+    if: ${{ !cancelled() && needs.release-latest.result == 'success' }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: mkdir -p $HOME/.local/nodejs && VERSION=$(curl -sL https://nodejs.org/dist/index.tab | awk 'NR > 1 && $10 != "-" && !v { v = $1 } END { print v }') && curl -L https://nodejs.org/download/release/$VERSION/node-$VERSION-linux-x64.tar.gz | tar --strip-components=1 -xzf - -C $HOME/.local/nodejs && echo "$HOME/.local/nodejs/bin" >> $GITHUB_PATH
+      - run: sudo apt-get update && sudo apt-get install -y createrepo-c gnupg
+      - name: Import signing key
+        env:
+          LINUX_REPO_GPG_KEY: ${{ secrets.LINUX_REPO_GPG_KEY }}
+        run: umask 077 && printf '%s\n' "$LINUX_REPO_GPG_KEY" > "$RUNNER_TEMP/signing-key.asc"
+      - name: Publish metadata
+        env:
+          SIGNING_KEY: ${{ runner.temp }}/signing-key.asc
+        run: bash ./scripts/linux/publish-repo.bash dnf --upload
       - name: Remove signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/signing-key.asc"
@@ -173,7 +198,8 @@ jobs:
     needs:
       - release-latest
       - publish-apt
-    # If publishing failed, deploy with the existing apt metadata
+      - publish-dnf
+    # If publishing failed, deploy with the existing metadata
     if: ${{ !cancelled() && needs.release-latest.result == 'success' }}
     steps:
       - uses: actions/checkout@v6
@@ -183,14 +209,18 @@ jobs:
       - run: npm install
       - run: node ./site/bin/generate-package-index.mts --run
       - run: node ./site/bin/copy-files.mts --run
-      - name: Restore apt repository
+      - name: Restore apt and dnf repositories
         run: |
-          status=0
-          bash ./scripts/linux/fetch-metadata.bash apt ./dist/apt || status=$?
-          # 3 and 4 mean that nothing has been published yet
-          case "$status" in 0|3|4) ;; *) exit 1 ;; esac
+          restore() {
+            status=0
+            bash ./scripts/linux/fetch-metadata.bash "$1" "$2" || status=$?
+            # 3 and 4 mean that nothing has been published yet
+            case "$status" in 0|3|4) ;; *) exit 1 ;; esac
+          }
+          restore apt ./dist/apt
+          restore dnf ./dist/rpm
       - run: node ./site/bin/build-page.mts --run
-      - run: cp ./packaging/alshdavid.asc ./dist/alshdavid.asc
+      - run: cp ./packaging/alshdavid.asc ./packaging/alshdavid.repo ./dist/
       - uses: actions/upload-pages-artifact@v3
         with: { path: 'dist' }
       - name: Deploy to GitHub Pages

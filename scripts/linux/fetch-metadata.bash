@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the newest valid repository metadata and unpacks it.
 #
-#   scripts/linux/fetch-metadata.bash <apt> <new directory>
+#   scripts/linux/fetch-metadata.bash <apt|dnf> <new directory>
 #
 # Exit codes:
 #   0   unpacked
