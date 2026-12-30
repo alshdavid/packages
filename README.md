@@ -29,28 +29,28 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/nodejs-latest/nod
 
 ### Linux Packages
 
-Packages are available for amd64 and arm64, signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc).
+Packages are available for amd64 and arm64, signed with [this key](https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc).
 
 On Debian and Ubuntu, add the apt repository:
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://alshdavid.github.io/mirrors/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/mirrors/apt/mirrors.txt apt/" \
+curl -fsSL https://github.com/alshdavid/mirrors/releases/download/apt/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://github.com/alshdavid/mirrors/releases/download/apt/mirrors.txt apt/" \
   | sudo tee /etc/apt/sources.list.d/alshdavid.list
 sudo apt update && sudo apt install just
 ```
 
-On Fedora and Amazon Linux, install the `.rpm` file from the newest release of a package:
+On Fedora and Amazon Linux 2023, add the dnf repository:
 
 ```bash
-sudo rpm --import https://alshdavid.github.io/mirrors/alshdavid.asc
-sudo dnf install https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just-1.60.0-1.x86_64.rpm
+sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://github.com/alshdavid/mirrors/releases/download/dnf/alshdavid.repo
+sudo dnf install gh
 ```
 
-Packages use the upstream name, so they can replace your distro's package of the same name, including during `apt upgrade`. For example, `nodejs` can move up several major versions.
+Packages use the upstream name, so they can replace your distro's package of the same name, including during `apt upgrade` or `dnf upgrade`. For example, `nodejs` can move up several major versions.
 
-- **Node.js:** Install `nodejs-lts` for the LTS version or `nodejs-next` for the newest. `nodejs-lts` is another name for this repo's `nodejs` package, and always gets this repo's version rather than your distro's. Only one can be installed at a time. Global npm tools stay when you switch, but ones with compiled parts may need `sudo npm rebuild -g`. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first.
+- **Node.js:** Install `nodejs-lts` for the LTS version or `nodejs-next` for the newest. `nodejs-lts` is another name for this repo's `nodejs` package, and always gets this repo's version rather than your distro's. Only one can be installed at a time. Global npm tools stay when you switch, but ones with compiled parts may need `sudo npm rebuild -g`. With dnf, switch using `sudo dnf swap nodejs nodejs-next`. To replace the distro's version on Fedora, use `sudo dnf install --allowerasing nodejs-lts`. On Amazon Linux, run `sudo dnf remove 'nodejs*'` first.
 - **Python:** `python3.11-standalone` to `python3.15-standalone` can be installed side by side and leave the system Python alone. Each adds one command, such as `python3.13`, in `/usr/local/bin`, which normally runs instead of the distro's `python3.13`. Use a virtual environment for your projects: `python3.13 -m venv .venv`.
 
 ### Supported Platforms
