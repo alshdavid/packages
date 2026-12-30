@@ -32,6 +32,35 @@
     }
   },
   {
+    "name": "bifrost",
+    "mirror": "bifrost",
+    "version": {
+      "release": "bifrost-latest"
+    },
+    "release": 1,
+    "description": "AI gateway for many model providers through one API",
+    "homepage": "https://github.com/maximhq/bifrost",
+    "repo": "maximhq/bifrost",
+    "tag": "transports/v{version}",
+    "license": "Apache-2.0",
+    "licenseFiles": [
+      "LICENSE",
+      "THIRD_PARTY_LICENSES.txt"
+    ],
+    "contents": [
+      {
+        "src": "bifrost",
+        "dst": "/usr/bin/bifrost"
+      }
+    ],
+    "elf": [
+      "bifrost"
+    ],
+    "linuxOnly": true,
+    "service": "bifrost.service",
+    "test": "bifrost -help"
+  },
+  {
     "name": "deno",
     "mirror": "deno",
     "version": {

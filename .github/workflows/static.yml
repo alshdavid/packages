@@ -36,6 +36,9 @@ jobs:
       - name: pkg_8zip
         run: bash ./scripts/pkg_8zip.bash
 
+      - name: pkg_bifrost
+        run: bash ./scripts/pkg_bifrost.bash
+
       - name: pkg_deno
         run: bash ./scripts/pkg_deno.bash
 

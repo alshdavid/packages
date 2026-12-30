@@ -79,6 +79,7 @@ fs.mkdirSync(outDir);
 fs.mkdirSync(bucketDir);
 
 for (const pkg of loadPackages()) {
+  if (pkg.linuxOnly) continue;
   const name = pkg.scoop?.name ?? pkg.name;
   const file = `${name}.json`;
   let text;

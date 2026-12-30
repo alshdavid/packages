@@ -16,6 +16,7 @@ import { isWholeVersion } from "../platform/repackage-versions/infer-format.mts"
 
 const latest: Array<string> = [
   "8zip",
+  "bifrost",
   "deno",
   "eza",
   "flatdir",

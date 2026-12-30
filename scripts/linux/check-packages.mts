@@ -12,6 +12,12 @@ for (const pkg of packages) {
   if (!/^[a-z0-9][a-z0-9+.-]+$/.test(pkg.name)) {
     errors.push(`${pkg.name}: not a valid Debian package name`);
   }
+  if (
+    pkg.service &&
+    !fs.existsSync(path.join(ROOT, "packaging", "services", pkg.service))
+  ) {
+    errors.push(`${pkg.name}: ${pkg.service} is not in packaging/services`);
+  }
   // These names belong to the operating system
   if (/^python[0-9.]*$/.test(pkg.name)) errors.push(`${pkg.name}: reserved`);
 }

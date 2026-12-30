@@ -56,6 +56,10 @@ export type Package = {
   postremove?: string;
   /// rpm only, runs after replaced packages are gone
   posttrans?: string;
+  /// Leave out of Homebrew and Scoop
+  linuxOnly?: boolean;
+  /// systemd unit in packaging/services. Installed, but not enabled
+  service?: string;
   /// Command that proves the installed package works
   test: string;
   /// How the Homebrew formula differs. Tools with single files need nothing

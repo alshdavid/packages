@@ -1,0 +1,42 @@
+[Unit]
+Description=Bifrost AI gateway
+Documentation=https://docs.getbifrost.ai
+After=network.target
+
+[Service]
+# Change these in /var/lib/bifrost/bifrost.env, which can also hold API keys and
+# the BIFROST_SETUP_TOKEN that a new installation asks for
+Environment=BIFROST_HOST=localhost
+Environment=BIFROST_PORT=8080
+EnvironmentFile=-/var/lib/bifrost/bifrost.env
+ExecStart=/usr/bin/bifrost -app-dir /var/lib/bifrost -host ${BIFROST_HOST} -port ${BIFROST_PORT}
+Restart=on-failure
+RestartSec=5
+
+# Runs as its own temporary user, which can only write to these folders
+DynamicUser=yes
+StateDirectory=bifrost
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/bifrost
+UMask=0077
+
+# The same restrictions as upstream's NixOS module
+DevicePolicy=closed
+LockPersonality=yes
+PrivateTmp=yes
+PrivateUsers=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

@@ -74,6 +74,7 @@ A release's notes must be empty or JSON like `{"package":"just","version":"1.60.
 | `scripts/platform/` | Helpers, including Node.js and Python version lists and `publish-files.bash`, which commits generated files |
 | `packaging/packages.json` | How every tool is packaged, for all package managers |
 | `packaging/scripts/` | Install scripts for Linux packages, and `prepare` scripts |
+| `packaging/services/` | `systemd` units for Linux packages |
 | `scripts/linux/packages.mts` | The `Package` type, which documents every field, and shared code |
 | `scripts/linux/` | Building `.deb` and `.rpm` files, and `apt` and `dnf` metadata |
 | `scripts/brew/`, `scripts/scoop/` | Generators and tests |
@@ -149,13 +150,17 @@ A tool with one program per platform usually needs nothing else. Otherwise:
 | Data that survives Windows upgrades | `scoop.path`, `scoop.persist`, `scoop.postInstall` | `nodejs` |
 | A program that needs `VCRUNTIME140.dll` | `scoop.vcredist: true` | `hyperfine` |
 | A clash with a distro package | `conflicts`, `replaces`, `provides` | `nodejs` |
+| A `systemd` service | `service`, and a unit in `packaging/services/` | `bifrost` |
+| A tool that is only for Linux | `linuxOnly: true` | `bifrost` |
 | Several version series at once | `version: { "series": "3.13" }` | `python3.13-standalone` |
+
+Services are installed but not enabled. An upgrade restarts one only if it is running, and removing the package stops and disables it but keeps its data. The scripts for this are `packaging/scripts/service-*.sh`. Container tests have no `systemd`, so test the service itself before publishing.
 
 Never name a package `python3` or `python3.X`. Those belong to the operating system.
 
 ### 3. List it
 
-Add the package to the table in `README.md`. If it has no Windows build, add it to the sentence above the table.
+Add the package to the table in `README.md`. If it isn't available on every platform, add it to the sentence above the table.
 
 ### 4. Check it
 

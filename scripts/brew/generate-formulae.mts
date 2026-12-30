@@ -136,6 +136,7 @@ fs.mkdirSync(formulaDir);
 fs.mkdirSync(aliasDir);
 
 for (const pkg of loadPackages()) {
+  if (pkg.linuxOnly) continue;
   const name = pkg.brew?.name ?? pkg.name;
   const file = `${name}.rb`;
   let text;

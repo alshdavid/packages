@@ -118,6 +118,13 @@ function contents(): Array<object> {
     }
   }
 
+  if (pkg.service) {
+    add(
+      path.join(ROOT, "packaging", "services", pkg.service),
+      `/usr/lib/systemd/system/${pkg.service}`,
+    );
+  }
+
   const docs = `/usr/share/doc/${pkg.name}`;
   for (const file of pkg.licenseFiles ?? []) {
     add(path.join(srcDir, file), `${docs}/${path.basename(file)}`);
@@ -145,9 +152,20 @@ function script(file?: string): string | undefined {
     "utf8",
   );
   const target = path.join(workDir, file);
-  fs.writeFileSync(target, text.replaceAll("@SERIES@", series));
+  fs.writeFileSync(
+    target,
+    text
+      .replaceAll("@SERIES@", series)
+      .replaceAll("@SERVICE@", pkg.service ?? ""),
+  );
   return target;
 }
+
+if (pkg.service && pkg.postremove) {
+  throw new Error("A package with a service can't have its own postremove");
+}
+const serviceScript = (step: string) =>
+  script(pkg.service && `service-${step}.sh`);
 
 const relations = (value?: Partial<Record<Format, Array<string>>>) =>
   value?.[format]?.map((entry) => entry.replace("{version}", version));
@@ -176,7 +194,9 @@ console.log(
       contents: contents(),
       scripts: {
         preinstall: script(pkg.preinstall),
-        postremove: script(pkg.postremove),
+        postinstall: serviceScript("postinstall"),
+        preremove: serviceScript("preremove"),
+        postremove: script(pkg.postremove) ?? serviceScript("postremove"),
       },
       deb: { compression: "zstd" },
       rpm: {

@@ -4,11 +4,12 @@ This repo contains mirrors for commonly used applications.
 
 ## Package List
 
-Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't available for Windows.
+Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't available for Windows, and `bifrost` is only available for Linux.
 
 | Package | Description |
 | --- | --- |
 | `8zip` | Compression utility |
+| `bifrost` | AI gateway, with a [service](#bifrost-service) |
 | `deno` | JavaScript and TypeScript runtime |
 | `eza` | Modern alternative to `ls` |
 | `flatdir` | Flatten a directory tree |
@@ -52,6 +53,18 @@ sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/m
 # To install
 sudo dnf install gh
 ```
+
+### Bifrost Service
+
+`bifrost` includes a `systemd` service, which is off until you enable it. Bifrost asks for the setup token when you create the first admin account.
+
+```bash
+sudo mkdir -p /var/lib/bifrost
+echo "BIFROST_SETUP_TOKEN=$(openssl rand -hex 20)" | sudo tee /var/lib/bifrost/bifrost.env
+sudo systemctl enable --now bifrost
+```
+
+Then open http://localhost:8080. Its config and data are in `/var/lib/bifrost`. To change the address, set `BIFROST_HOST` or `BIFROST_PORT` in `bifrost.env` and run `sudo systemctl restart bifrost`.
 
 ### macOS (Apple Silicon)
 
