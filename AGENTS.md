@@ -161,7 +161,7 @@ Never name a package `python3` or `python3.X`. Those belong to the operating sys
 
 ### 3. List it
 
-Add the package to the table in `README.md`. If it isn't available on every platform, add it to the sentence above the table.
+Add the package to the table in `README.md`, with a ✅ for each platform it is available on.
 
 ### 4. Check it
 

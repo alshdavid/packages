@@ -4,37 +4,37 @@ This repo contains mirrors for commonly used applications.
 
 ## Package List
 
-Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith` aren't available for Windows, and `bifrost` is only available for Linux.
+Names are for `apt`, `dnf`, `brew` and `scoop`.
 
-| Package | Description |
-| --- | --- |
-| `bifrost` | AI gateway, with a [service](#bifrost-service) |
-| `cargo-xfmt` | Format Rust code with unstable options on stable Rust |
-| `claude-code` | AI coding agent, run as `claude` ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)) |
-| `deno` | JavaScript and TypeScript runtime |
-| `eza` | Modern alternative to `ls` |
-| `flatdir` | Flatten a directory tree |
-| `fnm` | Node.js version manager |
-| `gh` | GitHub CLI |
-| `git-ai` | Write commit messages and pull requests with AI |
-| `go` | Go toolchain |
-| `http-server-rs` | Static HTTP server |
-| `hyperfine` | Benchmarking tool |
-| `just` | Command runner |
-| `lightpanda` | Headless browser for AI and automation |
-| `nodejs-lts` | Node.js, LTS version |
-| `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) |
-| `oha` | HTTP load generator |
-| `opencode` | AI coding agent for the terminal |
-| `pi` | AI coding agent for the terminal |
-| `procplot` | Record a command's resource usage as CSV |
-| `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` |
-| `rrm` | Find and remove files recursively |
-| `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research |
-| `terraform` | Infrastructure as code tool |
-| `vacpack` | Compression utility (was `8zip`) |
-| `vultr-cli` | Vultr command line tool |
-| `zenith` | System monitor |
+| Package | Description | Linux | MacOS | Windows |
+| --- | --- | :---: | :---: | :---: |
+| `bifrost` | AI gateway, with a [service](#bifrost-service) | ✅ | | |
+| `cargo-xfmt` | Format Rust code with unstable options on stable Rust | ✅ | ✅ | ✅ |
+| `claude-code` | AI coding agent, run as `claude` ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)) | ✅ | ✅ | ✅ |
+| `deno` | JavaScript and TypeScript runtime | ✅ | ✅ | ✅ |
+| `eza` | Modern alternative to `ls` | ✅ | ✅ | ✅ |
+| `flatdir` | Flatten a directory tree | ✅ | ✅ | ✅ |
+| `fnm` | Node.js version manager | ✅ | ✅ | |
+| `gh` | GitHub CLI | ✅ | ✅ | ✅ |
+| `git-ai` | Write commit messages and pull requests with AI | ✅ | ✅ | ✅ |
+| `go` | Go toolchain | ✅ | ✅ | ✅ |
+| `http-server-rs` | Static HTTP server | ✅ | ✅ | ✅ |
+| `hyperfine` | Benchmarking tool | ✅ | ✅ | ✅ |
+| `just` | Command runner | ✅ | ✅ | ✅ |
+| `lightpanda` | Headless browser for AI and automation | ✅ | ✅ | |
+| `nodejs-lts` | Node.js, LTS version | ✅ | ✅ | ✅ |
+| `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) | ✅ | ✅ | ✅ |
+| `oha` | HTTP load generator | ✅ | ✅ | ✅ |
+| `opencode` | AI coding agent for the terminal | ✅ | ✅ | ✅ |
+| `pi` | AI coding agent for the terminal | ✅ | ✅ | ✅ |
+| `procplot` | Record a command's resource usage as CSV | ✅ | ✅ | ✅ |
+| `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` | ✅ | ✅ | ✅ |
+| `rrm` | Find and remove files recursively | ✅ | ✅ | ✅ |
+| `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research | ✅ | ✅ | ✅ |
+| `terraform` | Infrastructure as code tool | ✅ | ✅ | ✅ |
+| `vacpack` | Compression utility (was `8zip`) | ✅ | ✅ | ✅ |
+| `vultr-cli` | Vultr command line tool | ✅ | ✅ | ✅ |
+| `zenith` | System monitor | ✅ | ✅ | |
 
 ## Package Managers
 
