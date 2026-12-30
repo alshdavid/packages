@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Installs a package from the live dnf repository in a throwaway container.
 #
-#   testing/dnf.bash [package]                     (default: just)
+#   testing/dnf.bash [package]                     (default: 8zip)
 #   IMAGE=amazonlinux:2023 testing/dnf.bash [package]
 set -euo pipefail
 
-PACKAGE="${1:-just}"
+PACKAGE="${1:-8zip}"
 IMAGE="${IMAGE:-fedora:latest}"
 
 echo "TESTING: dnf install $PACKAGE ($IMAGE)"
@@ -29,8 +29,8 @@ if [ "$SOURCE" != "alshdavid" ]; then
   exit 1
 fi
 
-if [ "$PACKAGE" = "just" ]; then
-  just --version
+if [ "$PACKAGE" = "8zip" ]; then
+  8zip --help
 fi
 CONTAINER
 then
