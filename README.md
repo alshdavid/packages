@@ -1,6 +1,31 @@
 # Package Mirrors
 
-This repo contains mirrors for commonly used applications. Applications are repackaged into multiple archive formats with names and package directory structures normalized.
+This repo contains mirrors for commonly used applications.
+
+## Package List
+
+Names are for `apt`, `dnf` and `brew`.
+
+| Package | Description |
+| --- | --- |
+| `8zip` | Compression utility |
+| `deno` | JavaScript and TypeScript runtime |
+| `eza` | Modern alternative to `ls` |
+| `flatdir` | Flatten a directory tree |
+| `fnm` | Node.js version manager |
+| `gh` | GitHub CLI |
+| `go` | Go toolchain |
+| `http-server-rs` | Static HTTP server |
+| `hyperfine` | Benchmarking tool |
+| `just` | Command runner |
+| `nodejs-lts` | Node.js, LTS version |
+| `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) |
+| `oha` | HTTP load generator |
+| `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` |
+| `rrm` | Find and remove files recursively |
+| `terraform` | Infrastructure as code tool |
+| `vultr-cli` | Vultr command line tool |
+| `zenith` | System monitor |
 
 ## Package Managers
 
@@ -49,31 +74,6 @@ curl -L https://github.com/alshdavid/mirrors/releases/download/gh-latest/gh-linu
 ```
 
 Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`, as `.tar.gz`, `.tar.xz` or `.zip`. See [all releases](https://github.com/alshdavid/mirrors/releases).
-
-## Package List
-
-Names are for `apt`, `dnf` and `brew`.
-
-| Package | Description |
-| --- | --- |
-| `8zip` | Compression utility |
-| `deno` | JavaScript and TypeScript runtime |
-| `eza` | Modern alternative to `ls` |
-| `flatdir` | Flatten a directory tree |
-| `fnm` | Node.js version manager |
-| `gh` | GitHub CLI |
-| `go` | Go toolchain |
-| `http-server-rs` | Static HTTP server |
-| `hyperfine` | Benchmarking tool |
-| `just` | Command runner |
-| `nodejs-lts` | Node.js, LTS version |
-| `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) |
-| `oha` | HTTP load generator |
-| `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` |
-| `rrm` | Find and remove files recursively |
-| `terraform` | Infrastructure as code tool |
-| `vultr-cli` | Vultr command line tool |
-| `zenith` | System monitor |
 
 ## References
 
