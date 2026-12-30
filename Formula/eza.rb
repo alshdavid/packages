@@ -2,7 +2,7 @@
 class Eza < Formula
   desc "Modern alternative to ls"
   homepage "https://github.com/eza-community/eza"
-  url "https://github.com/alshdavid/mirrors/releases/download/eza-0.23.5/eza-0.23.5-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/eza-0.23.5/eza-0.23.5-macos-arm64.tar.xz"
   version "0.23.5"
   sha256 "2cbb74d2c243bc9a06db0459c002b1ca0cc9f64548a9ab9db768951c354ee18e"
   license "EUPL-1.2"

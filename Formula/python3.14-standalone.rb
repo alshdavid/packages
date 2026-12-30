@@ -2,7 +2,7 @@
 class Python314Standalone < Formula
   desc "Self-contained build of Python 3.14"
   homepage "https://github.com/astral-sh/python-build-standalone"
-  url "https://github.com/alshdavid/mirrors/releases/download/python-3.14.11/python-3.14.11-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/python-3.14.11/python-3.14.11-macos-arm64.tar.xz"
   version "3.14.11"
   sha256 "260ebe906c3b227ecd833aee1e9a42d723914a094a7f232fd99790d27de80701"
   license "Python-2.0.1"

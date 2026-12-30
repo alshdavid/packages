@@ -2,7 +2,7 @@
 class Flatdir < Formula
   desc "Flatten a directory tree"
   homepage "https://github.com/alshlabs/flatdir"
-  url "https://github.com/alshdavid/mirrors/releases/download/flatdir-0.0.5/flatdir-0.0.5-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.5/flatdir-0.0.5-macos-arm64.tar.xz"
   version "0.0.5"
   sha256 "dd79f8ac304133d373141fb2f276354a6c738dcb361d88ac36e4ddd2c4a107c4"
 

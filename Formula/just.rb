@@ -2,7 +2,7 @@
 class Just < Formula
   desc "Command runner"
   homepage "https://github.com/casey/just"
-  url "https://github.com/alshdavid/mirrors/releases/download/just-1.60.0/just-1.60.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/just-1.60.0/just-1.60.0-macos-arm64.tar.xz"
   version "1.60.0"
   sha256 "81d2b7bfa5af20bf66ac35fcbd25335b0d9f1d9d9e3fa5da6d20350569c5d5d0"
   license "CC0-1.0"

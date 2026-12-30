@@ -2,7 +2,7 @@
 class Python313Standalone < Formula
   desc "Self-contained build of Python 3.13"
   homepage "https://github.com/astral-sh/python-build-standalone"
-  url "https://github.com/alshdavid/mirrors/releases/download/python-3.13.18/python-3.13.18-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/python-3.13.18/python-3.13.18-macos-arm64.tar.xz"
   version "3.13.18"
   sha256 "f5364a0e7203abd483416a2d9b2dc9b327ccb4f8a45f129d710f916b1fa8c18c"
   license "Python-2.0.1"

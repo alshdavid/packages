@@ -2,7 +2,7 @@
 class Python315Standalone < Formula
   desc "Self-contained build of Python 3.15"
   homepage "https://github.com/astral-sh/python-build-standalone"
-  url "https://github.com/alshdavid/mirrors/releases/download/python-3.15.3/python-3.15.3-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/python-3.15.3/python-3.15.3-macos-arm64.tar.xz"
   version "3.15.3"
   sha256 "dd4e7be3415323e1c1ac65f863a63cf6b65ccc9e5474be6587617c701a196be5"
   license "Python-2.0.1"

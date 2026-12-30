@@ -2,7 +2,7 @@
 class Deno < Formula
   desc "Runtime for JavaScript and TypeScript"
   homepage "https://github.com/denoland/deno"
-  url "https://github.com/alshdavid/mirrors/releases/download/deno-2.9.10/deno-2.9.10-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/deno-2.9.10/deno-2.9.10-macos-arm64.tar.xz"
   version "2.9.10"
   sha256 "0602e623c7974b40de9f0cf42cc9779e088517626aac60206689895b6f36c4e7"
   license "MIT"

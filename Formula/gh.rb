@@ -2,7 +2,7 @@
 class Gh < Formula
   desc "GitHub command line tool"
   homepage "https://github.com/cli/cli"
-  url "https://github.com/alshdavid/mirrors/releases/download/gh-2.108.0/gh-2.108.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/gh-2.108.0/gh-2.108.0-macos-arm64.tar.xz"
   version "2.108.0"
   sha256 "0daeec15bc9f2eb27d379b6194586db5837c17debc41c42eaf4547af2fd316c0"
   license "MIT"

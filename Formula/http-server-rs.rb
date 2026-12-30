@@ -2,7 +2,7 @@
 class HttpServerRs < Formula
   desc "Static HTTP server for local development"
   homepage "https://github.com/alshlabs/http-server-rs"
-  url "https://github.com/alshdavid/mirrors/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/http-server-rs-0.0.93/http-server-rs-0.0.93-macos-arm64.tar.xz"
   version "0.0.93"
   sha256 "177bb3e766693ecfcee9212896b5c548ee881b98774adfb28c2cdbdb45d0aa80"
   license "MIT"

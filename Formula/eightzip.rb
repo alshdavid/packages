@@ -2,7 +2,7 @@
 class Eightzip < Formula
   desc "Compression utility with a consistent command line"
   homepage "https://github.com/alshlabs/8zip"
-  url "https://github.com/alshdavid/mirrors/releases/download/8zip-0.0.24/8zip-0.0.24-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/8zip-0.0.24/8zip-0.0.24-macos-arm64.tar.xz"
   version "0.0.24"
   sha256 "8b502df3a51dc0cb24a94791f408a2a3e3e460242f4711810c2a6783e88fe450"
 

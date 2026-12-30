@@ -2,7 +2,7 @@
 class VultrCli < Formula
   desc "Command line tool for Vultr services"
   homepage "https://github.com/vultr/vultr-cli"
-  url "https://github.com/alshdavid/mirrors/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-macos-arm64.tar.xz"
   version "3.12.0"
   sha256 "0adab836f9fb4bc2534b4fff4f07941c4e21fc017ced6d46efbb40ac8fb95b8c"
   license "Apache-2.0"

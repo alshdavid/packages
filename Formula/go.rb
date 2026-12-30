@@ -2,7 +2,7 @@
 class Go < Formula
   desc "Go programming language toolchain"
   homepage "https://go.dev"
-  url "https://github.com/alshdavid/mirrors/releases/download/go-1.27.5/go-1.27.5-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/go-1.27.5/go-1.27.5-macos-arm64.tar.xz"
   version "1.27.5"
   sha256 "8810f6532dbb7fec6f82e3b00bca645d4631d4846c85f777cba62135f7a03031"
   license "BSD-3-Clause"

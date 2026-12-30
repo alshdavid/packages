@@ -2,7 +2,7 @@
 class Python311Standalone < Formula
   desc "Self-contained build of Python 3.11"
   homepage "https://github.com/astral-sh/python-build-standalone"
-  url "https://github.com/alshdavid/mirrors/releases/download/python-3.11.18/python-3.11.18-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/python-3.11.18/python-3.11.18-macos-arm64.tar.xz"
   version "3.11.18"
   sha256 "33037456afc6593afc4afa6358d22c325d2c8a306025bc086e393b6347cc84bb"
   license "Python-2.0.1"

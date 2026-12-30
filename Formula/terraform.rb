@@ -2,7 +2,7 @@
 class Terraform < Formula
   desc "Infrastructure as code tool"
   homepage "https://github.com/hashicorp/terraform"
-  url "https://github.com/alshdavid/mirrors/releases/download/terraform-1.17.3/terraform-1.17.3-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/terraform-1.17.3/terraform-1.17.3-macos-arm64.tar.xz"
   version "1.17.3"
   sha256 "bcacea71b2c3bc17c7809eb25933026c613322aea16c8d0ccbdd40fd9f412e3d"
   license "BUSL-1.1"

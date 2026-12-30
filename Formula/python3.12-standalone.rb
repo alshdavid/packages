@@ -2,7 +2,7 @@
 class Python312Standalone < Formula
   desc "Self-contained build of Python 3.12"
   homepage "https://github.com/astral-sh/python-build-standalone"
-  url "https://github.com/alshdavid/mirrors/releases/download/python-3.12.16/python-3.12.16-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/python-3.12.16/python-3.12.16-macos-arm64.tar.xz"
   version "3.12.16"
   sha256 "1e08773f1f29c4eb2a88517992b878ffabd8c8ada9788b195334ad2cabd0b3b2"
   license "Python-2.0.1"

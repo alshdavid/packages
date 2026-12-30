@@ -2,7 +2,7 @@
 class Zenith < Formula
   desc "Terminal system monitor with zoomable charts"
   homepage "https://github.com/bvaisvil/zenith"
-  url "https://github.com/alshdavid/mirrors/releases/download/zenith-0.15.2/zenith-0.15.2-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/zenith-0.15.2/zenith-0.15.2-macos-arm64.tar.xz"
   version "0.15.2"
   sha256 "8372c0cb0111f7f716737e4637df80ee0431d58ff0e5ae108e23312814cdf06b"
   license "MIT"

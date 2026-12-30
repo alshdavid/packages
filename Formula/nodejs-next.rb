@@ -2,7 +2,7 @@
 class NodejsNext < Formula
   desc "Node.js JavaScript runtime (newest version)"
   homepage "https://nodejs.org"
-  url "https://github.com/alshdavid/mirrors/releases/download/nodejs-26.15.1/nodejs-26.15.1-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/nodejs-26.15.1/nodejs-26.15.1-macos-arm64.tar.xz"
   version "26.15.1"
   sha256 "ddab1564d41e79cc2ea0446bce8cc499f93a6e1ee28d78e1a58edad0853a4c84"
   license "MIT"
