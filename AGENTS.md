@@ -105,7 +105,7 @@ This example adds a tool called `mytool`.
 
 3. Add `"mytool"` to the `latest` list in `site/cmd/republish-latest.mts`. Without this there is no `mytool-latest` release, and packaging fails.
 
-Run the script to try it. It needs `gh`, `jq`, `wget` and [`8zip`](https://github.com/alshlabs/8zip), and publishes nothing:
+Run the script to try it. It needs `gh`, `jq`, `wget` and [`vacpack`](https://github.com/alshlabs/binutils), and publishes nothing:
 
 ```bash
 bash scripts/pkg_mytool.bash
@@ -145,7 +145,7 @@ A tool with one program per platform usually needs nothing else. Otherwise:
 | --- | --- | --- |
 | A whole folder on Linux | `contents` with `src: "."` into `/opt/alshdavid/…`, and `link` entries | `go` |
 | A whole folder on macOS | `brew.commands` | `go` |
-| A formula name that is allowed, as they can't start with a digit | `brew.name`. The package name becomes an alias | `8zip` |
+| A different formula name | `brew.name`. The package name becomes an alias | `nodejs` |
 | Several commands on Windows, or another command name | `scoop.bin` | `go`, `python3.13-standalone` |
 | Data that survives Windows upgrades | `scoop.path`, `scoop.persist`, `scoop.postInstall` | `nodejs` |
 | A program that needs `VCRUNTIME140.dll` | `scoop.vcredist: true` | `hyperfine` |

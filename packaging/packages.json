@@ -1,37 +1,5 @@
 [
   {
-    "name": "8zip",
-    "mirror": "8zip",
-    "version": {
-      "release": "8zip-latest"
-    },
-    "release": 1,
-    "description": "Compression utility with a consistent command line",
-    "homepage": "https://github.com/alshlabs/8zip",
-    "repo": "alshlabs/8zip",
-    "tag": "{version}",
-    "license": "LicenseRef-None",
-    "contents": [
-      {
-        "src": "8zip",
-        "dst": "/usr/bin/8zip"
-      }
-    ],
-    "elf": [
-      "8zip"
-    ],
-    "test": "8zip --help",
-    "brew": {
-      "name": "eightzip",
-      "dependencies": [
-        "xz"
-      ]
-    },
-    "scoop": {
-      "vcredist": true
-    }
-  },
-  {
     "name": "bifrost",
     "mirror": "bifrost",
     "version": {
@@ -1127,6 +1095,35 @@
       "terraform"
     ],
     "test": "terraform --version"
+  },
+  {
+    "name": "vacpack",
+    "mirror": "vacpack",
+    "version": {
+      "release": "vacpack-latest"
+    },
+    "release": 1,
+    "description": "Compression utility with a consistent command line",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "vacpack-v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "vacpack",
+        "dst": "/usr/bin/vacpack"
+      }
+    ],
+    "elf": [
+      "vacpack"
+    ],
+    "test": "vacpack --version",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "vultr-cli",

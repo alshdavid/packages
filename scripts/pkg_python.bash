@@ -37,13 +37,13 @@ for ((i=0; i<VERSIONS_LEN; i++)); do
 
     echo "EXTRACTING"
     mkdir $TMP_DIR/binaries        
-    8zip extract --strip-components 1 --output $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH $TMP_DIR/download/$BASENAME
+    vacpack extract --strip-components 1 --output $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH $TMP_DIR/download/$BASENAME
 
     echo "REPACKING"
     mkdir -p "$ROOT_DIR/binaries/$PACKAGE-$VERSION"
-    8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
-    8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
-    8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
+    vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
+    vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
+    vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
   done
 
   echo "{\"package\":\"$PACKAGE\",\"version\":\"${VERSION}\"}" > $ROOT_DIR/binaries/$PACKAGE-$VERSION/meta.json

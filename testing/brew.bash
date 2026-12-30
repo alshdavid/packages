@@ -2,10 +2,10 @@
 # Installs a package from the live Homebrew tap, then removes it. Needs an Apple
 # Silicon Mac that doesn't have the package yet.
 #
-#   testing/brew.bash [package]                    (default: 8zip)
+#   testing/brew.bash [package]                    (default: vacpack)
 set -euo pipefail
 
-PACKAGE="${1:-8zip}"
+PACKAGE="${1:-vacpack}"
 TAP="alshdavid/packages"
 
 echo "TESTING: brew install $TAP/$PACKAGE"

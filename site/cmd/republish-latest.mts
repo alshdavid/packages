@@ -15,7 +15,6 @@ import { getLatestNodejsLTS } from "../platform/nodejs.mts";
 import { isWholeVersion } from "../platform/repackage-versions/infer-format.mts";
 
 const latest: Array<string> = [
-  "8zip",
   "bifrost",
   "claude-code",
   "deno",
@@ -34,6 +33,7 @@ const latest: Array<string> = [
   "pi",
   "rrm",
   "terraform",
+  "vacpack",
   "vultr-cli",
   "zenith",
 ];

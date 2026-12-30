@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Installs a package from the live apt repository in a throwaway container.
 #
-#   testing/apt.bash [package]                     (default: 8zip)
+#   testing/apt.bash [package]                     (default: vacpack)
 #   IMAGE=ubuntu:24.04 testing/apt.bash [package]
 set -euo pipefail
 
-PACKAGE="${1:-8zip}"
+PACKAGE="${1:-vacpack}"
 IMAGE="${IMAGE:-debian:stable}"
 
 echo "TESTING: apt install $PACKAGE ($IMAGE)"
@@ -37,8 +37,8 @@ fi
 echo "INSTALLING"
 apt-get install -y "$PACKAGE"
 
-if [ "$PACKAGE" = "8zip" ]; then
-  8zip --help
+if [ "$PACKAGE" = "vacpack" ]; then
+  vacpack --help
 fi
 CONTAINER
 then

@@ -53,9 +53,9 @@ for PLATFORM in "${!FILES[@]}"; do
   mv $TMP_DIR/download/$PLATFORM $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM/lightpanda
   cp $TMP_DIR/download/LICENSE $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM/
   chmod +x $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM/lightpanda
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
 done
 
 echo "{\"package\":\"$PACKAGE\",\"version\":\"${VERSION}\"}" > $ROOT_DIR/binaries/$PACKAGE-$VERSION/meta.json

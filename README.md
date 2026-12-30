@@ -8,7 +8,6 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith`
 
 | Package | Description |
 | --- | --- |
-| `8zip` | Compression utility |
 | `bifrost` | AI gateway, with a [service](#bifrost-service) |
 | `claude-code` | AI coding agent, run as `claude` ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)) |
 | `deno` | JavaScript and TypeScript runtime |
@@ -29,6 +28,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith`
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` |
 | `rrm` | Find and remove files recursively |
 | `terraform` | Infrastructure as code tool |
+| `vacpack` | Compression utility (was `8zip`) |
 | `vultr-cli` | Vultr command line tool |
 | `zenith` | System monitor |
 

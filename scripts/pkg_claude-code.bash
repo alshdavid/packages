@@ -42,9 +42,9 @@ while read -r PLATFORM UPSTREAM FILE; do
   cp $TMP_DIR/download/LICENSE.md $DIR/
 
   echo "REPACKING $PLATFORM"
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $DIR .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $DIR .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $DIR .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $DIR .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $DIR .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $DIR .
   # These are large, so don't keep every platform on disk at once
   rm -rf $DIR
 done <<PLATFORMS

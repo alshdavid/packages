@@ -1,8 +1,8 @@
 # Installs a package from the live Scoop bucket, then removes it. Needs a
 # Windows PC with Scoop and Git that doesn't have the package yet.
 #
-#   testing/scoop.ps1 [package]                    (default: 8zip)
-param([string] $Package = '8zip')
+#   testing/scoop.ps1 [package]                    (default: vacpack)
+param([string] $Package = 'vacpack')
 $ErrorActionPreference = 'Stop'
 
 $root = if ($env:SCOOP) { $env:SCOOP } else { "$env:USERPROFILE\scoop" }

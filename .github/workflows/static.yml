@@ -29,12 +29,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - run: curl -L https://github.com/alshlabs/8zip/releases/latest/download/8zip-linux-amd64.tar.gz | tar -xzf - -C /usr/local/bin
+      - run: curl -L https://github.com/alshlabs/binutils/releases/download/vacpack-latest/vacpack-linux-amd64.tar.gz | tar -xzf - -C /usr/local/bin
       - run: mkdir -p $HOME/.local/nodejs && VERSION=$(curl -sL https://nodejs.org/dist/index.tab | awk 'NR > 1 && $10 != "-" && !v { v = $1 } END { print v }') && curl -L https://nodejs.org/download/release/$VERSION/node-$VERSION-linux-x64.tar.gz | tar --strip-components=1 -xzf - -C $HOME/.local/nodejs && echo "$HOME/.local/nodejs/bin" >> $GITHUB_PATH
       - run: npm install
-
-      - name: pkg_8zip
-        run: bash ./scripts/pkg_8zip.bash
 
       - name: pkg_bifrost
         run: bash ./scripts/pkg_bifrost.bash
@@ -92,6 +89,9 @@ jobs:
 
       - name: pkg_terraform
         run: bash ./scripts/pkg_terraform.bash
+
+      - name: pkg_vacpack
+        run: bash ./scripts/pkg_vacpack.bash
 
       - name: pkg_vultr-cli
         run: bash ./scripts/pkg_vultr-cli.bash

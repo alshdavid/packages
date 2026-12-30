@@ -29,11 +29,11 @@ wget -q -P $TMP_DIR/download https://raw.githubusercontent.com/$REPO/refs/tags/$
 
 echo "EXTRACTING"
 mkdir $TMP_DIR/binaries
-8zip extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-amd64   $TMP_DIR/download/opencode-linux-x64.tar.gz
-8zip extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-arm64   $TMP_DIR/download/opencode-linux-arm64.tar.gz
-8zip extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-macos-arm64   $TMP_DIR/download/opencode-darwin-arm64.zip
-8zip extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-windows-amd64 $TMP_DIR/download/opencode-windows-x64.zip
-8zip extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-windows-arm64 $TMP_DIR/download/opencode-windows-arm64.zip
+vacpack extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-amd64   $TMP_DIR/download/opencode-linux-x64.tar.gz
+vacpack extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-arm64   $TMP_DIR/download/opencode-linux-arm64.tar.gz
+vacpack extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-macos-arm64   $TMP_DIR/download/opencode-darwin-arm64.zip
+vacpack extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-windows-amd64 $TMP_DIR/download/opencode-windows-x64.zip
+vacpack extract --output $TMP_DIR/binaries/$PACKAGE-$VERSION-windows-arm64 $TMP_DIR/download/opencode-windows-arm64.zip
 
 mkdir -p "$ROOT_DIR/binaries/$PACKAGE-$VERSION"
 for PLATFORM in linux-amd64 linux-arm64 macos-arm64 windows-amd64 windows-arm64; do
@@ -41,9 +41,9 @@ for PLATFORM in linux-amd64 linux-arm64 macos-arm64 windows-amd64 windows-arm64;
   chmod +x $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM/opencode*
   # Upstream's archives don't include the licence
   cp $TMP_DIR/download/LICENSE $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM/
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
-  8zip compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
+  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$PLATFORM.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$PLATFORM .
 done
 
 echo "{\"package\":\"$PACKAGE\",\"version\":\"${VERSION}\"}" > $ROOT_DIR/binaries/$PACKAGE-$VERSION/meta.json
