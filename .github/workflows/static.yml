@@ -75,6 +75,9 @@ jobs:
       - name: pkg_oha
         run: bash ./scripts/pkg_oha.bash
 
+      - name: pkg_pi
+        run: bash ./scripts/pkg_pi.bash
+
       - name: pkg_python
         run: bash ./scripts/pkg_python.bash
 

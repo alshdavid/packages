@@ -684,6 +684,51 @@
     }
   },
   {
+    "name": "pi",
+    "mirror": "pi",
+    "version": {
+      "release": "pi-latest"
+    },
+    "release": 1,
+    "description": "AI coding agent for the terminal",
+    "homepage": "https://pi.dev",
+    "repo": "earendil-works/pi",
+    "tag": "v{version}",
+    "license": "MIT",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": ".",
+        "dst": "/opt/alshdavid/pi"
+      },
+      {
+        "link": "/opt/alshdavid/pi/pi",
+        "dst": "/usr/bin/pi"
+      }
+    ],
+    "elf": [
+      "pi"
+    ],
+    "conflicts": {
+      "rpm": [
+        "cln",
+        "pi-coding-agent"
+      ]
+    },
+    "test": "pi --version",
+    "brew": {
+      "commands": [],
+      "conflicts": [
+        "pi-coding-agent"
+      ],
+      "install": [
+        "bin.write_exec_script libexec/\"pi\""
+      ]
+    }
+  },
+  {
     "name": "python3.11-standalone",
     "mirror": "python",
     "version": {
