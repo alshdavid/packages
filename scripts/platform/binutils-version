@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Prints the newest version of a tool in alshlabs/binutils, which tags releases
+# as {tool}-v{version}.
+#
+#   binutils-version <tool>
+set -euo pipefail
+
+# Releases of every tool are listed together, so the repo's newest release may
+# be another tool's. One that is still being uploaded doesn't have every file yet
+VERSION="$(gh api --paginate "repos/alshlabs/binutils/releases?per_page=100" --jq "
+  .[] | select((.draft or .prerelease) | not)
+  | select([.assets[] | select(.state == \"uploaded\")] | length >= 5)
+  | .tag_name | select(startswith(\"$1-v\")) | ltrimstr(\"$1-v\")" | sort -V | tail -n 1)"
+if [ -z "$VERSION" ]; then
+  echo "No $1 release found in alshlabs/binutils" >&2
+  exit 1
+fi
+echo "$VERSION"

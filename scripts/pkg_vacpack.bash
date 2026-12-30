@@ -6,16 +6,7 @@ PATH="$SCRIPT_DIR/platform:$PATH"
 
 PACKAGE="vacpack"
 REPO="alshlabs/binutils"
-# That repo releases several tools, so its newest release may be another one's.
-# Releases that are still being uploaded don't have every file yet
-VERSION=$(gh api --paginate "repos/$REPO/releases?per_page=100" --jq "
-  .[] | select((.draft or .prerelease) | not)
-  | select([.assets[] | select(.state == \"uploaded\")] | length >= 5)
-  | .tag_name | select(startswith(\"$PACKAGE-v\")) | ltrimstr(\"$PACKAGE-v\")" | sort -V | tail -n 1)
-if [ -z "$VERSION" ]; then
-  echo "No $PACKAGE release found in $REPO" >&2
-  exit 1
-fi
+VERSION=$(binutils-version $PACKAGE)
 
 rm -rf $TMP_DIR/download
 rm -rf $TMP_DIR/extracted

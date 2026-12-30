@@ -5,8 +5,8 @@ TMP_DIR="$ROOT_DIR/tmp"
 PATH="$SCRIPT_DIR/platform:$PATH"
 
 PACKAGE="flatdir"
-REPO="alshlabs/flatdir"
-VERSION=$(gh release view --json tagName --repo $REPO | jq -r '.tagName | ltrimstr("v")')
+REPO="alshlabs/binutils"
+VERSION=$(binutils-version $PACKAGE)
 
 rm -rf $TMP_DIR/download
 rm -rf $TMP_DIR/extracted
@@ -20,11 +20,11 @@ fi
 
 echo "FETCHING"
 mkdir -p $TMP_DIR/download          
-wget -q -O $TMP_DIR/download/linux-amd64.tar.gz   https://github.com/$REPO/releases/download/$VERSION/$PACKAGE-linux-amd64.tar.gz
-wget -q -O $TMP_DIR/download/linux-arm64.tar.gz   https://github.com/$REPO/releases/download/$VERSION/$PACKAGE-linux-arm64.tar.gz
-wget -q -O $TMP_DIR/download/macos-arm64.tar.gz   https://github.com/$REPO/releases/download/$VERSION/$PACKAGE-macos-arm64.tar.gz
-wget -q -O $TMP_DIR/download/windows-amd64.tar.gz https://github.com/$REPO/releases/download/$VERSION/$PACKAGE-windows-amd64.tar.gz
-wget -q -O $TMP_DIR/download/windows-arm64.tar.gz https://github.com/$REPO/releases/download/$VERSION/$PACKAGE-windows-arm64.tar.gz
+wget -q -O $TMP_DIR/download/linux-amd64.tar.gz   https://github.com/$REPO/releases/download/$PACKAGE-v$VERSION/$PACKAGE-linux-amd64.tar.gz
+wget -q -O $TMP_DIR/download/linux-arm64.tar.gz   https://github.com/$REPO/releases/download/$PACKAGE-v$VERSION/$PACKAGE-linux-arm64.tar.gz
+wget -q -O $TMP_DIR/download/macos-arm64.tar.gz   https://github.com/$REPO/releases/download/$PACKAGE-v$VERSION/$PACKAGE-macos-arm64.tar.gz
+wget -q -O $TMP_DIR/download/windows-amd64.tar.gz https://github.com/$REPO/releases/download/$PACKAGE-v$VERSION/$PACKAGE-windows-amd64.tar.gz
+wget -q -O $TMP_DIR/download/windows-arm64.tar.gz https://github.com/$REPO/releases/download/$PACKAGE-v$VERSION/$PACKAGE-windows-arm64.tar.gz
 
 echo "EXTRACTING"
 mkdir $TMP_DIR/binaries        

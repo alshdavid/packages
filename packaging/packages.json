@@ -124,10 +124,13 @@
     },
     "release": 1,
     "description": "Flatten a directory tree",
-    "homepage": "https://github.com/alshlabs/flatdir",
-    "repo": "alshlabs/flatdir",
-    "tag": "{version}",
-    "license": "LicenseRef-None",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "flatdir-v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
     "contents": [
       {
         "src": "flatdir",
@@ -1052,10 +1055,13 @@
     },
     "release": 1,
     "description": "Recursively find and remove files",
-    "homepage": "https://github.com/alshlabs/rrm",
-    "repo": "alshlabs/rrm",
-    "tag": "{version}",
-    "license": "LicenseRef-None",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "rrm-v{version}",
+    "license": "MIT",
+    "licenseUpstream": [
+      "LICENSE"
+    ],
     "contents": [
       {
         "src": "rrm",
