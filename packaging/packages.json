@@ -26,6 +26,9 @@
       "dependencies": [
         "xz"
       ]
+    },
+    "scoop": {
+      "vcredist": true
     }
   },
   {
@@ -101,7 +104,10 @@
     "elf": [
       "flatdir"
     ],
-    "test": "flatdir --help"
+    "test": "flatdir --help",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "fnm",
@@ -212,6 +218,13 @@
         "bin/go",
         "bin/gofmt"
       ]
+    },
+    "scoop": {
+      "bin": [
+        "bin\\go.exe",
+        "bin\\gofmt.exe"
+      ],
+      "test": "go version && Set-Content m.go \"package main`nfunc main() { println(`\"built`\") }\" && go run m.go && gofmt -l m.go"
     }
   },
   {
@@ -238,7 +251,10 @@
     "elf": [
       "http-server-rs"
     ],
-    "test": "http-server-rs --version"
+    "test": "http-server-rs --version",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "hyperfine",
@@ -287,7 +303,10 @@
     "elf": [
       "hyperfine"
     ],
-    "test": "hyperfine --version"
+    "test": "hyperfine --version",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "just",
@@ -442,6 +461,22 @@
         "(libexec/\"lib/node_modules/npm/npmrc\").write \"prefix = #{HOMEBREW_PREFIX}\\n\""
       ],
       "test": "node --version && npm --version && npx --version && ! npm prefix -g | grep Cellar"
+    },
+    "scoop": {
+      "name": "nodejs-lts",
+      "path": [
+        "bin",
+        "."
+      ],
+      "persist": [
+        "bin",
+        "cache"
+      ],
+      "postInstall": [
+        "# Keep global packages when Node.js is upgraded",
+        "Set-Content -Value \"prefix=$persist_dir\\bin`ncache=$persist_dir\\cache\" -Path \"$dir\\node_modules\\npm\\npmrc\""
+      ],
+      "test": "node --version && npm --version && npx --version && npm install -g semver && semver 1.2.3 && node -e \"process.exit(require('child_process').execSync('npm prefix -g').includes('persist') ? 0 : 1)\""
     }
   },
   {
@@ -547,6 +582,21 @@
         "(libexec/\"lib/node_modules/npm/npmrc\").write \"prefix = #{HOMEBREW_PREFIX}\\n\""
       ],
       "test": "node --version && npm --version && npx --version && ! npm prefix -g | grep Cellar"
+    },
+    "scoop": {
+      "path": [
+        "bin",
+        "."
+      ],
+      "persist": [
+        "bin",
+        "cache"
+      ],
+      "postInstall": [
+        "# Keep global packages when Node.js is upgraded",
+        "Set-Content -Value \"prefix=$persist_dir\\bin`ncache=$persist_dir\\cache\" -Path \"$dir\\node_modules\\npm\\npmrc\""
+      ],
+      "test": "node --version && npm --version && npx --version && npm install -g semver && semver 1.2.3 && node -e \"process.exit(require('child_process').execSync('npm prefix -g').includes('persist') ? 0 : 1)\""
     }
   },
   {
@@ -573,7 +623,10 @@
     "elf": [
       "oha"
     ],
-    "test": "oha --version"
+    "test": "oha --version",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "python3.11-standalone",
@@ -619,6 +672,16 @@
         "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
       ],
       "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    },
+    "scoop": {
+      "bin": [
+        [
+          "python.exe",
+          "python3.11"
+        ]
+      ],
+      "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
+      "test": "python3.11 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.11 -m venv v && ./v/Scripts/pip --version"
     }
   },
   {
@@ -665,6 +728,16 @@
         "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
       ],
       "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    },
+    "scoop": {
+      "bin": [
+        [
+          "python.exe",
+          "python3.12"
+        ]
+      ],
+      "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
+      "test": "python3.12 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.12 -m venv v && ./v/Scripts/pip --version"
     }
   },
   {
@@ -711,6 +784,16 @@
         "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
       ],
       "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    },
+    "scoop": {
+      "bin": [
+        [
+          "python.exe",
+          "python3.13"
+        ]
+      ],
+      "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
+      "test": "python3.13 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.13 -m venv v && ./v/Scripts/pip --version"
     }
   },
   {
@@ -757,6 +840,16 @@
         "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
       ],
       "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    },
+    "scoop": {
+      "bin": [
+        [
+          "python.exe",
+          "python3.14"
+        ]
+      ],
+      "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
+      "test": "python3.14 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.14 -m venv v && ./v/Scripts/pip --version"
     }
   },
   {
@@ -803,6 +896,16 @@
         "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
       ],
       "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    },
+    "scoop": {
+      "bin": [
+        [
+          "python.exe",
+          "python3.15"
+        ]
+      ],
+      "notes": "Use a virtual environment. Packages installed with pip are lost on upgrade.",
+      "test": "python3.15 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.15 -m venv v && ./v/Scripts/pip --version"
     }
   },
   {
@@ -826,7 +929,10 @@
     "elf": [
       "rrm"
     ],
-    "test": "rrm --help"
+    "test": "rrm --help",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "terraform",

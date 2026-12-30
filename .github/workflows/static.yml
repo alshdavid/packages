@@ -260,7 +260,68 @@ jobs:
       - uses: actions/download-artifact@v7
         with: { name: "${{ env.ARTIFACT }}", path: "${{ runner.temp }}" }
       - run: mkdir "$RUNNER_TEMP/formulae" && tar -xf "$RUNNER_TEMP/$ARTIFACT.tar" -C "$RUNNER_TEMP/formulae"
-      - run: bash ./scripts/brew/publish-formulae.bash "$RUNNER_TEMP/formulae"
+      - run: bash ./scripts/platform/publish-files.bash brew "$RUNNER_TEMP/formulae" Formula Aliases
+
+  generate-scoop:
+    name: "🍨 Generate Scoop Manifests"
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    needs:
+      - release-latest
+    outputs:
+      changed: ${{ steps.generate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: mkdir -p $HOME/.local/nodejs && VERSION=$(curl -sL https://nodejs.org/dist/index.tab | awk 'NR > 1 && $10 != "-" && !v { v = $1 } END { print v }') && curl -L https://nodejs.org/download/release/$VERSION/node-$VERSION-linux-x64.tar.gz | tar --strip-components=1 -xzf - -C $HOME/.local/nodejs && echo "$HOME/.local/nodejs/bin" >> $GITHUB_PATH
+      - id: generate
+        run: |
+          node ./scripts/scoop/generate-manifests.mts ./tmp.scoop > "$RUNNER_TEMP/changed"
+          echo "changed=$(paste -sd ' ' "$RUNNER_TEMP/changed")" | tee -a "$GITHUB_OUTPUT"
+      - run: tar -cf scoop-generated.tar -C ./tmp.scoop .
+      - uses: actions/upload-artifact@v6
+        with: { name: scoop-generated, path: scoop-generated.tar, retention-days: 1 }
+
+  test-scoop:
+    name: "🍨 Test Scoop Manifests"
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    needs:
+      - generate-scoop
+    if: ${{ needs.generate-scoop.outputs.changed != '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v7
+        with: { name: scoop-generated }
+      - run: mkdir generated passed && tar -xf scoop-generated.tar -C generated
+      - shell: pwsh
+        env:
+          CHANGED: ${{ needs.generate-scoop.outputs.changed }}
+        run: ./scripts/scoop/test-manifests.ps1 ./generated ./passed @($env:CHANGED -split ' ')
+      - if: ${{ !cancelled() }}
+        run: tar -cf scoop-passed.tar -C ./passed .
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with: { name: scoop-passed, path: scoop-passed.tar, retention-days: 1 }
+
+  publish-scoop:
+    name: "🍨 Publish Scoop Manifests"
+    runs-on: ubuntu-24.04
+    needs:
+      - generate-scoop
+      - test-scoop
+    # Publish those that passed. One failing must not hold back the others
+    if: ${{ !cancelled() && needs.generate-scoop.result == 'success' && needs.generate-scoop.outputs.changed != '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: main }
+      - uses: actions/download-artifact@v7
+        with: { name: scoop-passed, path: "${{ runner.temp }}" }
+      - run: mkdir "$RUNNER_TEMP/manifests" && tar -xf "$RUNNER_TEMP/scoop-passed.tar" -C "$RUNNER_TEMP/manifests"
+      - run: bash ./scripts/platform/publish-files.bash scoop "$RUNNER_TEMP/manifests" bucket
 
   publish-pages:
     name: "📃 Publish Pages"

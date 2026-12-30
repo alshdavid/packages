@@ -4,7 +4,7 @@ This repo contains mirrors for commonly used applications.
 
 ## Package List
 
-Names are for `apt`, `dnf` and `brew`.
+Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't available for Windows.
 
 | Package | Description |
 | --- | --- |
@@ -41,7 +41,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdav
 sudo apt update
 
 # To install
- && sudo apt install gh
+sudo apt install gh
 ```
 
 ### Fedora / Amazon Linux 2023
@@ -64,6 +64,19 @@ brew install alshdavid/mirrors/gh
 ```
 
 Use the full name, as `brew install gh` installs Homebrew's own version. Python isn't added to `PATH`; run it with `$(brew --prefix)/opt/python3.13-standalone/bin/python3.13`.
+
+### Windows
+
+Needs [Scoop](https://scoop.sh) and Git (`scoop install git`).
+
+```powershell
+scoop bucket add alshdavid https://github.com/alshdavid/mirrors
+
+# To install
+scoop install alshdavid/gh
+```
+
+Use the full name, as `scoop install gh` installs Scoop's own version. If a tool reports that `VCRUNTIME140.dll` is missing, install the [Visual C++ runtime](https://aka.ms/vc14/vc_redist.x64.exe).
 
 ## Direct Binary Install
 

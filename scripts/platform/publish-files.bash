@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
-# Commits tested formulae to main. Does nothing if they are already there.
+# Commits generated package files to main. Does nothing if they are already there.
 #
-#   publish-formulae.bash <passed dir>
+#   publish-files.bash <label> <dir> <folder>...
+#
+# The commit message names the files that changed in the first folder.
 set -euo pipefail
 
-cp -RP "$1/." .
-git add Formula Aliases
+LABEL="$1" DIR="$2"
+shift 2
+
+cp -RP "$DIR/." .
+git add "$@"
 if git diff --cached --quiet; then
   echo "Nothing to publish"
   exit 0
@@ -13,7 +18,7 @@ fi
 
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git commit -m "brew: update $(git diff --cached --name-only -- Formula | sed 's|.*/||; s|\.rb$||' | paste -sd ' ' -)"
+git commit -m "$LABEL: update $(git diff --cached --name-only -- "$1" | sed 's|.*/||; s|\.[a-z]*$||' | paste -sd ' ' -)"
 
 # Someone may have pushed since the checkout
 for _ in 1 2 3 4 5; do

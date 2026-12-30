@@ -75,6 +75,24 @@ export type Package = {
     caveats?: string;
     test?: string;
   };
+  /// How the Scoop manifest differs. Tools with a single .exe need nothing
+  scoop?: {
+    /// Manifest name, if it isn't the package name
+    name?: string;
+    /// Commands to add, as a path or [path, name]
+    bin?: Array<string | Array<string>>;
+    /// Folders to add to PATH instead
+    path?: Array<string>;
+    /// Folders to keep when the package is upgraded
+    persist?: Array<string>;
+    /// PowerShell lines to run at the end of the installation
+    postInstall?: Array<string>;
+    /// Needs Microsoft's Visual C++ runtime
+    vcredist?: boolean;
+    notes?: string;
+    /// PowerShell command that proves the installed package works
+    test?: string;
+  };
 };
 
 export type Asset = {
