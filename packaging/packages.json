@@ -386,6 +386,32 @@
     "test": "just --version"
   },
   {
+    "name": "lightpanda",
+    "mirror": "lightpanda",
+    "version": {
+      "release": "lightpanda-latest"
+    },
+    "release": 1,
+    "description": "Headless browser for AI and automation",
+    "homepage": "https://lightpanda.io",
+    "repo": "lightpanda-io/browser",
+    "tag": "{version}",
+    "license": "AGPL-3.0-only",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "lightpanda",
+        "dst": "/usr/bin/lightpanda"
+      }
+    ],
+    "elf": [
+      "lightpanda"
+    ],
+    "test": "lightpanda version"
+  },
+  {
     "name": "nodejs",
     "mirror": "nodejs",
     "version": {

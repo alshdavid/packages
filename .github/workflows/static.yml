@@ -66,6 +66,9 @@ jobs:
       - name: pkg_just
         run: bash ./scripts/pkg_just.bash
 
+      - name: pkg_lightpanda
+        run: bash ./scripts/pkg_lightpanda.bash
+
       - name: pkg_node
         run: bash ./scripts/pkg_node.bash
 

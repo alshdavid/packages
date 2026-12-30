@@ -4,7 +4,7 @@ This repo contains mirrors for commonly used applications.
 
 ## Package List
 
-Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't available for Windows, and `bifrost` is only available for Linux.
+Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith` aren't available for Windows, and `bifrost` is only available for Linux.
 
 | Package | Description |
 | --- | --- |
@@ -19,6 +19,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't availa
 | `http-server-rs` | Static HTTP server |
 | `hyperfine` | Benchmarking tool |
 | `just` | Command runner |
+| `lightpanda` | Headless browser for AI and automation |
 | `nodejs-lts` | Node.js, LTS version |
 | `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) |
 | `oha` | HTTP load generator |

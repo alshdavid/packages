@@ -26,6 +26,7 @@ const latest: Array<string> = [
   "http-server-rs",
   "hyperfine",
   "just",
+  "lightpanda",
   "nodejs", // mismatched names
   "oha",
   "rrm",
