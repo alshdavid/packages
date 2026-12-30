@@ -50,7 +50,7 @@ sudo dnf install https://github.com/alshdavid/mirrors/releases/download/just-1.6
 
 Packages use the upstream name, so they can replace your distro's package of the same name, including during `apt upgrade`. For example, `nodejs` can move up several major versions.
 
-- **Node.js:** `nodejs` is the LTS version and `nodejs-next` is the newest. Only one can be installed at a time. Global npm tools stay when you switch, but ones with compiled parts may need `sudo npm rebuild -g`. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first, and use the name `nodejs-lts` because `nodejs` gets Amazon's version.
+- **Node.js:** Install `nodejs-lts` for the LTS version or `nodejs-next` for the newest. `nodejs-lts` is another name for this repo's `nodejs` package, and always gets this repo's version rather than your distro's. Only one can be installed at a time. Global npm tools stay when you switch, but ones with compiled parts may need `sudo npm rebuild -g`. On Fedora, use `--allowerasing` to replace the distro's version. On Amazon Linux, remove the distro's version first.
 - **Python:** `python3.11-standalone` to `python3.15-standalone` can be installed side by side and leave the system Python alone. Each adds one command, such as `python3.13`, in `/usr/local/bin`, which normally runs instead of the distro's `python3.13`. Use a virtual environment for your projects: `python3.13 -m venv .venv`.
 
 ### Supported Platforms
