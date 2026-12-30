@@ -1,1 +1,1 @@
-export const REPO = "alshdavid/mirrors";
+export const REPO = "alshdavid/packages";

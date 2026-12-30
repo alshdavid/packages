@@ -1,7 +1,7 @@
 [alshdavid]
 name=alshdavid mirrors
-baseurl=https://alshdavid.github.io/mirrors/rpm/
+baseurl=https://alshdavid.github.io/packages/rpm/
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
-gpgkey=https://alshdavid.github.io/mirrors/alshdavid.asc
+gpgkey=https://alshdavid.github.io/packages/alshdavid.asc

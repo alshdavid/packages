@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import * as url from "node:url";
 
-export const REPO = "alshdavid/mirrors";
+export const REPO = "alshdavid/packages";
 export const ROOT = path.resolve(
   path.dirname(url.fileURLToPath(import.meta.url)),
   "..",

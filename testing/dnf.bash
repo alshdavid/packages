@@ -12,7 +12,7 @@ echo "TESTING: dnf install $PACKAGE ($IMAGE)"
 
 if podman run --rm -i --env PACKAGE="$PACKAGE" "docker.io/library/$IMAGE" bash -s <<'CONTAINER'
 set -euo pipefail
-BASE_URL="https://alshdavid.github.io/mirrors"
+BASE_URL="https://alshdavid.github.io/packages"
 
 echo "ADDING REPO"
 curl -fsSL "$BASE_URL/alshdavid.repo" -o /etc/yum.repos.d/alshdavid.repo

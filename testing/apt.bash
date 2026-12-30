@@ -13,7 +13,7 @@ echo "TESTING: apt install $PACKAGE ($IMAGE)"
 if podman run --rm -i --env PACKAGE="$PACKAGE" "docker.io/library/$IMAGE" bash -s <<'CONTAINER'
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-BASE_URL="https://alshdavid.github.io/mirrors"
+BASE_URL="https://alshdavid.github.io/packages"
 
 apt-get update -qq
 apt-get install -y -qq curl ca-certificates >/dev/null 2>&1

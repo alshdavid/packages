@@ -6,7 +6,7 @@
 set -euo pipefail
 
 PACKAGE="${1:-8zip}"
-TAP="alshdavid/mirrors"
+TAP="alshdavid/packages"
 
 echo "TESTING: brew install $TAP/$PACKAGE"
 

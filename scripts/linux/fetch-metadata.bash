@@ -12,7 +12,7 @@
 set -euo pipefail
 
 LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="alshdavid/mirrors"
+REPO="alshdavid/packages"
 KIND="$1"
 OUT="$2"
 CHECK="$LINUX_DIR/check-$KIND.bash"

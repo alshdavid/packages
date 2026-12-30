@@ -30,14 +30,14 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm` and `zenith` aren't availa
 
 ## Package Managers
 
-The Linux repositories support amd64 and arm64, and are signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc). These can replace your distro's package of the same name.
+The Linux repositories support amd64 and arm64, and are signed with [this key](https://alshdavid.github.io/packages/alshdavid.asc). These can replace your distro's package of the same name.
 
 ### Debian / Ubuntu
 
 ```bash
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://alshdavid.github.io/mirrors/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/mirrors/apt/mirrors.txt apt/" \
+curl -fsSL https://alshdavid.github.io/packages/alshdavid.asc | sudo tee /etc/apt/keyrings/alshdavid.asc >/dev/null
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/packages/apt/mirrors.txt apt/" \
   | sudo tee /etc/apt/sources.list.d/alshdavid.list
 sudo apt update
 
@@ -48,7 +48,7 @@ sudo apt install gh
 ### Fedora / Amazon Linux 2023
 
 ```bash
-sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/mirrors/alshdavid.repo
+sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/packages/alshdavid.repo
 
 # To install
 sudo dnf install gh
@@ -69,11 +69,11 @@ Then open http://localhost:8080. Its config and data are in `/var/lib/bifrost`. 
 ### macOS (Apple Silicon)
 
 ```bash
-brew tap alshdavid/mirrors https://github.com/alshdavid/mirrors
-brew trust alshdavid/mirrors
+brew tap alshdavid/packages https://github.com/alshdavid/packages
+brew trust alshdavid/packages
 
 # To install
-brew install alshdavid/mirrors/gh
+brew install alshdavid/packages/gh
 ```
 
 Use the full name, as `brew install gh` installs Homebrew's own version. Python isn't added to `PATH`; run it with `$(brew --prefix)/opt/python3.13-standalone/bin/python3.13`.
@@ -83,7 +83,7 @@ Use the full name, as `brew install gh` installs Homebrew's own version. Python 
 Needs [Scoop](https://scoop.sh) and Git (`scoop install git`).
 
 ```powershell
-scoop bucket add alshdavid https://github.com/alshdavid/mirrors
+scoop bucket add alshdavid https://github.com/alshdavid/packages
 
 # To install
 scoop install alshdavid/gh
@@ -95,12 +95,12 @@ Use the full name, as `scoop install gh` installs Scoop's own version. If a tool
 
 ```bash
 # Download the latest GitHub CLI to the current directory
-curl -L https://github.com/alshdavid/mirrors/releases/download/gh-latest/gh-linux-amd64.tar.gz | tar -xzf - -C .
+curl -L https://github.com/alshdavid/packages/releases/download/gh-latest/gh-linux-amd64.tar.gz | tar -xzf - -C .
 ./gh --version
 ```
 
-Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`, as `.tar.gz`, `.tar.xz` or `.zip`. See [all releases](https://github.com/alshdavid/mirrors/releases).
+Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`, as `.tar.gz`, `.tar.xz` or `.zip`. See [all releases](https://github.com/alshdavid/packages/releases).
 
 ## References
 
-- Pages URL: [https://alshdavid.github.io/mirrors](https://alshdavid.github.io/mirrors)
+- Pages URL: [https://alshdavid.github.io/packages](https://alshdavid.github.io/packages)

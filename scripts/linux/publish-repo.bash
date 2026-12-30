@@ -13,8 +13,8 @@ set -euo pipefail
 
 LINUX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$(dirname "$LINUX_DIR")")"
-REPO="alshdavid/mirrors"
-SITE_URL="https://alshdavid.github.io/mirrors/"
+REPO="alshdavid/packages"
+SITE_URL="https://alshdavid.github.io/packages/"
 RELEASES_URL="https://github.com/$REPO/releases/download/"
 
 KIND="${1:-}"
@@ -45,6 +45,16 @@ list_apt() {
   awk '$1 == "Filename:" { file = $2 } $1 == "SHA256:" { print $2 "  " file }' "$1/Packages"
 }
 
+# Whether metadata uses the current addresses, which change if the repo is renamed
+addresses_apt() {
+  mirrors_txt | cmp -s - "$1/mirrors.txt"
+}
+
+# Metadata comes from the site and packages from GitHub Releases
+mirrors_txt() {
+  printf '%s\ttype:index\n%s\ttype:deb\n' "$SITE_URL" "$RELEASES_URL"
+}
+
 generate_apt() {
   # apt-ftparchive takes one directory at a time
   local dir file
@@ -70,8 +80,7 @@ generate_apt() {
     cp "$file" "$WORK/new/by-hash/SHA512/$(sha512sum "$file" | cut -d' ' -f1)"
   done
 
-  # Metadata comes from the site and packages from GitHub Releases
-  printf '%s\ttype:index\n%s\ttype:deb\n' "$SITE_URL" "$RELEASES_URL" > "$WORK/new/mirrors.txt"
+  mirrors_txt > "$WORK/new/mirrors.txt"
 }
 
 # Paths of the metadata files that repomd.xml lists
@@ -83,6 +92,11 @@ list_dnf() {
   zcat "$1/$(repomd_files "$1" | grep -- '-primary\.xml\.gz$')" | sed -n \
     -e 's|.*<checksum type="sha256" pkgid="YES">\([0-9a-f]*\)</checksum>.*|\1|;T next;h;:next' \
     -e 's|.*<location .*href="\([^"]*\)".*|\1|;T;H;x;s|\n|  |;p'
+}
+
+addresses_dnf() {
+  zcat "$1/$(repomd_files "$1" | grep -- '-primary\.xml\.gz$')" |
+    awk -v base="xml:base=\"$RELEASES_URL\"" '/<location / && !index($0, base) { bad = 1 } END { exit bad }'
 }
 
 generate_dnf() {
@@ -117,7 +131,7 @@ awk -F'\t' '{ sub(/^sha256:/, "", $4); print $4 "  " $1 "/" $2 }' "$WORK/selecte
 
 if [ "$found" = "0" ]; then
   "list_$KIND" "$WORK/current" | sort > "$WORK/current-SHA256SUMS"
-  if cmp -s "$WORK/current-SHA256SUMS" "$WORK/SHA256SUMS"; then
+  if cmp -s "$WORK/current-SHA256SUMS" "$WORK/SHA256SUMS" && "addresses_$KIND" "$WORK/current"; then
     echo "UP TO DATE"
     exit 0
   fi

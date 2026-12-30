@@ -34,7 +34,7 @@ function Invoke-Scoop {
 }
 
 # Scoop clones buckets from a Git repo
-$bucket = Join-Path $work 'alshdavid/mirrors'
+$bucket = Join-Path $work 'alshdavid/packages'
 Copy-Item $Generated $bucket -Recurse -Force
 git -C $bucket init -q -b main
 git -C $bucket add .

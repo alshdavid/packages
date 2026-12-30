@@ -10,7 +10,7 @@ Write-Host "TESTING: scoop install alshdavid/$Package"
 
 if (Test-Path "$root\apps\$Package") { throw "$Package is already installed" }
 if (!(Test-Path "$root\buckets\alshdavid")) {
-    scoop bucket add alshdavid https://github.com/alshdavid/mirrors
+    scoop bucket add alshdavid https://github.com/alshdavid/packages
 }
 
 scoop install "alshdavid/$Package"

@@ -13,7 +13,7 @@ fi
 
 GENERATED="$1" PASSED="$2"
 shift 2
-TAP="alshdavid/mirrors"
+TAP="alshdavid/packages"
 WORK="$(mktemp -d)"
 
 export HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1

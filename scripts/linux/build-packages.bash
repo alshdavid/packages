@@ -14,7 +14,7 @@ ROOT_DIR="$(dirname "$(dirname "$LINUX_DIR")")"
 BUILD_DIR="$ROOT_DIR/build/linux"
 OUT_DIR="$BUILD_DIR/out"
 NFPM="$BUILD_DIR/nfpm-2.49.2"
-REPO="alshdavid/mirrors"
+REPO="alshdavid/packages"
 
 export SIGNING_KEY="${SIGNING_KEY:?path to the private signing key}"
 export PUBLIC_KEY="${PUBLIC_KEY:-$ROOT_DIR/packaging/alshdavid.asc}"
