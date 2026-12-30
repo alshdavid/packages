@@ -35,7 +35,7 @@ test_formula() {
   brew audit --skip-style --formula "$TAP/$1" &&
     brew install "$TAP/$1" &&
     brew test "$TAP/$1" &&
-    brew uninstall "$TAP/$1"
+    brew uninstall --ignore-dependencies "$TAP/$1"
 }
 
 failed=()
