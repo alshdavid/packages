@@ -58,6 +58,23 @@ export type Package = {
   posttrans?: string;
   /// Command that proves the installed package works
   test: string;
+  /// How the Homebrew formula differs. Tools with single files need nothing
+  brew?: {
+    /// Formula name, if it can't be the package name. That becomes an alias
+    name?: string;
+    /// Raise it to change a formula without a new version
+    revision?: number;
+    dependencies?: Array<string>;
+    conflicts?: Array<string>;
+    /// Install the whole archive and link these commands
+    commands?: Array<string>;
+    /// Reason to keep the commands off PATH
+    kegOnly?: string;
+    /// Ruby lines to run at the end of the installation
+    install?: Array<string>;
+    caveats?: string;
+    test?: string;
+  };
 };
 
 export type Asset = {
@@ -130,6 +147,19 @@ export function releasedVersions(
           version.startsWith(`${pkg.version.series}.`)),
     )
     .sort((a, b) => compareVersions(b.version, a.version));
+}
+
+/// The version to publish, which may not be a stable one
+export function currentVersion(
+  pkg: Package,
+  releases: Array<Release>,
+): string | undefined {
+  if ("series" in pkg.version)
+    return releasedVersions(pkg, releases)[0]?.version;
+  const tag = pkg.version.release;
+  const release = releases.find((release) => release.tag_name === tag);
+  if (!release) throw new Error(`Release ${tag} not found`);
+  return JSON.parse(release.body || "{}").version;
 }
 
 export function fileName(

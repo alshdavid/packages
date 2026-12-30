@@ -4,7 +4,7 @@ This repo contains mirrors for commonly used applications. Applications are repa
 
 ## Package Managers
 
-Available for amd64 and arm64, signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc). These can replace your distro's package of the same name.
+The Linux repositories support amd64 and arm64, and are signed with [this key](https://alshdavid.github.io/mirrors/alshdavid.asc). These can replace your distro's package of the same name.
 
 ### Debian / Ubuntu
 
@@ -28,6 +28,18 @@ sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/m
 sudo dnf install gh
 ```
 
+### macOS (Apple Silicon)
+
+```bash
+brew tap alshdavid/mirrors https://github.com/alshdavid/mirrors
+brew trust alshdavid/mirrors
+
+# To install
+brew install alshdavid/mirrors/gh
+```
+
+Use the full name, as `brew install gh` installs Homebrew's own version. Python isn't added to `PATH`; run it with `$(brew --prefix)/opt/python3.13-standalone/bin/python3.13`.
+
 ## Direct Binary Install
 
 ```bash
@@ -40,7 +52,7 @@ Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-a
 
 ## Package List
 
-Names are for `apt` and `dnf`.
+Names are for `apt`, `dnf` and `brew`.
 
 | Package | Description |
 | --- | --- |

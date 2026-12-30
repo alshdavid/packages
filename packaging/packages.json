@@ -20,7 +20,13 @@
     "elf": [
       "8zip"
     ],
-    "test": "8zip --help"
+    "test": "8zip --help",
+    "brew": {
+      "name": "eightzip",
+      "dependencies": [
+        "xz"
+      ]
+    }
   },
   {
     "name": "deno",
@@ -200,7 +206,13 @@
       ]
     },
     "test": "go version && printf 'package main\\nfunc main() { println(\"built\") }\\n' > /tmp/m.go && go run /tmp/m.go && gofmt -l /tmp/m.go",
-    "posttrans": "go-posttrans.sh"
+    "posttrans": "go-posttrans.sh",
+    "brew": {
+      "commands": [
+        "bin/go",
+        "bin/gofmt"
+      ]
+    }
   },
   {
     "name": "http-server-rs",
@@ -413,7 +425,24 @@
         "libnode-dev"
       ]
     },
-    "test": "node --version && npm --version && npx --version"
+    "test": "node --version && npm --version && npx --version",
+    "brew": {
+      "name": "nodejs-lts",
+      "commands": [
+        "bin/node",
+        "bin/npm",
+        "bin/npx"
+      ],
+      "conflicts": [
+        "nodejs-next",
+        "node"
+      ],
+      "install": [
+        "# Keep global packages when Node.js is upgraded",
+        "(libexec/\"lib/node_modules/npm/npmrc\").write \"prefix = #{HOMEBREW_PREFIX}\\n\""
+      ],
+      "test": "node --version && npm --version && npx --version && ! npm prefix -g | grep Cellar"
+    }
   },
   {
     "name": "nodejs-next",
@@ -502,7 +531,23 @@
         "libnode-dev"
       ]
     },
-    "test": "node --version && npm --version && npx --version"
+    "test": "node --version && npm --version && npx --version",
+    "brew": {
+      "commands": [
+        "bin/node",
+        "bin/npm",
+        "bin/npx"
+      ],
+      "conflicts": [
+        "nodejs-lts",
+        "node"
+      ],
+      "install": [
+        "# Keep global packages when Node.js is upgraded",
+        "(libexec/\"lib/node_modules/npm/npmrc\").write \"prefix = #{HOMEBREW_PREFIX}\\n\""
+      ],
+      "test": "node --version && npm --version && npx --version && ! npm prefix -g | grep Cellar"
+    }
   },
   {
     "name": "oha",
@@ -561,7 +606,20 @@
     "preinstall": "python-preinstall.sh",
     "postremove": "python-postremove.sh",
     "test": "python3.11 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.11 -m venv /tmp/v && /tmp/v/bin/pip --version",
-    "prepare": "python-prepare.bash"
+    "prepare": "python-prepare.bash",
+    "brew": {
+      "commands": [
+        "bin/python3.11"
+      ],
+      "kegOnly": "python@3.11 provides the same command",
+      "install": [
+        "# Python remembers the folder it was built for, and uses it to build extensions",
+        "config = Dir[libexec/\"lib/python3.11/{_sysconfigdata_*.py,_sysconfig_vars_*.json,config-3.11-*/Makefile}\"]",
+        "config << (libexec/\"bin/python3.11-config\")",
+        "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
+      ],
+      "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    }
   },
   {
     "name": "python3.12-standalone",
@@ -594,7 +652,20 @@
     "preinstall": "python-preinstall.sh",
     "postremove": "python-postremove.sh",
     "test": "python3.12 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.12 -m venv /tmp/v && /tmp/v/bin/pip --version",
-    "prepare": "python-prepare.bash"
+    "prepare": "python-prepare.bash",
+    "brew": {
+      "commands": [
+        "bin/python3.12"
+      ],
+      "kegOnly": "python@3.12 provides the same command",
+      "install": [
+        "# Python remembers the folder it was built for, and uses it to build extensions",
+        "config = Dir[libexec/\"lib/python3.12/{_sysconfigdata_*.py,_sysconfig_vars_*.json,config-3.12-*/Makefile}\"]",
+        "config << (libexec/\"bin/python3.12-config\")",
+        "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
+      ],
+      "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    }
   },
   {
     "name": "python3.13-standalone",
@@ -627,7 +698,20 @@
     "preinstall": "python-preinstall.sh",
     "postremove": "python-postremove.sh",
     "test": "python3.13 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.13 -m venv /tmp/v && /tmp/v/bin/pip --version",
-    "prepare": "python-prepare.bash"
+    "prepare": "python-prepare.bash",
+    "brew": {
+      "commands": [
+        "bin/python3.13"
+      ],
+      "kegOnly": "python@3.13 provides the same command",
+      "install": [
+        "# Python remembers the folder it was built for, and uses it to build extensions",
+        "config = Dir[libexec/\"lib/python3.13/{_sysconfigdata_*.py,_sysconfig_vars_*.json,config-3.13-*/Makefile}\"]",
+        "config << (libexec/\"bin/python3.13-config\")",
+        "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
+      ],
+      "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    }
   },
   {
     "name": "python3.14-standalone",
@@ -660,7 +744,20 @@
     "preinstall": "python-preinstall.sh",
     "postremove": "python-postremove.sh",
     "test": "python3.14 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.14 -m venv /tmp/v && /tmp/v/bin/pip --version",
-    "prepare": "python-prepare.bash"
+    "prepare": "python-prepare.bash",
+    "brew": {
+      "commands": [
+        "bin/python3.14"
+      ],
+      "kegOnly": "python@3.14 provides the same command",
+      "install": [
+        "# Python remembers the folder it was built for, and uses it to build extensions",
+        "config = Dir[libexec/\"lib/python3.14/{_sysconfigdata_*.py,_sysconfig_vars_*.json,config-3.14-*/Makefile}\"]",
+        "config << (libexec/\"bin/python3.14-config\")",
+        "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
+      ],
+      "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    }
   },
   {
     "name": "python3.15-standalone",
@@ -693,7 +790,20 @@
     "preinstall": "python-preinstall.sh",
     "postremove": "python-postremove.sh",
     "test": "python3.15 -c 'import ssl, sqlite3, ctypes, lzma, sys; print(sys.version)' && python3.15 -m venv /tmp/v && /tmp/v/bin/pip --version",
-    "prepare": "python-prepare.bash"
+    "prepare": "python-prepare.bash",
+    "brew": {
+      "commands": [
+        "bin/python3.15"
+      ],
+      "kegOnly": "python@3.15 provides the same command",
+      "install": [
+        "# Python remembers the folder it was built for, and uses it to build extensions",
+        "config = Dir[libexec/\"lib/python3.15/{_sysconfigdata_*.py,_sysconfig_vars_*.json,config-3.15-*/Makefile}\"]",
+        "config << (libexec/\"bin/python3.15-config\")",
+        "inreplace config, %r{(?<![\\w./-])((?:-[IL])?)/install(?=[/'\"\\s]|$)}, \"\\\\1#{opt_libexec}\", audit_result: false"
+      ],
+      "caveats": "Use a virtual environment. Packages installed with pip are lost on upgrade."
+    }
   },
   {
     "name": "rrm",

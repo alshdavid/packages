@@ -3,26 +3,14 @@
 import {
   ARCHES,
   FORMATS,
+  currentVersion,
   fetchReleases,
   fileName,
   isStable,
   loadPackages,
-  releasedVersions,
   type Package,
   type Release,
 } from "./packages.mts";
-
-function currentVersion(
-  pkg: Package,
-  releases: Array<Release>,
-): string | undefined {
-  if ("series" in pkg.version)
-    return releasedVersions(pkg, releases)[0]?.version;
-  const tag = pkg.version.release;
-  const release = releases.find((release) => release.tag_name === tag);
-  if (!release) throw new Error(`Release ${tag} not found`);
-  return JSON.parse(release.body || "{}").version;
-}
 
 function resolve(pkg: Package, releases: Array<Release>) {
   const version = currentVersion(pkg, releases);

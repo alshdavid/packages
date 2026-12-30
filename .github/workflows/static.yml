@@ -192,6 +192,66 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/signing-key.asc"
 
+  generate-brew:
+    name: "🍺 Generate Homebrew Formulae"
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    needs:
+      - release-latest
+    outputs:
+      changed: ${{ steps.generate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: mkdir -p $HOME/.local/nodejs && VERSION=$(curl -sL https://nodejs.org/dist/index.tab | awk 'NR > 1 && $10 != "-" && !v { v = $1 } END { print v }') && curl -L https://nodejs.org/download/release/$VERSION/node-$VERSION-linux-x64.tar.gz | tar --strip-components=1 -xzf - -C $HOME/.local/nodejs && echo "$HOME/.local/nodejs/bin" >> $GITHUB_PATH
+      - id: generate
+        run: |
+          node ./scripts/brew/generate-formulae.mts ./tmp.brew > "$RUNNER_TEMP/changed"
+          echo "changed=$(paste -sd ' ' "$RUNNER_TEMP/changed")" | tee -a "$GITHUB_OUTPUT"
+      # An archive keeps the symlinks
+      - run: tar -cf brew-generated.tar -C ./tmp.brew .
+      - uses: actions/upload-artifact@v6
+        with: { name: brew-generated, path: brew-generated.tar, retention-days: 1 }
+
+  test-brew:
+    name: "🍺 Test Homebrew Formulae"
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    needs:
+      - generate-brew
+    if: ${{ needs.generate-brew.outputs.changed != '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v7
+        with: { name: brew-generated }
+      - run: mkdir generated passed && tar -xf brew-generated.tar -C generated
+      - env:
+          CHANGED: ${{ needs.generate-brew.outputs.changed }}
+        run: bash ./scripts/brew/test-formulae.bash ./generated ./passed $CHANGED
+      - if: ${{ !cancelled() }}
+        run: tar -cf brew-passed.tar -C ./passed .
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with: { name: brew-passed, path: brew-passed.tar, retention-days: 1 }
+
+  publish-brew:
+    name: "🍺 Publish Homebrew Formulae"
+    runs-on: ubuntu-24.04
+    needs:
+      - test-brew
+    # One formula failing must not hold back the others
+    if: ${{ !cancelled() && (needs.test-brew.result == 'success' || needs.test-brew.result == 'failure') }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: main }
+      - uses: actions/download-artifact@v7
+        with: { name: brew-passed, path: "${{ runner.temp }}" }
+      - run: mkdir "$RUNNER_TEMP/passed" && tar -xf "$RUNNER_TEMP/brew-passed.tar" -C "$RUNNER_TEMP/passed"
+      - run: bash ./scripts/brew/publish-formulae.bash "$RUNNER_TEMP/passed"
+
   publish-pages:
     name: "📃 Publish Pages"
     runs-on: ubuntu-24.04
