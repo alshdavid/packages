@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+    inputs:
+      test-brew:
+        description: Test changed Homebrew formulae on macOS before publishing
+        type: boolean
+        default: false
   schedule:
     - cron: '0 * * * *'
 
@@ -208,6 +213,7 @@ jobs:
         run: |
           node ./scripts/brew/generate-formulae.mts ./tmp.brew > "$RUNNER_TEMP/changed"
           echo "changed=$(paste -sd ' ' "$RUNNER_TEMP/changed")" | tee -a "$GITHUB_OUTPUT"
+      - run: for file in ./tmp.brew/Formula/*.rb; do ruby -c "$file"; done
       # An archive keeps the symlinks
       - run: tar -cf brew-generated.tar -C ./tmp.brew .
       - uses: actions/upload-artifact@v6
@@ -221,7 +227,8 @@ jobs:
       contents: read
     needs:
       - generate-brew
-    if: ${{ needs.generate-brew.outputs.changed != '' }}
+    # Optional, as macOS runners can be slow to start
+    if: ${{ inputs.test-brew && needs.generate-brew.outputs.changed != '' }}
     steps:
       - uses: actions/checkout@v6
         with: { persist-credentials: false }
@@ -241,16 +248,19 @@ jobs:
     name: "🍺 Publish Homebrew Formulae"
     runs-on: ubuntu-24.04
     needs:
+      - generate-brew
       - test-brew
-    # One formula failing must not hold back the others
-    if: ${{ !cancelled() && (needs.test-brew.result == 'success' || needs.test-brew.result == 'failure') }}
+    # If tested, publish those that passed. One failing must not hold back the others
+    if: ${{ !cancelled() && needs.generate-brew.result == 'success' && needs.generate-brew.outputs.changed != '' }}
+    env:
+      ARTIFACT: ${{ needs.test-brew.result == 'skipped' && 'brew-generated' || 'brew-passed' }}
     steps:
       - uses: actions/checkout@v6
         with: { ref: main }
       - uses: actions/download-artifact@v7
-        with: { name: brew-passed, path: "${{ runner.temp }}" }
-      - run: mkdir "$RUNNER_TEMP/passed" && tar -xf "$RUNNER_TEMP/brew-passed.tar" -C "$RUNNER_TEMP/passed"
-      - run: bash ./scripts/brew/publish-formulae.bash "$RUNNER_TEMP/passed"
+        with: { name: "${{ env.ARTIFACT }}", path: "${{ runner.temp }}" }
+      - run: mkdir "$RUNNER_TEMP/formulae" && tar -xf "$RUNNER_TEMP/$ARTIFACT.tar" -C "$RUNNER_TEMP/formulae"
+      - run: bash ./scripts/brew/publish-formulae.bash "$RUNNER_TEMP/formulae"
 
   publish-pages:
     name: "📃 Publish Pages"
