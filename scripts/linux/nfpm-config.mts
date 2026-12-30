@@ -187,7 +187,7 @@ console.log(
       homepage: pkg.homepage,
       license: pkg.license,
       disable_globbing: true,
-      depends: dependencies(),
+      depends: [...dependencies(), ...(relations(pkg.depends) ?? [])],
       provides: relations(pkg.provides),
       conflicts: relations(pkg.conflicts),
       replaces: relations(pkg.replaces),

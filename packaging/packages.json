@@ -29,6 +29,35 @@
     "test": "bifrost -help"
   },
   {
+    "name": "cargo-xfmt",
+    "mirror": "cargo-xfmt",
+    "version": {
+      "release": "cargo-xfmt-latest"
+    },
+    "release": 1,
+    "description": "Run cargo fmt with unstable options on stable Rust",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "cargo-xfmt-v{version}",
+    "license": "GPL-3.0-only",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "cargo-xfmt",
+        "dst": "/usr/bin/cargo-xfmt"
+      }
+    ],
+    "elf": [
+      "cargo-xfmt"
+    ],
+    "test": "cargo-xfmt --help",
+    "scoop": {
+      "vcredist": true
+    }
+  },
+  {
     "name": "claude-code",
     "mirror": "claude-code",
     "version": {
@@ -196,6 +225,43 @@
       "gh"
     ],
     "test": "gh --version"
+  },
+  {
+    "name": "git-ai",
+    "mirror": "git-ai",
+    "version": {
+      "release": "git-ai-latest"
+    },
+    "release": 1,
+    "description": "Write commit messages and pull requests with an AI model",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "git-ai-v{version}",
+    "license": "MIT",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "git-ai",
+        "dst": "/usr/bin/git-ai"
+      }
+    ],
+    "elf": [
+      "git-ai"
+    ],
+    "depends": {
+      "deb": [
+        "ca-certificates"
+      ],
+      "rpm": [
+        "ca-certificates"
+      ]
+    },
+    "test": "git-ai --help",
+    "scoop": {
+      "vcredist": true
+    }
   },
   {
     "name": "go",
@@ -768,6 +834,35 @@
     }
   },
   {
+    "name": "procplot",
+    "mirror": "procplot",
+    "version": {
+      "release": "procplot-latest"
+    },
+    "release": 1,
+    "description": "Record a command's resource usage as CSV",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "procplot-v{version}",
+    "license": "GPL-3.0-only",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "procplot",
+        "dst": "/usr/bin/procplot"
+      }
+    ],
+    "elf": [
+      "procplot"
+    ],
+    "test": "procplot --version",
+    "scoop": {
+      "vcredist": true
+    }
+  },
+  {
     "name": "python3.11-standalone",
     "mirror": "python",
     "version": {
@@ -1072,6 +1167,43 @@
       "rrm"
     ],
     "test": "rrm --help",
+    "scoop": {
+      "vcredist": true
+    }
+  },
+  {
+    "name": "sail-proxy-rs",
+    "mirror": "sail-proxy-rs",
+    "version": {
+      "release": "sail-proxy-rs-latest"
+    },
+    "release": 1,
+    "description": "OpenAI Chat Completions proxy for Sail Research",
+    "homepage": "https://github.com/alshlabs/binutils",
+    "repo": "alshlabs/binutils",
+    "tag": "sail-proxy-rs-v{version}",
+    "license": "GPL-3.0-only",
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "contents": [
+      {
+        "src": "sail-proxy-rs",
+        "dst": "/usr/bin/sail-proxy-rs"
+      }
+    ],
+    "elf": [
+      "sail-proxy-rs"
+    ],
+    "depends": {
+      "deb": [
+        "ca-certificates"
+      ],
+      "rpm": [
+        "ca-certificates"
+      ]
+    },
+    "test": "sail-proxy-rs --version",
     "scoop": {
       "vcredist": true
     }

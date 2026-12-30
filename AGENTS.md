@@ -149,6 +149,7 @@ A tool with one program per platform usually needs nothing else. Otherwise:
 | Several commands on Windows, or another command name | `scoop.bin` | `go`, `python3.13-standalone` |
 | Data that survives Windows upgrades | `scoop.path`, `scoop.persist`, `scoop.postInstall` | `nodejs` |
 | A program that needs `VCRUNTIME140.dll` | `scoop.vcredist: true` | `hyperfine` |
+| A Linux dependency that `elf` can't detect, such as `ca-certificates` | `depends` | `git-ai` |
 | A clash with a distro package | `conflicts`, `replaces`, `provides` | `nodejs` |
 | A `systemd` service | `service`, and a unit in `packaging/services/` | `bifrost` |
 | A tool that is only for Linux | `linuxOnly: true` | `bifrost` |

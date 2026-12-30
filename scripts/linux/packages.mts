@@ -46,6 +46,8 @@ export type Package = {
   contents: Array<Content>;
   /// Binaries that decide the package's dependencies
   elf: Array<string>;
+  /// Packages it needs that its binaries don't show, eg "ca-certificates"
+  depends?: Partial<Record<Format, Array<string>>>;
   provides?: Partial<Record<Format, Array<string>>>;
   conflicts?: Partial<Record<Format, Array<string>>>;
   replaces?: Partial<Record<Format, Array<string>>>;

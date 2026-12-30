@@ -36,6 +36,9 @@ jobs:
       - name: pkg_bifrost
         run: bash ./scripts/pkg_bifrost.bash
 
+      - name: pkg_cargo-xfmt
+        run: bash ./scripts/pkg_cargo-xfmt.bash
+
       - name: pkg_claude-code
         run: bash ./scripts/pkg_claude-code.bash
 
@@ -53,6 +56,9 @@ jobs:
 
       - name: pkg_gh
         run: bash ./scripts/pkg_gh.bash
+
+      - name: pkg_git-ai
+        run: bash ./scripts/pkg_git-ai.bash
 
       - name: pkg_go
         run: bash ./scripts/pkg_go.bash
@@ -81,11 +87,17 @@ jobs:
       - name: pkg_pi
         run: bash ./scripts/pkg_pi.bash
 
+      - name: pkg_procplot
+        run: bash ./scripts/pkg_procplot.bash
+
       - name: pkg_python
         run: bash ./scripts/pkg_python.bash
 
       - name: pkg_rrm
         run: bash ./scripts/pkg_rrm.bash
+
+      - name: pkg_sail-proxy-rs
+        run: bash ./scripts/pkg_sail-proxy-rs.bash
 
       - name: pkg_terraform
         run: bash ./scripts/pkg_terraform.bash
