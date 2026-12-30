@@ -39,6 +39,9 @@ jobs:
       - name: pkg_bifrost
         run: bash ./scripts/pkg_bifrost.bash
 
+      - name: pkg_claude-code
+        run: bash ./scripts/pkg_claude-code.bash
+
       - name: pkg_deno
         run: bash ./scripts/pkg_deno.bash
 

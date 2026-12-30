@@ -30,6 +30,9 @@ function className(name: string): string {
 
 function license(pkg: Package): Array<string> {
   if (pkg.license === "LicenseRef-None") return [];
+  // Homebrew only accepts SPDX names
+  if (pkg.license.startsWith("LicenseRef-"))
+    return ["license :cannot_represent"];
   const options = pkg.license.split(" OR ").map((id) => JSON.stringify(id));
   if (options.length === 1) return [`license ${options[0]}`];
   return [`license any_of: [${options.join(", ")}]`];

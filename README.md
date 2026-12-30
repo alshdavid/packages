@@ -10,6 +10,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`. `fnm`, `lightpanda` and `zenith`
 | --- | --- |
 | `8zip` | Compression utility |
 | `bifrost` | AI gateway, with a [service](#bifrost-service) |
+| `claude-code` | AI coding agent, run as `claude` ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)) |
 | `deno` | JavaScript and TypeScript runtime |
 | `eza` | Modern alternative to `ls` |
 | `flatdir` | Flatten a directory tree |

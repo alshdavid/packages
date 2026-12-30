@@ -61,6 +61,42 @@
     "test": "bifrost -help"
   },
   {
+    "name": "claude-code",
+    "mirror": "claude-code",
+    "version": {
+      "release": "claude-code-latest"
+    },
+    "release": 1,
+    "description": "Claude Code, Anthropic's AI coding agent for the terminal",
+    "homepage": "https://claude.com/product/claude-code",
+    "repo": "anthropics/claude-code",
+    "license": "LicenseRef-Claude-Code",
+    "licenseFiles": [
+      "LICENSE.md"
+    ],
+    "contents": [
+      {
+        "src": "claude",
+        "dst": "/usr/bin/claude"
+      }
+    ],
+    "elf": [
+      "claude"
+    ],
+    "test": "claude --version",
+    "brew": {
+      "commands": [],
+      "install": [
+        "(bin/\"claude\").write_env_script libexec/\"claude\", DISABLE_AUTOUPDATER: \"1\""
+      ]
+    },
+    "scoop": {
+      "bin": [
+        "claude.exe"
+      ]
+    }
+  },
+  {
     "name": "deno",
     "mirror": "deno",
     "version": {
