@@ -2,9 +2,9 @@
 class CargoXfmt < Formula
   desc "Run cargo fmt with unstable options on stable Rust"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.39/cargo-xfmt-0.0.39-macos-arm64.tar.xz"
-  version "0.0.39"
-  sha256 "e6b8dd623adeb235a30d23f86352384282d420bd93c3648ec75598ee512edd84"
+  url "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.40/cargo-xfmt-0.0.40-macos-arm64.tar.xz"
+  version "0.0.40"
+  sha256 "eb49589a8ab0e4aa866d151b80ae579f122802df43fecb57c256745dab08189f"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class CargoXfmt < Formula
 
   def install
     bin.install "cargo-xfmt"
+    (share/"cargo-xfmt/managed-by").write "brew upgrade alshdavid/packages/cargo-xfmt\n"
   end
 
   test do

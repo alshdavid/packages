@@ -2,9 +2,9 @@
 class Procplot < Formula
   desc "Record a command's resource usage as CSV"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/procplot-0.0.10/procplot-0.0.10-macos-arm64.tar.xz"
-  version "0.0.10"
-  sha256 "ff431db9424089f7456f7eefbbbd692bd75a83176473317a074a60275b81b383"
+  url "https://github.com/alshdavid/packages/releases/download/procplot-0.0.11/procplot-0.0.11-macos-arm64.tar.xz"
+  version "0.0.11"
+  sha256 "a460255365a3f3bbef446fc8cb5a40b3ad0106f24dba8c78b5735004ea91bdc6"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class Procplot < Formula
 
   def install
     bin.install "procplot"
+    (share/"procplot/managed-by").write "brew upgrade alshdavid/packages/procplot\n"
   end
 
   test do

@@ -2,9 +2,9 @@
 class Rrm < Formula
   desc "Recursively find and remove files"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/rrm-0.0.14/rrm-0.0.14-macos-arm64.tar.xz"
-  version "0.0.14"
-  sha256 "2dc101c8472fa9859f68af7ec88d5a22b20a6fa788af2e2b66a9f53e9f6c491c"
+  url "https://github.com/alshdavid/packages/releases/download/rrm-0.0.15/rrm-0.0.15-macos-arm64.tar.xz"
+  version "0.0.15"
+  sha256 "22182b6d3ad082eb780fb1787a93490e675f749628b47fa307a535cbdf8f9db9"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class Rrm < Formula
 
   def install
     bin.install "rrm"
+    (share/"rrm/managed-by").write "brew upgrade alshdavid/packages/rrm\n"
   end
 
   test do

@@ -2,9 +2,9 @@
 class Flatdir < Formula
   desc "Flatten a directory tree"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.7/flatdir-0.0.7-macos-arm64.tar.xz"
-  version "0.0.7"
-  sha256 "b324a835c99f28b05e06fbb92f56cdfaa41f03ae6b92b72c8632b6ed4e741e28"
+  url "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.8/flatdir-0.0.8-macos-arm64.tar.xz"
+  version "0.0.8"
+  sha256 "43b0ed3c185e2ab6050c0d534e6c8518ca689b025703f8dba32213299de56b26"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class Flatdir < Formula
 
   def install
     bin.install "flatdir"
+    (share/"flatdir/managed-by").write "brew upgrade alshdavid/packages/flatdir\n"
   end
 
   test do

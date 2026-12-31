@@ -2,9 +2,9 @@
 class Vacpack < Formula
   desc "Compression utility with a consistent command line"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.27/vacpack-0.0.27-macos-arm64.tar.xz"
-  version "0.0.27"
-  sha256 "0f008a2d477e7a5536bf2999d3f7f8292a4b283a20cfbb76c3fbc7a41c976133"
+  url "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.28/vacpack-0.0.28-macos-arm64.tar.xz"
+  version "0.0.28"
+  sha256 "c5101862b04258f8922fd3587b53d81f6bdf8193d9c130f0d3130be6727b3c27"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class Vacpack < Formula
 
   def install
     bin.install "vacpack"
+    (share/"vacpack/managed-by").write "brew upgrade alshdavid/packages/vacpack\n"
   end
 
   test do

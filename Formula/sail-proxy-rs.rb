@@ -2,9 +2,9 @@
 class SailProxyRs < Formula
   desc "OpenAI Chat Completions proxy for Sail Research"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.36/sail-proxy-rs-0.0.36-macos-arm64.tar.xz"
-  version "0.0.36"
-  sha256 "0891220e7cb9a3d22f799ea7a929a4e1909539dcdff4191c035ee62af64ee5ef"
+  url "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.37/sail-proxy-rs-0.0.37-macos-arm64.tar.xz"
+  version "0.0.37"
+  sha256 "5493a3d56adab5a777a3f26ec4ae3265bf7cf357f9aa5d244585037e92899fff"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class SailProxyRs < Formula
 
   def install
     bin.install "sail-proxy-rs"
+    (share/"sail-proxy-rs/managed-by").write "brew upgrade alshdavid/packages/sail-proxy-rs\n"
   end
 
   test do

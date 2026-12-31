@@ -2,9 +2,9 @@
 class GitAi < Formula
   desc "Write commit messages and pull requests with an AI model"
   homepage "https://github.com/alshlabs/binutils"
-  url "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.58/git-ai-0.0.58-macos-arm64.tar.xz"
-  version "0.0.58"
-  sha256 "3a6ff9bd5bfae917a05f39dd7d2e7188624ca8e35d29f1d4a217ddfc0ec35029"
+  url "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.59/git-ai-0.0.59-macos-arm64.tar.xz"
+  version "0.0.59"
+  sha256 "31720f8a21ecfa8021b5d5be209556177e8674a083ba59b8d0d0cc0153caebe4"
   license "MIT"
 
   depends_on arch: :arm64
@@ -12,6 +12,7 @@ class GitAi < Formula
 
   def install
     bin.install "git-ai"
+    (share/"git-ai/managed-by").write "brew upgrade alshdavid/packages/git-ai\n"
   end
 
   test do
