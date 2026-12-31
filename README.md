@@ -49,7 +49,9 @@ curl -fsSL https://alshdavid.github.io/packages/alshdavid.asc | sudo tee /etc/ap
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/alshdavid.asc] mirror+https://alshdavid.github.io/packages/apt/mirrors.txt apt/" \
   | sudo tee /etc/apt/sources.list.d/alshdavid.list
 sudo apt update
+```
 
+```
 # To install
 sudo apt install gh
 ```
@@ -58,37 +60,13 @@ sudo apt install gh
 
 ```bash
 sudo curl -fsSL -o /etc/yum.repos.d/alshdavid.repo https://alshdavid.github.io/packages/alshdavid.repo
+```
 
+```
 # To install
 sudo dnf install gh
 ```
 
-### Bifrost Service
-
-`bifrost` includes a `systemd` service, which is off until you enable it. Bifrost asks for the setup token when you create the first admin account.
-
-```bash
-sudo mkdir -p /var/lib/bifrost
-echo "BIFROST_SETUP_TOKEN=$(openssl rand -hex 20)" | sudo tee /var/lib/bifrost/bifrost.env
-sudo systemctl enable --now bifrost
-```
-
-Then open http://localhost:8080. Its config and data are in `/var/lib/bifrost`. To change the address, set `BIFROST_HOST` or `BIFROST_PORT` in `bifrost.env` and run `sudo systemctl restart bifrost`.
-
-### Sail Proxy Service
-
-`sail-proxy-rs` includes a `systemd` service on Linux, which is off until you enable it.
-
-```bash
-sudo systemctl enable --now sail-proxy-rs
-```
-
-Then point an OpenAI-compatible client at http://localhost:9090/v1, with your Sail API key. The service only accepts local connections by default. To accept them from other machines, set the address and restart it:
-
-```bash
-echo "SAIL_PROXY_ADDRESS=0.0.0.0:9090" | sudo tee /etc/sail-proxy-rs.env
-sudo systemctl restart sail-proxy-rs
-```
 
 ### macOS (Apple Silicon)
 
@@ -124,6 +102,35 @@ curl -L https://github.com/alshdavid/packages/releases/download/gh-latest/gh-lin
 ```
 
 Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`, as `.tar.gz`, `.tar.xz` or `.zip`. See [all releases](https://github.com/alshdavid/packages/releases).
+
+## Services
+
+### Bifrost Service
+
+`bifrost` includes a `systemd` service, which is off until you enable it. Bifrost asks for the setup token when you create the first admin account.
+
+```bash
+sudo mkdir -p /var/lib/bifrost
+echo "BIFROST_SETUP_TOKEN=$(openssl rand -hex 20)" | sudo tee /var/lib/bifrost/bifrost.env
+sudo systemctl enable --now bifrost
+```
+
+Then open http://localhost:8080. Its config and data are in `/var/lib/bifrost`. To change the address, set `BIFROST_HOST` or `BIFROST_PORT` in `bifrost.env` and run `sudo systemctl restart bifrost`.
+
+### Sail Proxy Service
+
+`sail-proxy-rs` includes a `systemd` service on Linux, which is off until you enable it.
+
+```bash
+sudo systemctl enable --now sail-proxy-rs
+```
+
+Then point an OpenAI-compatible client at http://localhost:9090/v1, with your Sail API key. The service only accepts local connections by default. To accept them from other machines, set the address and restart it:
+
+```bash
+echo "SAIL_PROXY_ADDRESS=0.0.0.0:9090" | sudo tee /etc/sail-proxy-rs.env
+sudo systemctl restart sail-proxy-rs
+```
 
 ## References
 
