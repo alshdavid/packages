@@ -1239,6 +1239,44 @@
     }
   },
   {
+    "name": "spark",
+    "mirror": "spark",
+    "version": {
+      "release": "spark-latest"
+    },
+    "release": 1,
+    "description": "Web GUI for LLMs, backed by Bifrost",
+    "homepage": "https://github.com/alshlabs/spark",
+    "repo": "alshlabs/spark",
+    "tag": "{version}",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseFiles": [
+      "LICENSE.md"
+    ],
+    "contents": [
+      {
+        "src": "spark",
+        "dst": "/usr/bin/spark"
+      }
+    ],
+    "elf": [
+      "spark"
+    ],
+    "depends": {
+      "deb": [
+        "ca-certificates"
+      ],
+      "rpm": [
+        "ca-certificates"
+      ]
+    },
+    "managedBy": true,
+    "test": "spark --version",
+    "scoop": {
+      "vcredist": true
+    }
+  },
+  {
     "name": "terraform",
     "mirror": "terraform",
     "version": {

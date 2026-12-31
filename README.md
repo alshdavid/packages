@@ -31,6 +31,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`.
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` | ✅ | ✅ | ✅ |
 | `rrm` | Find and remove files recursively | ✅ | ✅ | ✅ |
 | `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research, with a [service](#sail-proxy-service) on Linux | ✅ | ✅ | ✅ |
+| `spark` | Web GUI for LLMs, backed by Bifrost ([noncommercial](https://github.com/alshlabs/spark/blob/main/LICENSE.md)) | ✅ | ✅ | ✅ |
 | `terraform` | Infrastructure as code tool | ✅ | ✅ | ✅ |
 | `vacpack` | Compression utility (was `8zip`) | ✅ | ✅ | ✅ |
 | `vultr-cli` | Vultr command line tool | ✅ | ✅ | ✅ |
