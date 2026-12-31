@@ -1200,7 +1200,7 @@
     "version": {
       "release": "sail-proxy-rs-latest"
     },
-    "release": 1,
+    "release": 2,
     "description": "OpenAI Chat Completions proxy for Sail Research",
     "homepage": "https://github.com/alshlabs/binutils",
     "repo": "alshlabs/binutils",
@@ -1226,6 +1226,7 @@
         "ca-certificates"
       ]
     },
+    "service": "sail-proxy-rs.service",
     "test": "sail-proxy-rs --version",
     "scoop": {
       "vcredist": true

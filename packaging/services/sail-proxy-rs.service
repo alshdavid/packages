@@ -1,0 +1,39 @@
+[Unit]
+Description=OpenAI Chat Completions proxy for Sail Research
+Documentation=https://github.com/alshlabs/binutils/tree/main/cmd/sail_proxy_rs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+# Change these in /etc/sail-proxy-rs.env, which can also set SAIL_API_BASE,
+# SAIL_PROXY_GAP_THRESHOLD and RUST_LOG
+Environment=SAIL_PROXY_ADDRESS=127.0.0.1:9090
+EnvironmentFile=-/etc/sail-proxy-rs.env
+ExecStart=/usr/bin/sail-proxy-rs serve
+Restart=on-failure
+RestartSec=5
+
+# Runs as its own temporary user and stores nothing
+DynamicUser=yes
+UMask=0077
+
+# The same restrictions as bifrost.service
+DevicePolicy=closed
+LockPersonality=yes
+PrivateTmp=yes
+PrivateUsers=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

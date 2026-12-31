@@ -30,7 +30,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`.
 | `procplot` | Record a command's resource usage as CSV | ✅ | ✅ | ✅ |
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` | ✅ | ✅ | ✅ |
 | `rrm` | Find and remove files recursively | ✅ | ✅ | ✅ |
-| `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research | ✅ | ✅ | ✅ |
+| `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research, with a [service](#sail-proxy-service) on Linux | ✅ | ✅ | ✅ |
 | `terraform` | Infrastructure as code tool | ✅ | ✅ | ✅ |
 | `vacpack` | Compression utility (was `8zip`) | ✅ | ✅ | ✅ |
 | `vultr-cli` | Vultr command line tool | ✅ | ✅ | ✅ |
@@ -73,6 +73,21 @@ sudo systemctl enable --now bifrost
 ```
 
 Then open http://localhost:8080. Its config and data are in `/var/lib/bifrost`. To change the address, set `BIFROST_HOST` or `BIFROST_PORT` in `bifrost.env` and run `sudo systemctl restart bifrost`.
+
+### Sail Proxy Service
+
+`sail-proxy-rs` includes a `systemd` service on Linux, which is off until you enable it.
+
+```bash
+sudo systemctl enable --now sail-proxy-rs
+```
+
+Then point an OpenAI-compatible client at http://localhost:9090/v1, with your Sail API key. The service only accepts local connections by default. To accept them from other machines, set the address and restart it:
+
+```bash
+echo "SAIL_PROXY_ADDRESS=0.0.0.0:9090" | sudo tee /etc/sail-proxy-rs.env
+sudo systemctl restart sail-proxy-rs
+```
 
 ### macOS (Apple Silicon)
 
