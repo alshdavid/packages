@@ -10,7 +10,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`.
 | --- | --- | :---: | :---: | :---: |
 | `bifrost` | AI gateway, with a [service](#bifrost-service) | ✅ | | |
 | `cargo-xfmt` | Format Rust code with unstable options on stable Rust | ✅ | ✅ | ✅ |
-| `claude` | Claude Code, in a [wrapper](https://github.com/alshlabs/binutils/tree/main/cmd/claude) that sets defaults ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md), was `claude-code`) | ✅ | ✅ | ✅ |
+| `claude-code` | Claude Code, run as `claude`, in a [wrapper](https://github.com/alshlabs/binutils/tree/main/cmd/claude) that sets defaults ([proprietary](https://github.com/anthropics/claude-code/blob/main/LICENSE.md)) | ✅ | ✅ | ✅ |
 | `deno` | JavaScript and TypeScript runtime | ✅ | ✅ | ✅ |
 | `eza` | Modern alternative to `ls` | ✅ | ✅ | ✅ |
 | `flatdir` | Flatten a directory tree | ✅ | ✅ | ✅ |

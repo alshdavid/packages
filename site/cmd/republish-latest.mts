@@ -17,7 +17,7 @@ import { isWholeVersion } from "../platform/repackage-versions/infer-format.mts"
 const latest: Array<string> = [
   "bifrost",
   "cargo-xfmt",
-  "claude",
+  "claude-code",
   "deno",
   "eza",
   "flatdir",

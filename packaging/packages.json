@@ -59,16 +59,15 @@
     }
   },
   {
-    "name": "claude",
-    "mirror": "claude",
+    "name": "claude-code",
+    "mirror": "claude-code",
     "version": {
-      "release": "claude-latest"
+      "release": "claude-code-latest"
     },
     "release": 1,
     "description": "Claude Code, Anthropic's AI coding agent, in a wrapper that sets defaults",
     "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/claude",
     "repo": "alshlabs/binutils",
-    "tag": "claude-v{version}",
     "license": "LicenseRef-Claude-Code",
     "licenseFiles": [
       "LICENSE",
@@ -77,10 +76,10 @@
     "contents": [
       {
         "src": ".",
-        "dst": "/opt/alshdavid/claude"
+        "dst": "/opt/alshdavid/claude-code"
       },
       {
-        "link": "/opt/alshdavid/claude/bin/claude",
+        "link": "/opt/alshdavid/claude-code/bin/claude",
         "dst": "/usr/bin/claude"
       }
     ],
@@ -90,18 +89,18 @@
     ],
     "conflicts": {
       "deb": [
-        "claude-code"
+        "claude (<= 0.0.1-1)"
       ],
       "rpm": [
-        "claude-code"
+        "claude <= 0.0.1-1"
       ]
     },
     "replaces": {
       "deb": [
-        "claude-code"
+        "claude (<= 0.0.1-1)"
       ],
       "rpm": [
-        "claude-code <= 2.1.352-1"
+        "claude <= 0.0.1-1"
       ]
     },
     "test": "claude --version",
