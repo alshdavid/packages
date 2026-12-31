@@ -819,14 +819,14 @@
     "version": {
       "release": "pi-latest"
     },
-    "release": 1,
-    "description": "AI coding agent for the terminal",
-    "homepage": "https://pi.dev",
-    "repo": "earendil-works/pi",
-    "tag": "v{version}",
+    "release": 2,
+    "description": "Pi, an AI coding agent for the terminal, in a wrapper that adds an ACP mode",
+    "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/pi",
+    "repo": "alshlabs/binutils",
     "license": "MIT",
     "licenseFiles": [
-      "LICENSE"
+      "LICENSE",
+      "LICENSE.pi"
     ],
     "contents": [
       {
@@ -834,12 +834,13 @@
         "dst": "/opt/alshdavid/pi"
       },
       {
-        "link": "/opt/alshdavid/pi/pi",
+        "link": "/opt/alshdavid/pi/bin/pi",
         "dst": "/usr/bin/pi"
       }
     ],
     "elf": [
-      "pi"
+      "bin/pi",
+      "lib/pi/pi"
     ],
     "conflicts": {
       "rpm": [
@@ -849,13 +850,18 @@
     },
     "test": "pi --version",
     "brew": {
-      "commands": [],
+      "commands": [
+        "bin/pi"
+      ],
       "conflicts": [
         "pi-coding-agent"
-      ],
-      "install": [
-        "bin.write_exec_script libexec/\"pi\""
       ]
+    },
+    "scoop": {
+      "bin": [
+        "bin\\pi.exe"
+      ],
+      "vcredist": true
     }
   },
   {

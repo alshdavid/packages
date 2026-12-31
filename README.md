@@ -26,7 +26,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`.
 | `nodejs-next` | Node.js, newest version (replaces `nodejs-lts`) | ✅ | ✅ | ✅ |
 | `oha` | HTTP load generator | ✅ | ✅ | ✅ |
 | `opencode` | AI coding agent for the terminal | ✅ | ✅ | ✅ |
-| `pi` | AI coding agent for the terminal | ✅ | ✅ | ✅ |
+| `pi` | AI coding agent for the terminal, in a [wrapper](https://github.com/alshlabs/binutils/tree/main/cmd/pi) that adds an ACP mode | ✅ | ✅ | ✅ |
 | `procplot` | Record a command's resource usage as CSV | ✅ | ✅ | ✅ |
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` | ✅ | ✅ | ✅ |
 | `rrm` | Find and remove files recursively | ✅ | ✅ | ✅ |
