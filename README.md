@@ -31,7 +31,7 @@ Names are for `apt`, `dnf`, `brew` and `scoop`.
 | `python3.X-standalone` | Python 3.11 to 3.15, run as `python3.X` | ✅ | ✅ | ✅ |
 | `rrm` | Find and remove files recursively | ✅ | ✅ | ✅ |
 | `sail-proxy-rs` | OpenAI-compatible proxy for Sail Research, with a [service](#sail-proxy-service) on Linux | ✅ | ✅ | ✅ |
-| `spark` | Web GUI for LLMs, backed by Bifrost ([noncommercial](https://github.com/alshlabs/spark/blob/main/LICENSE.md)) | ✅ | ✅ | ✅ |
+| `spark` | Web GUI for LLMs, backed by Bifrost, with a [service](#spark-service) on Linux ([noncommercial](https://github.com/alshlabs/spark/blob/main/LICENSE.md)) | ✅ | ✅ | ✅ |
 | `terraform` | Infrastructure as code tool | ✅ | ✅ | ✅ |
 | `vacpack` | Compression utility (was `8zip`) | ✅ | ✅ | ✅ |
 | `vultr-cli` | Vultr command line tool | ✅ | ✅ | ✅ |
@@ -131,6 +131,26 @@ Then point an OpenAI-compatible client at http://localhost:9090/v1, with your Sa
 echo "SAIL_PROXY_ADDRESS=0.0.0.0:9090" | sudo tee /etc/sail-proxy-rs.env
 sudo systemctl restart sail-proxy-rs
 ```
+
+### Spark Service
+
+`spark` includes a `systemd` service on Linux, which is off until you enable it. It needs the admin account of a Bifrost server, by default the [Bifrost service](#bifrost-service) on the same machine.
+
+```bash
+sudo install -d -m 0700 /etc/spark
+sudo install -m 0600 /dev/null /etc/spark/env
+sudo tee /etc/spark/env >/dev/null <<'EOF'
+SPARK_BIFROST_ADMIN_USERNAME=admin
+SPARK_BIFROST_ADMIN_PASSWORD=change-me
+EOF
+sudo systemctl enable --now spark
+```
+
+Spark listens on http://localhost:8792 and doesn't sign users in. It trusts the `X-Forwarded-Email` header, so put a [proxy that signs users in](https://github.com/alshlabs/spark/blob/main/DEPLOY.md#6-sign-in-and-nginx) in front of it, and let nothing else reach it. To try it without a proxy, set `SPARK_DEBUG_USER_EMAIL=you@example.com`, which makes every request that user.
+
+Models and tools are set in `/etc/spark/config.yml` ([example](https://github.com/alshlabs/spark/blob/main/config.example.yml)). Without it, Spark offers no models. To change the addresses, set `SPARK_BIFROST_URL`, `SPARK_ADDRESS` or `SPARK_PORT` in `/etc/spark/env`. After any change, run `sudo systemctl restart spark`.
+
+Chats, and the key that encrypts the tokens users save, are in `/var/lib/spark`.
 
 ## References
 

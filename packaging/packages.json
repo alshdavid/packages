@@ -1243,7 +1243,7 @@
     "version": {
       "release": "spark-latest"
     },
-    "release": 1,
+    "release": 2,
     "description": "Web GUI for LLMs, backed by Bifrost",
     "homepage": "https://github.com/alshlabs/spark",
     "repo": "alshlabs/spark",
@@ -1269,6 +1269,7 @@
         "ca-certificates"
       ]
     },
+    "service": "spark.service",
     "managedBy": true,
     "test": "spark --version",
     "scoop": {

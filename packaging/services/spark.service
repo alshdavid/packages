@@ -1,0 +1,57 @@
+[Unit]
+Description=Spark web GUI for LLMs
+Documentation=https://github.com/alshlabs/spark/blob/main/site/docs/CONFIGURATION.md
+Wants=network-online.target
+After=network-online.target bifrost.service postgresql.service
+
+[Service]
+# Change these in /etc/spark/env, which must also set SPARK_BIFROST_ADMIN_USERNAME
+# and SPARK_BIFROST_ADMIN_PASSWORD. The Bifrost URL is that of bifrost.service.
+# Spark trusts the X-Forwarded-Email header, so only a proxy that signs users in
+# may be able to reach it
+Environment=SPARK_ADDRESS=127.0.0.1
+Environment=SPARK_PORT=8792
+Environment=SPARK_BIFROST_URL=http://localhost:8080
+Environment=SPARK_DATABASE_URL=sqlite:/var/lib/spark/spark.db?mode=rwc
+Environment=SPARK_TOKEN_KEY_FILE=/var/lib/spark/token-key
+Environment=SPARK_CONFIG_FILE=%d/config.yml
+EnvironmentFile=-/etc/spark/env
+# The optional config file, which only root needs to be able to read. Without it
+# Spark gets an empty one
+LoadCredential=config.yml:/etc/spark/config.yml
+SetCredential=config.yml:{}
+# The key that encrypts the tokens users save
+ExecStartPre=/bin/sh -c '[ -s token-key ] || head -c 32 /dev/urandom | base64 > token-key'
+ExecStart=/usr/bin/spark serve --address ${SPARK_ADDRESS} --port ${SPARK_PORT}
+Restart=on-failure
+RestartSec=5
+# Missing settings, such as the Bifrost credentials
+RestartPreventExitStatus=2
+
+# Runs as its own temporary user, which can only write to these folders
+DynamicUser=yes
+StateDirectory=spark
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/spark
+UMask=0077
+
+# The same restrictions as bifrost.service
+DevicePolicy=closed
+LockPersonality=yes
+PrivateTmp=yes
+PrivateUsers=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
