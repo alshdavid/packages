@@ -141,6 +141,17 @@ function contents(): Array<object> {
     );
     add(source, `${docs}/SOURCE`);
   }
+  if (pkg.managedBy) {
+    const marker = path.join(workDir, `managed-by-${format}`);
+    const command =
+      format === "deb"
+        ? `sudo apt update && sudo apt install --only-upgrade ${pkg.name}`
+        : `sudo dnf upgrade --refresh ${pkg.name}`;
+    fs.writeFileSync(marker, `${command}\n`);
+    // rpm only removes folders that the package lists
+    entries.push({ dst: `/usr/share/${pkg.name}`, type: "dir" });
+    add(marker, `/usr/share/${pkg.name}/managed-by`);
+  }
   return entries;
 }
 

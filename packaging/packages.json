@@ -52,6 +52,7 @@
     "elf": [
       "cargo-xfmt"
     ],
+    "managedBy": true,
     "test": "cargo-xfmt --help",
     "scoop": {
       "vcredist": true
@@ -192,6 +193,7 @@
     "elf": [
       "flatdir"
     ],
+    "managedBy": true,
     "test": "flatdir --help",
     "scoop": {
       "vcredist": true
@@ -281,6 +283,7 @@
         "ca-certificates"
       ]
     },
+    "managedBy": true,
     "test": "git-ai --help",
     "scoop": {
       "vcredist": true
@@ -880,6 +883,7 @@
     "elf": [
       "procplot"
     ],
+    "managedBy": true,
     "test": "procplot --version",
     "scoop": {
       "vcredist": true
@@ -1189,6 +1193,7 @@
     "elf": [
       "rrm"
     ],
+    "managedBy": true,
     "test": "rrm --help",
     "scoop": {
       "vcredist": true
@@ -1227,6 +1232,7 @@
       ]
     },
     "service": "sail-proxy-rs.service",
+    "managedBy": true,
     "test": "sail-proxy-rs --version",
     "scoop": {
       "vcredist": true
@@ -1282,6 +1288,7 @@
     "elf": [
       "vacpack"
     ],
+    "managedBy": true,
     "test": "vacpack --version",
     "scoop": {
       "vcredist": true

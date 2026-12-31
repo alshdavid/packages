@@ -62,6 +62,9 @@ export type Package = {
   linuxOnly?: boolean;
   /// systemd unit in packaging/services. Installed, but not enabled
   service?: string;
+  /// The program can update itself. Adds a file that makes it print the package
+  /// manager's command instead. The program must support this
+  managedBy?: boolean;
   /// Command that proves the installed package works
   test: string;
   /// How the Homebrew formula differs. Tools with single files need nothing

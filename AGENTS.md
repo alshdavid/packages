@@ -152,6 +152,7 @@ A tool with one program per platform usually needs nothing else. Otherwise:
 | A Linux dependency that `elf` can't detect, such as `ca-certificates` | `depends` | `git-ai` |
 | A clash with a distro package | `conflicts`, `replaces`, `provides` | `nodejs` |
 | A `systemd` service | `service`, and a unit in `packaging/services/` | `bifrost` |
+| A tool that can update itself, if it looks for `managed-by` | `managedBy: true` | `spark`, `vacpack` |
 | A tool that is only for Linux | `linuxOnly: true` | `bifrost` |
 | Several version series at once | `version: { "series": "3.13" }` | `python3.13-standalone` |
 

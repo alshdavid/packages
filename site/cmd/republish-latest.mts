@@ -36,6 +36,7 @@ const latest: Array<string> = [
   "procplot",
   "rrm",
   "sail-proxy-rs",
+  "spark",
   "terraform",
   "vacpack",
   "vultr-cli",

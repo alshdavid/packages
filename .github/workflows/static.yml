@@ -99,6 +99,9 @@ jobs:
       - name: pkg_sail-proxy-rs
         run: bash ./scripts/pkg_sail-proxy-rs.bash
 
+      - name: pkg_spark
+        run: bash ./scripts/pkg_spark.bash
+
       - name: pkg_terraform
         run: bash ./scripts/pkg_terraform.bash
 

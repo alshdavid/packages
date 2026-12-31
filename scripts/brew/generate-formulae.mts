@@ -5,6 +5,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 import {
+  REPO,
   ROOT,
   currentVersion,
   fetchReleases,
@@ -83,6 +84,11 @@ function formula(pkg: Package, name: string, releases: Array<Release>) {
         ),
       ]
     : installFiles(pkg);
+  if (pkg.managedBy) {
+    install.push(
+      `(share/"${pkg.name}/managed-by").write "brew upgrade ${REPO}/${name}\\n"`,
+    );
+  }
   // Homebrew runs tests in their own temporary folder
   const test = (brew.test ?? pkg.test).replaceAll("/tmp/", "./");
 
