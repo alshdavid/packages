@@ -819,8 +819,8 @@
     "version": {
       "release": "pi-latest"
     },
-    "release": 2,
-    "description": "Pi, an AI coding agent for the terminal, in a wrapper that adds an ACP mode",
+    "release": 3,
+    "description": "Pi, an AI coding agent for the terminal, in a wrapper that adds ACP and MCP modes",
     "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/pi",
     "repo": "alshlabs/binutils",
     "license": "MIT",
@@ -850,6 +850,7 @@
     },
     "test": "pi --version",
     "brew": {
+      "revision": 1,
       "commands": [
         "bin/pi"
       ],
