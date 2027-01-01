@@ -2,9 +2,9 @@
 class Lightpanda < Formula
   desc "Headless browser for AI and automation"
   homepage "https://lightpanda.io"
-  url "https://github.com/alshdavid/packages/releases/download/lightpanda-1.0.11/lightpanda-1.0.11-macos-arm64.tar.gz"
-  version "1.0.11"
-  sha256 "b3f93f8a93501594f97d7eff14177243d9e5ff4b5e75d6d1274e3c572ea2e9f6"
+  url "https://github.com/alshdavid/packages/releases/download/lightpanda-1.0.12/lightpanda-1.0.12-macos-arm64.tar.gz"
+  version "1.0.12"
+  sha256 "625cd83f1307386a9d50fbbd3aa0997a3c845d6fbdf70723ef2c268907ba033c"
   license "AGPL-3.0-only"
 
   depends_on arch: :arm64
