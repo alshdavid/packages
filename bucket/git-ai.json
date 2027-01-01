@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.59/git-ai-0.0.59-windows-amd64.zip",
-            "hash": "ee551bc4199bc415e7041d6c1b8566bcc06d2710f73ad4499c1cd338a2dd54df"
+            "url": "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.59/git-ai-0.0.59-windows-amd64.tar.gz",
+            "hash": "f0ff258faf6adb635bef4dada76e894ffa313c472fbe11e5b0c8b25c7d77cfc8"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.59/git-ai-0.0.59-windows-arm64.zip",
-            "hash": "85e626cefc853a9b562008f776022e9dc284194d3036a732c8c5389d579a3986"
+            "url": "https://github.com/alshdavid/packages/releases/download/git-ai-0.0.59/git-ai-0.0.59-windows-arm64.tar.gz",
+            "hash": "05949639662b47ed01c21a8502b423bfc0d37d3721febfabce93988fe204b23b"
         }
     },
     "post_install": [

@@ -6,8 +6,8 @@
     "license": "EUPL-1.2",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/eza-0.23.5/eza-0.23.5-windows-amd64.zip",
-            "hash": "32cf6e892c84c706102a10a4089ea583529387730469852a5ad14d06483f642b"
+            "url": "https://github.com/alshdavid/packages/releases/download/eza-0.23.5/eza-0.23.5-windows-amd64.tar.gz",
+            "hash": "37c2cc0156c7dc0dba3435af8e1101d5bdc7e29fc47df815470c4b3de98de430"
         }
     },
     "bin": "eza.exe"

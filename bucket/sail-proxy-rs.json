@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.37/sail-proxy-rs-0.0.37-windows-amd64.zip",
-            "hash": "7eb2c32d7eb36fbcf26aa0d1dd3f84cd90e42a6b8879714792eb9c570559ab19"
+            "url": "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.37/sail-proxy-rs-0.0.37-windows-amd64.tar.gz",
+            "hash": "eca420fa2e6edcc865f2d331c9b7d037d8d5866692b25f2e6775ea5bc2e4186f"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.37/sail-proxy-rs-0.0.37-windows-arm64.zip",
-            "hash": "df51f2d642a5b8aa62912881110263b2a250125779bb9fea4fab8aa9b4dde5b2"
+            "url": "https://github.com/alshdavid/packages/releases/download/sail-proxy-rs-0.0.37/sail-proxy-rs-0.0.37-windows-arm64.tar.gz",
+            "hash": "1c9344bf2172ccebf1fbb8fafdd9c353c152fef433988463474b58d02caae53b"
         }
     },
     "post_install": [

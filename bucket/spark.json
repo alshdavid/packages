@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-windows-amd64.zip",
-            "hash": "1b00a300ecd10866fdfb3ee94464845970d61f11135ee652e2e0b9f79fde852c"
+            "url": "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-windows-amd64.tar.gz",
+            "hash": "1783a4124914a74c7eb1f1890898d99a0ecd0c177415385aa5e6e665f7f13ada"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-windows-arm64.zip",
-            "hash": "98bb3094698573cb191205810c0fc2e080a4ebb0bfa2a24ca24acf7db1debd82"
+            "url": "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-windows-arm64.tar.gz",
+            "hash": "5cc9e6c28f588182059bc5dc4f3cff5ece7a79c969401684f8d1879c4feea67d"
         }
     },
     "post_install": [

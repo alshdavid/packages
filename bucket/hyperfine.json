@@ -9,8 +9,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/hyperfine-2.0.0/hyperfine-2.0.0-windows-amd64.zip",
-            "hash": "b0fd0586e74a30edc24376b6a5993920ed76371ac5b5fb3631641c2767be1787"
+            "url": "https://github.com/alshdavid/packages/releases/download/hyperfine-2.0.0/hyperfine-2.0.0-windows-amd64.tar.gz",
+            "hash": "bda63ca27b2bb2b2e4df2c616f3f672b7672687b266e0b15559dcf18103be832"
         }
     },
     "bin": "hyperfine.exe"

@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.8/flatdir-0.0.8-windows-amd64.zip",
-            "hash": "e1152ca21f7539266812b95b18343af657f47a9416253ea65028abf84f7b74c7"
+            "url": "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.8/flatdir-0.0.8-windows-amd64.tar.gz",
+            "hash": "5fcda42ce2fd20b12c2ff3faf47e6a95d4acf9e1221c3a23e6867624db1dd7c7"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.8/flatdir-0.0.8-windows-arm64.zip",
-            "hash": "e44a79ceab7cacb1b14c0629ba272e8821e003547749a4f666366308759201a6"
+            "url": "https://github.com/alshdavid/packages/releases/download/flatdir-0.0.8/flatdir-0.0.8-windows-arm64.tar.gz",
+            "hash": "dde0de023c0b3f50deb822664c178c84ae48281852c9f4f48928169e96318239"
         }
     },
     "post_install": [

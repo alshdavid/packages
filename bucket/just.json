@@ -6,12 +6,12 @@
     "license": "CC0-1.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/just-1.60.0/just-1.60.0-windows-amd64.zip",
-            "hash": "10ec2b507fe4811484957084f49556553e9d514d3732e32b676608c3156847c4"
+            "url": "https://github.com/alshdavid/packages/releases/download/just-1.60.0/just-1.60.0-windows-amd64.tar.gz",
+            "hash": "b5b0c5b045a4ab786fb31888b6989ed384991c4be7bb8c40aab4ffbd8d476a15"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/just-1.60.0/just-1.60.0-windows-arm64.zip",
-            "hash": "43d58c19cceda2f51b583d7c1bb6cafdb8d4ccbde0a085a041163fd82d766845"
+            "url": "https://github.com/alshdavid/packages/releases/download/just-1.60.0/just-1.60.0-windows-arm64.tar.gz",
+            "hash": "3d5940e00e51dfd210fa8238f7969d5924fb6d9feed5798f835ace1edddafe60"
         }
     },
     "bin": "just.exe"

@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/rrm-0.0.15/rrm-0.0.15-windows-amd64.zip",
-            "hash": "1c86715d23fa8edf42db468e6479a96ce89b38871c0048e9a1082ec39270a139"
+            "url": "https://github.com/alshdavid/packages/releases/download/rrm-0.0.15/rrm-0.0.15-windows-amd64.tar.gz",
+            "hash": "e7eed3a5e94614981be76f624931a1bb359a1e079f1b6355c34269ccae4c1ec4"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/rrm-0.0.15/rrm-0.0.15-windows-arm64.zip",
-            "hash": "d28af8bd4e5c557a7c8c59bdf72a495e00d63c5f8775ccb92fe1294c4dfa6452"
+            "url": "https://github.com/alshdavid/packages/releases/download/rrm-0.0.15/rrm-0.0.15-windows-arm64.tar.gz",
+            "hash": "302a146e9e50a74048eefec656a3fe7fc958ae939a942bbf287c42218959fe94"
         }
     },
     "post_install": [

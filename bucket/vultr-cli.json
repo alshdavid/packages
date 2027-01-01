@@ -6,12 +6,12 @@
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-windows-amd64.zip",
-            "hash": "9378f7d97e44cba42e3cb05cba9f7dec21defaacc6eacd0b09acc72852399572"
+            "url": "https://github.com/alshdavid/packages/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-windows-amd64.tar.gz",
+            "hash": "ebd966bc9d6fb1a56db8b9d2c7e2a6499a24c5dae24b5789af08e7cbcce02bff"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-windows-arm64.zip",
-            "hash": "723c17713f6b9609bade0e90c16333bca7a8b13cb5bec18160c97a24862ec568"
+            "url": "https://github.com/alshdavid/packages/releases/download/vultr-cli-3.12.0/vultr-cli-3.12.0-windows-arm64.tar.gz",
+            "hash": "e5f761ec7807f9e8c7fa6c9fa010797176592973ec56ba8e32275ff84e701a17"
         }
     },
     "bin": "vultr-cli.exe"

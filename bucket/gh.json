@@ -6,12 +6,12 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/gh-2.108.0/gh-2.108.0-windows-amd64.zip",
-            "hash": "a5eec6cd9e1eb280f312860f2a9f664dc0ddb5a1aee84d65d0ac91846ba55fd5"
+            "url": "https://github.com/alshdavid/packages/releases/download/gh-2.108.0/gh-2.108.0-windows-amd64.tar.gz",
+            "hash": "bc54a6f7751d282ebfd8589ded712690ab58b8082a5a61543ed4c572fa041b5c"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/gh-2.108.0/gh-2.108.0-windows-arm64.zip",
-            "hash": "da30a32de879824ceb5984807b182283c661d3eebbd473370a5993150cfbca6d"
+            "url": "https://github.com/alshdavid/packages/releases/download/gh-2.108.0/gh-2.108.0-windows-arm64.tar.gz",
+            "hash": "badd2eab621c0938882e7805d609128a6b1720157f9615399df8c690786cf04c"
         }
     },
     "bin": "gh.exe"

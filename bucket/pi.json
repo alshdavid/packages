@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/pi-1.12.0/pi-1.12.0-windows-amd64.zip",
-            "hash": "5b0c1bf480d141fbe05fea5a9e870f3e665ecfdc6d4780a5a550893b94f26f4a"
+            "url": "https://github.com/alshdavid/packages/releases/download/pi-1.12.0/pi-1.12.0-windows-amd64.tar.gz",
+            "hash": "5db1509da479c48a1974326150966b71bb765f43b09662a5d07a307e3a0c7f8b"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/pi-1.12.0/pi-1.12.0-windows-arm64.zip",
-            "hash": "a1beb1f4c3f0d170a4b986740cbe403c849ad5827a2cf64ff03888e58c25988e"
+            "url": "https://github.com/alshdavid/packages/releases/download/pi-1.12.0/pi-1.12.0-windows-arm64.tar.gz",
+            "hash": "0a345b9c2bcda2b23c9813611af2b412269eb4b37fa38e30fb35fad05432973b"
         }
     },
     "bin": [

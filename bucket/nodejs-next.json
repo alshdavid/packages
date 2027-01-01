@@ -6,12 +6,12 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/nodejs-26.15.1/nodejs-26.15.1-windows-amd64.zip",
-            "hash": "eb23473e52e051206ff0bb25d4a26ba73199154e25153ea7609c652f4e30b222"
+            "url": "https://github.com/alshdavid/packages/releases/download/nodejs-26.15.1/nodejs-26.15.1-windows-amd64.tar.gz",
+            "hash": "40e977608d36b4c9911dfb33ffdb38fd27298dca39e2c95afc6c679d172a2c8e"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/nodejs-26.15.1/nodejs-26.15.1-windows-arm64.zip",
-            "hash": "559c8d27fbc63662f787e68cf55c42753bb3ae379413d72c1b8fe9b4db2cd54d"
+            "url": "https://github.com/alshdavid/packages/releases/download/nodejs-26.15.1/nodejs-26.15.1-windows-arm64.tar.gz",
+            "hash": "7081a244ede9d2b6e4f53ede107b53e26cc0535317a52e60c2cc19ec92b8d3be"
         }
     },
     "post_install": [

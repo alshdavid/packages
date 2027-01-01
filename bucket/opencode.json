@@ -6,12 +6,12 @@
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-windows-amd64.zip",
-            "hash": "18338f0a8ea0ac2548a91f3f14e74d0586a6414f991096fad25c195dad6b8464"
+            "url": "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-windows-amd64.tar.gz",
+            "hash": "3d8c376e9c4ab59176ecdb2019f6e21338f1a2e909299987096346efa713ca94"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-windows-arm64.zip",
-            "hash": "de1f4f370d496e1c2ed2bf07cd4993c831ea0a8f7366bb3d40179e44f01315bd"
+            "url": "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-windows-arm64.tar.gz",
+            "hash": "9d89a06f164d5b8416da42a39a7233b008bb3bd98698c0ec9c091498fd3cb4fd"
         }
     },
     "bin": "opencode.exe"

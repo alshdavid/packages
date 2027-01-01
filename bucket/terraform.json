@@ -6,8 +6,8 @@
     "license": "BUSL-1.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/terraform-1.17.3/terraform-1.17.3-windows-amd64.zip",
-            "hash": "53ab3acd75bb5f8d895545367e62afc11203e5465ccdbf5dd1b687a64009451b"
+            "url": "https://github.com/alshdavid/packages/releases/download/terraform-1.17.3/terraform-1.17.3-windows-amd64.tar.gz",
+            "hash": "1d1d4c30a6b814f234c76f2d0378ab15117133005975fb606d1178cd5ae37e95"
         }
     },
     "bin": "terraform.exe"

@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.28/vacpack-0.0.28-windows-amd64.zip",
-            "hash": "962a96c04b908e589adf887eacd2e2153f62c688cb3d8d0d3bd1d5e8bd489c70"
+            "url": "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.28/vacpack-0.0.28-windows-amd64.tar.gz",
+            "hash": "dd23756dd0abd4649ae4d55ec3d16290ac0e0900d8b9103a56970de8d76b9d3d"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.28/vacpack-0.0.28-windows-arm64.zip",
-            "hash": "74fe5d6d68bf2d4eeb444a82a3d54e74eccf3700af75daf2381286e78a324977"
+            "url": "https://github.com/alshdavid/packages/releases/download/vacpack-0.0.28/vacpack-0.0.28-windows-arm64.tar.gz",
+            "hash": "f308edddcd58952aea2edb69e8e313784b83bb0e9ea77f45fef3928a41a30969"
         }
     },
     "post_install": [

@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.40/cargo-xfmt-0.0.40-windows-amd64.zip",
-            "hash": "82124cd5429225fbbca44eec46c1e6b5ff70683af48d0ce5c1d823bcda09233e"
+            "url": "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.40/cargo-xfmt-0.0.40-windows-amd64.tar.gz",
+            "hash": "a28189830b8e9008ffbab63445d751c4526e4eec0c08fc0a691dc3f14c7ac19b"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.40/cargo-xfmt-0.0.40-windows-arm64.zip",
-            "hash": "4ea8b3ee20b2a86724db9cd6dd4700fc68ab98fbc597a856d291be73ea01da8d"
+            "url": "https://github.com/alshdavid/packages/releases/download/cargo-xfmt-0.0.40/cargo-xfmt-0.0.40-windows-arm64.tar.gz",
+            "hash": "6254f9872bdcb7b1fba31756510979c61a9335cb5fe336f73af7d928fe855060"
         }
     },
     "post_install": [

@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/procplot-0.0.11/procplot-0.0.11-windows-amd64.zip",
-            "hash": "f6d8cefa595d6eb628930b1253872d921f1467965d48a3c806b45f2c78780c02"
+            "url": "https://github.com/alshdavid/packages/releases/download/procplot-0.0.11/procplot-0.0.11-windows-amd64.tar.gz",
+            "hash": "e54e2dfc54d66d2ca59628f9b584eaad80f57b28d5567cea2d5169c8ccbdc05c"
         },
         "arm64": {
-            "url": "https://github.com/alshdavid/packages/releases/download/procplot-0.0.11/procplot-0.0.11-windows-arm64.zip",
-            "hash": "2ce78b8674af2e35d6d2108c15dc12557e6975247eb20037caa1b363dc736834"
+            "url": "https://github.com/alshdavid/packages/releases/download/procplot-0.0.11/procplot-0.0.11-windows-arm64.tar.gz",
+            "hash": "9669f1d75a18e40cf89d50351b10d722a3f49d57934f6e0363549c23e56f204f"
         }
     },
     "post_install": [

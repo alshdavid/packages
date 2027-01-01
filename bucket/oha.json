@@ -9,8 +9,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/alshdavid/packages/releases/download/oha-1.17.0/oha-1.17.0-windows-amd64.zip",
-            "hash": "76b9977bcb2ce0997cf09a2d3ba725e729939af23010a9532ac43183f278812c"
+            "url": "https://github.com/alshdavid/packages/releases/download/oha-1.17.0/oha-1.17.0-windows-amd64.tar.gz",
+            "hash": "f3899c307cb991adb11544415d4a353a1bbe158c93b912ace344e7d75af91fa4"
         }
     },
     "bin": "oha.exe"
