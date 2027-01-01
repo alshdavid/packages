@@ -72,10 +72,10 @@ build_one() {
   local arch sha256
   while IFS=$'\t' read -r arch url sha256; do
     echo "FETCHING $url"
-    curl -fsSL --retry 3 -o "$work/$arch.tar.xz" "$url"
-    echo "$sha256  $work/$arch.tar.xz" | sha256sum --check --quiet
+    curl -fsSL --retry 3 -o "$work/$arch.tar.gz" "$url"
+    echo "$sha256  $work/$arch.tar.gz" | sha256sum --check --quiet
     mkdir "$work/$arch"
-    tar -xJf "$work/$arch.tar.xz" -C "$work/$arch" --no-same-owner
+    tar -xzf "$work/$arch.tar.gz" -C "$work/$arch" --no-same-owner
     chmod -R u+rwX,go+rX,go-w "$work/$arch"
     if [ -n "$prepare" ]; then
       bash "$ROOT_DIR/packaging/scripts/$prepare" "$work/$arch" "$(jq -r .series <<<"$info")"

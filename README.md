@@ -101,7 +101,7 @@ curl -L https://github.com/alshdavid/packages/releases/download/gh-latest/gh-lin
 ./gh --version
 ```
 
-Files are named `{package}-{os}-{arch}.{format}`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`, as `.tar.gz`, `.tar.xz` or `.zip`. See [all releases](https://github.com/alshdavid/packages/releases).
+Files are named `{package}-{os}-{arch}.tar.gz`. Most packages support `linux-amd64`, `linux-arm64`, `macos-arm64` and `windows-amd64`. See [all releases](https://github.com/alshdavid/packages/releases).
 
 ## Services
 

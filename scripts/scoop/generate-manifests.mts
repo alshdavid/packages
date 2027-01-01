@@ -35,7 +35,7 @@ function manifest(pkg: Package, releases: Array<Release>): string | undefined {
 
   const architecture: Record<string, { url: string; hash: string }> = {};
   for (const [name, arch] of Object.entries(ARCHITECTURES)) {
-    const file = `${tag}-windows-${arch}.zip`;
+    const file = `${tag}-windows-${arch}.tar.gz`;
     const asset = release.assets.find((asset) => asset.name === file);
     if (!asset) continue;
     if (asset.state !== "uploaded" || !asset.digest?.startsWith("sha256:")) {

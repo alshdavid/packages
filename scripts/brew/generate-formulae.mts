@@ -66,7 +66,7 @@ function formula(pkg: Package, name: string, releases: Array<Release>) {
     throw new Error(`${version} is not a stable version`);
   }
   const tag = `${pkg.mirror}-${version}`;
-  const file = `${tag}-macos-arm64.tar.xz`;
+  const file = `${tag}-macos-arm64.tar.gz`;
   const asset = releases
     .find((release) => release.tag_name === tag)
     ?.assets.find((asset) => asset.name === file);

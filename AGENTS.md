@@ -45,10 +45,10 @@ repackage                  download new upstream versions, repack them
 | `nodejs-lts` | The same, for the newest LTS version of Node.js |
 | `apt`, `dnf` | The newest two copies of the signed repository metadata |
 
-Archives are named `{tool}-{version}-{os}-{arch}.{format}`:
+Archives are named `{tool}-{version}-{os}-{arch}.tar.gz`:
 
 - `os` is `linux`, `macos` or `windows`, and `arch` is `amd64` or `arm64`. macOS is arm64 only.
-- `format` is `tar.gz`, `tar.xz` and `zip`. All three are made for every platform. Linux and macOS packages use the `.tar.xz`, Scoop uses the `.zip`.
+- `tar.gz` is the only format, for every platform and package manager. Older releases also have `.tar.xz` and `.zip` files. Don't use `.zip`, as `vacpack` replaces symlinks with copies in it, which breaks tools such as `npm`.
 
 A release's notes must be empty or JSON like `{"package":"just","version":"1.60.0"}`. The website build parses them, so any other text breaks it.
 
@@ -109,7 +109,7 @@ Run the script to try it. It needs `gh`, `jq`, `wget` and [`vacpack`](https://gi
 
 ```bash
 bash scripts/pkg_mytool.bash
-tar -tf binaries/mytool-*/mytool-*-linux-amd64.tar.xz
+tar -tf binaries/mytool-*/mytool-*-linux-amd64.tar.gz
 ```
 
 ### 2. Describe the package

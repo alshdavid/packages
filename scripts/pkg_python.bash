@@ -42,8 +42,6 @@ for ((i=0; i<VERSIONS_LEN; i++)); do
     echo "REPACKING"
     mkdir -p "$ROOT_DIR/binaries/$PACKAGE-$VERSION"
     vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
-    vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
-    vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-$OS_ARCH.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-$OS_ARCH .
   done
 
   echo "{\"package\":\"$PACKAGE\",\"version\":\"${VERSION}\"}" > $ROOT_DIR/binaries/$PACKAGE-$VERSION/meta.json

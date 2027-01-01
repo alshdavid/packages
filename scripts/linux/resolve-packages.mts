@@ -36,7 +36,7 @@ function resolve(pkg: Package, releases: Array<Release>) {
 
   const archives: Record<string, { url: string; sha256: string }> = {};
   for (const arch of new Set(missing.map((entry) => entry.arch))) {
-    const name = `${tag}-linux-${arch}.tar.xz`;
+    const name = `${tag}-linux-${arch}.tar.gz`;
     const asset = release.assets.find((asset) => asset.name === name);
     if (asset?.state !== "uploaded" || !asset.digest?.startsWith("sha256:")) {
       throw new Error(`${name} is missing or has no sha256 digest`);

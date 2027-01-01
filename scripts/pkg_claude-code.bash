@@ -36,9 +36,7 @@ for PLATFORM in linux-amd64 linux-arm64 macos-arm64 windows-amd64 windows-arm64;
   wget -q -O "$TMP_DIR/download/$PLATFORM.tar.gz" "https://github.com/$REPO/releases/download/$TAG/claude-$PLATFORM.tar.gz"
   vacpack extract --output "$DIR" "$TMP_DIR/download/$PLATFORM.tar.gz"
   cp "$TMP_DIR/download/LICENSE" "$TMP_DIR/download/LICENSE.md" "$DIR/"
-  for FORMAT in tar.gz tar.xz zip; do
-    vacpack compress --output "$OUT_DIR/$PACKAGE-$VERSION-$PLATFORM.$FORMAT" --cwd "$DIR" .
-  done
+  vacpack compress --output "$OUT_DIR/$PACKAGE-$VERSION-$PLATFORM.tar.gz" --cwd "$DIR" .
   # These are large, so don't keep every platform on disk at once
   rm -rf "$DIR" "$TMP_DIR/download/$PLATFORM.tar.gz"
 done

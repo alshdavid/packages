@@ -42,8 +42,6 @@ for ARCH in amd64 arm64; do
   mv $TMP_DIR/download/$ARCH/LICENSE $TMP_DIR/download/$ARCH/THIRD_PARTY_LICENSES.txt $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-$ARCH/
   chmod +x $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-$ARCH/bifrost
   vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-linux-$ARCH.tar.gz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-$ARCH .
-  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-linux-$ARCH.tar.xz"  --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-$ARCH .
-  vacpack compress --output "$ROOT_DIR/binaries/$PACKAGE-$VERSION/$PACKAGE-$VERSION-linux-$ARCH.zip"     --cwd $TMP_DIR/binaries/$PACKAGE-$VERSION-linux-$ARCH .
 done
 
 echo "{\"package\":\"$PACKAGE\",\"version\":\"${VERSION}\"}" > $ROOT_DIR/binaries/$PACKAGE-$VERSION/meta.json
