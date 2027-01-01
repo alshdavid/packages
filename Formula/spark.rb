@@ -2,9 +2,9 @@
 class Spark < Formula
   desc "Web GUI for LLMs, backed by Bifrost"
   homepage "https://github.com/alshlabs/spark"
-  url "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/spark-0.0.45/spark-0.0.45-macos-arm64.tar.gz"
   version "0.0.45"
-  sha256 "e5d2af7ccbabb8ae2ef9a871295611b05400ef230c1238e6134f29c5a50fae31"
+  sha256 "32fb2ddaad290470bf9b6726770cc87b71275992123b3cde0ae61dc8234fedb7"
   license "PolyForm-Noncommercial-1.0.0"
 
   depends_on arch: :arm64

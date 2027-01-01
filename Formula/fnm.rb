@@ -2,9 +2,9 @@
 class Fnm < Formula
   desc "Fast and simple Node.js version manager"
   homepage "https://github.com/Schniz/fnm"
-  url "https://github.com/alshdavid/packages/releases/download/fnm-1.39.0/fnm-1.39.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/fnm-1.39.0/fnm-1.39.0-macos-arm64.tar.gz"
   version "1.39.0"
-  sha256 "a04135fed598090d17d760aa6f451c2b4f8e1eb13c5e53dac2346a646951b528"
+  sha256 "57fbd85e0ce06d9cae4ece4e1807b0a64333dc0e1b59aea29f593c457c3fb30e"
   license "GPL-3.0-only"
 
   depends_on arch: :arm64

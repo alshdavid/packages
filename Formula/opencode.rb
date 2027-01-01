@@ -2,9 +2,9 @@
 class Opencode < Formula
   desc "AI coding agent for the terminal"
   homepage "https://opencode.ai"
-  url "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/opencode-2.7.0/opencode-2.7.0-macos-arm64.tar.gz"
   version "2.7.0"
-  sha256 "70e2f286d5af98004a7b288b6114e600ab542e234c033eaf76e26563f0f130ab"
+  sha256 "d2d01ebcfceeed62313b80172dca45775bd8e1ef01637a7aced1b59357aa48f0"
   license "MIT"
 
   depends_on arch: :arm64

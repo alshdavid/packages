@@ -2,9 +2,9 @@
 class Hyperfine < Formula
   desc "Command-line benchmarking tool"
   homepage "https://github.com/sharkdp/hyperfine"
-  url "https://github.com/alshdavid/packages/releases/download/hyperfine-2.0.0/hyperfine-2.0.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/hyperfine-2.0.0/hyperfine-2.0.0-macos-arm64.tar.gz"
   version "2.0.0"
-  sha256 "b631444ec7fa292fa7a3587fd59f1440c3f74fbeb2efc7164c35ddd31e34a03f"
+  sha256 "5dc547821e37c19e62004670f51ad4806078eb7ccd8ebb00f23c67be5ae04b9f"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on arch: :arm64

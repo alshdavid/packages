@@ -2,9 +2,9 @@
 class Oha < Formula
   desc "HTTP load generator with a terminal interface"
   homepage "https://github.com/hatoo/oha"
-  url "https://github.com/alshdavid/packages/releases/download/oha-1.17.0/oha-1.17.0-macos-arm64.tar.xz"
+  url "https://github.com/alshdavid/packages/releases/download/oha-1.17.0/oha-1.17.0-macos-arm64.tar.gz"
   version "1.17.0"
-  sha256 "3a8b32bf0ef27d159209686b211b03a5da630afc410a572915004e867a244506"
+  sha256 "4b3d4e0adf96290a592fa61f97f38309ddcf12a9e5ce45af57f7ff544a30ba3a"
   license "MIT"
 
   depends_on arch: :arm64
