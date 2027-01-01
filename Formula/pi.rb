@@ -2,9 +2,9 @@
 class Pi < Formula
   desc "Pi, an AI coding agent for the terminal, in a wrapper that adds ACP and MCP modes"
   homepage "https://github.com/alshlabs/binutils/tree/main/cmd/pi"
-  url "https://github.com/alshdavid/packages/releases/download/pi-1.12.0-8/pi-1.12.0-8-macos-arm64.tar.gz"
-  version "1.12.0-8"
-  sha256 "2e04d611b451cb0d4f5d9e9962c1ed899d51412c01ca2b607b7b1c1e996efca2"
+  url "https://github.com/alshdavid/packages/releases/download/pi-1.12.0-9/pi-1.12.0-9-macos-arm64.tar.gz"
+  version "1.12.0-9"
+  sha256 "c9b74a717a18849459fd6f6e06b1e27cf365cab3dc86e9c8a637a329f14fb3f9"
   license "MIT"
 
   depends_on arch: :arm64
