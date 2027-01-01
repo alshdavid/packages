@@ -2,9 +2,9 @@
 class ClaudeCode < Formula
   desc "Claude Code, Anthropic's AI coding agent, in a wrapper that sets defaults"
   homepage "https://github.com/alshlabs/binutils/tree/main/cmd/claude"
-  url "https://github.com/alshdavid/packages/releases/download/claude-code-2.1.358/claude-code-2.1.358-macos-arm64.tar.gz"
-  version "2.1.358"
-  sha256 "3e58ea54b8b787c2ef08f1fbce68cd997668ae1f45d7e23319184b82a354060a"
+  url "https://github.com/alshdavid/packages/releases/download/claude-code-2.1.358-1/claude-code-2.1.358-1-macos-arm64.tar.gz"
+  version "2.1.358-1"
+  sha256 "e16e237b56c943e0a4f6b0146ff1d271f60ddf9d4fbbb96b8ce39ca5b2cc65b6"
   license :cannot_represent
 
   depends_on arch: :arm64
