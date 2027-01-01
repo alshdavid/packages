@@ -26,7 +26,7 @@ function resolve(pkg: Package, releases: Array<Release>) {
   const broken = [];
   for (const format of FORMATS) {
     for (const arch of ARCHES) {
-      const file = fileName(pkg, version, pkg.release, format, arch);
+      const file = fileName(pkg, version, format, arch);
       const asset = release.assets.find((asset) => asset.name === file);
       if (asset?.state === "uploaded") continue;
       if (asset) broken.push({ id: asset.id, name: asset.name });

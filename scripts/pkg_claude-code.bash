@@ -7,12 +7,14 @@ PATH="$SCRIPT_DIR/platform:$PATH"
 # Claude Code in a wrapper, which alshlabs/binutils releases as "claude"
 PACKAGE="claude-code"
 REPO="alshlabs/binutils"
-TAG="claude-v$(binutils-version claude)"
+WRAPPER_VERSION="$(binutils-version claude)"
+TAG="claude-v$WRAPPER_VERSION"
 
-# The wrapper has its own version, but packages use the version of the Claude Code
-# inside it. A new wrapper with the same Claude Code is therefore not mirrored
-VERSION="$(curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/cmd/claude/manifest.json" | jq -er .version)"
-if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+# The version of the Claude Code inside the wrapper, then the patch version of the wrapper,
+# which is always 0.0.N, so that a new version of either is mirrored
+TOOL_VERSION="$(curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/cmd/claude/manifest.json" | jq -er .version)"
+VERSION="$TOOL_VERSION-${WRAPPER_VERSION#0.0.}"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]]; then
   echo "Unexpected version: ${VERSION:0:100}" >&2
   exit 1
 fi
@@ -28,7 +30,7 @@ fi
 mkdir -p "$TMP_DIR/download" "$TMP_DIR/binaries" "$OUT_DIR"
 # The wrapper and Claude Code have different licences
 wget -q -O "$TMP_DIR/download/LICENSE" "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/LICENSE"
-wget -q -O "$TMP_DIR/download/LICENSE.md" "https://raw.githubusercontent.com/anthropics/claude-code/refs/tags/v$VERSION/LICENSE.md"
+wget -q -O "$TMP_DIR/download/LICENSE.md" "https://raw.githubusercontent.com/anthropics/claude-code/refs/tags/v$TOOL_VERSION/LICENSE.md"
 
 for PLATFORM in linux-amd64 linux-arm64 macos-arm64 windows-amd64 windows-arm64; do
   echo "REPACKING $PLATFORM"

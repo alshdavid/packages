@@ -6,19 +6,21 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import {
   ROOT,
+  linuxVersion,
   loadPackages,
   type Arch,
   type Format,
   type Package,
 } from "./packages.mts";
 
-const [name, version, format, arch, srcDir, workDir] = process.argv.slice(
+const [name, fullVersion, format, arch, srcDir, workDir] = process.argv.slice(
   2,
 ) as [string, string, Format, Arch, string, string];
 
 const found = loadPackages().find((entry) => entry.name === name);
 if (!found) throw new Error(`Unknown package: ${name}`);
 const pkg: Package = found;
+const { version, release } = linuxVersion(pkg, fullVersion);
 
 /// Which package provides each library. An unknown library stops the build,
 /// because the package would install but not run.
@@ -189,7 +191,7 @@ console.log(
       platform: "linux",
       version,
       version_schema: "none",
-      release: String(pkg.release),
+      release,
       epoch: pkg.epoch?.[format]?.toString(),
       section: "utils",
       maintainer: "alshdavid <alshdavid@users.noreply.github.com>",

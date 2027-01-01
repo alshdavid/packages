@@ -20,7 +20,7 @@ export function sortEntries(a: string, b: string) {
     const semverB = tryParseSemver(b);
 
     if (semverA && semverB) {
-      return semver.compare(semverA, semverB);
+      return semver.compareBuild(semverA, semverB);
     } else if (semverA) {
       return -1;
     } else if (semverB) {
@@ -33,8 +33,14 @@ export function sortEntries(a: string, b: string) {
   }
 }
 
+/// 1.12.0-4 is 1.12.0 in version 4 of its wrapper. Semver would read that as a
+/// prerelease, older than 1.12.0, so make it build metadata.
+function parseVersion(str: string): semver.SemVer | null {
+  return semver.parse(str.replace(/^(v?\d+\.\d+\.\d+)-(\d+)$/, "$1+$2"));
+}
+
 export function tryParseSemver(str: string): semver.SemVer | undefined {
-  const result = semver.parse(str);
+  const result = parseVersion(str);
   if (result) {
     return result;
   }
@@ -46,9 +52,9 @@ export function tryParseSemver(str: string): semver.SemVer | undefined {
   return undefined;
 }
 
-/// A "whole" version is a stable release: 1.2.3 or v1.2.3, no prerelease or
-/// build metadata. Anything else (1.2.3-alpha.1, 1.2.3.4, nightly) is not.
+/// A "whole" version is a stable release: 1.2.3, v1.2.3 or 1.2.3-4 for a tool in
+/// a wrapper. Anything else (1.2.3-alpha.1, 1.2.3.4, nightly) is not.
 export function isWholeVersion(str: string): boolean {
-  const parsed = semver.parse(str.replace(/^v/, ""));
+  const parsed = parseVersion(str.replace(/^v/, ""));
   return !!parsed && parsed.prerelease.length === 0;
 }

@@ -50,6 +50,8 @@ Archives are named `{tool}-{version}-{os}-{arch}.tar.gz`:
 - `os` is `linux`, `macos` or `windows`, and `arch` is `amd64` or `arm64`. macOS is arm64 only.
 - `tar.gz` is the only format, for every platform and package manager. Older releases also have `.tar.xz` and `.zip` files. Don't use `.zip`, as `vacpack` replaces symlinks with copies in it, which breaks tools such as `npm`.
 
+`pi` and `claude-code` are wrappers from `alshlabs/binutils` with the tool inside. Their version is the tool's, then the patch version of the wrapper, so a new version of either is published: `1.12.0-4` is Pi 1.12.0 in wrapper 0.0.4. The second number is also the release number of the `.deb` and `.rpm` files, so these packages have no `release` in `packages.json`.
+
 A release's notes must be empty or JSON like `{"package":"just","version":"1.60.0"}`. The website build parses them, so any other text breaks it.
 
 ### How each package manager is served
@@ -220,8 +222,8 @@ After changing the workflow, run [`actionlint`](https://github.com/rhysd/actionl
 
 ## Common changes
 
-- **Repackage the same version for Linux:** raise `release` in `packages.json`. Published `.deb` and `.rpm` files are never replaced.
+- **Repackage the same version for Linux:** raise `release` in `packages.json`. Published `.deb` and `.rpm` files are never replaced. `pi` and `claude-code` need a new wrapper release instead.
 - **Change a formula without a new version:** raise `brew.revision`, so that users get the change.
 - **A bad archive:** scripts skip versions that have a release, so fixing the script only affects new versions. Replacing a published one needs the owner's approval.
 - **Remove a package:** remove its script, workflow step, `latest` entry, `packages.json` entry and README row. Delete its files from `Formula/`, `Aliases/` and `bucket/` as well, because the generators never delete anything.
-- **Prereleases:** they are mirrored if the script selects them, but only `X.Y.Z` versions become `-latest` or packages.
+- **Prereleases:** they are mirrored if the script selects them, but only `X.Y.Z` versions, and `X.Y.Z-N` for wrapped tools, become `-latest` or packages.

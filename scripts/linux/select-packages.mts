@@ -24,7 +24,8 @@ function select(
   pkg: Package,
   releases: Array<Release>,
 ): { tag: string; assets: Array<Asset> } | undefined {
-  for (const { version, release } of releasedVersions(pkg, releases)) {
+  for (const { version: full, release } of releasedVersions(pkg, releases)) {
+    const version = full.split("-")[0];
     const builds: Record<string, Array<Asset>> = {};
     for (const asset of release.assets) {
       if (asset.state !== "uploaded") continue;

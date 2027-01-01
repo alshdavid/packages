@@ -7,12 +7,14 @@ PATH="$SCRIPT_DIR/platform:$PATH"
 # Pi in a wrapper, from alshlabs/binutils
 PACKAGE="pi"
 REPO="alshlabs/binutils"
-TAG="pi-v$(binutils-version pi)"
+WRAPPER_VERSION="$(binutils-version pi)"
+TAG="pi-v$WRAPPER_VERSION"
 
-# The wrapper has its own version, but packages use the version of the Pi inside
-# it. A new wrapper with the same Pi is therefore not mirrored
-VERSION="$(curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/cmd/pi/pi_version")"
-if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+# The version of the Pi inside the wrapper, then the patch version of the wrapper,
+# which is always 0.0.N, so that a new version of either is mirrored
+TOOL_VERSION="$(curl -fsSL --retry 3 "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/cmd/pi/pi_version")"
+VERSION="$TOOL_VERSION-${WRAPPER_VERSION#0.0.}"
+if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]]; then
   echo "Unexpected version: ${VERSION:0:100}" >&2
   exit 1
 fi
@@ -28,7 +30,7 @@ fi
 mkdir -p "$TMP_DIR/download" "$TMP_DIR/binaries" "$OUT_DIR"
 # The archives don't include the licences of the wrapper and Pi
 wget -q -O "$TMP_DIR/download/LICENSE" "https://raw.githubusercontent.com/$REPO/refs/tags/$TAG/LICENSE"
-wget -q -O "$TMP_DIR/download/LICENSE.pi" "https://raw.githubusercontent.com/earendil-works/pi/refs/tags/v$VERSION/LICENSE"
+wget -q -O "$TMP_DIR/download/LICENSE.pi" "https://raw.githubusercontent.com/earendil-works/pi/refs/tags/v$TOOL_VERSION/LICENSE"
 
 for PLATFORM in linux-amd64 linux-arm64 macos-arm64 windows-amd64 windows-arm64; do
   echo "REPACKING $PLATFORM"

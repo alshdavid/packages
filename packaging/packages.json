@@ -64,7 +64,6 @@
     "version": {
       "release": "claude-code-latest"
     },
-    "release": 1,
     "description": "Claude Code, Anthropic's AI coding agent, in a wrapper that sets defaults",
     "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/claude",
     "repo": "alshlabs/binutils",
@@ -819,7 +818,6 @@
     "version": {
       "release": "pi-latest"
     },
-    "release": 3,
     "description": "Pi, an AI coding agent for the terminal, in a wrapper that adds ACP and MCP modes",
     "homepage": "https://github.com/alshlabs/binutils/tree/main/cmd/pi",
     "repo": "alshlabs/binutils",
@@ -850,7 +848,6 @@
     },
     "test": "pi --version",
     "brew": {
-      "revision": 1,
       "commands": [
         "bin/pi"
       ],

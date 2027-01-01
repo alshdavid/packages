@@ -30,8 +30,9 @@ export type Package = {
   mirror: string;
   /// Take the version from a release's body, or the newest X.Y.Z of a series
   version: { release: string } | { series: string };
-  /// Package release number. Raise it to repackage the same version
-  release: number;
+  /// Package release number. Raise it to repackage the same version. Left out
+  /// for a tool in a wrapper, whose version ends with it, eg "1.12.0-4"
+  release?: number;
   epoch?: Partial<Record<Format, number>>;
   description: string;
   homepage: string;
@@ -144,15 +145,17 @@ export async function fetchReleases(): Promise<Array<Release>> {
   }
 }
 
-const STABLE = /^[0-9]+\.[0-9]+\.[0-9]+$/;
+const STABLE = /^[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?$/;
 
 export function isStable(version: string): boolean {
   return STABLE.test(version);
 }
 
 export function compareVersions(a: string, b: string): number {
-  const [x, y] = [a, b].map((version) => version.split(".").map(Number));
-  return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  const [x, y] = [a, b].map((version) => version.split(/[.-]/).map(Number));
+  return (
+    x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || (x[3] ?? 0) - (y[3] ?? 0)
+  );
 }
 
 /// Stable versions this repo has released for a package, newest first
@@ -189,13 +192,24 @@ export function currentVersion(
   return JSON.parse(release.body || "{}").version;
 }
 
+/// Splits a version into those of the .deb or .rpm file: version and release
+export function linuxVersion(
+  pkg: Package,
+  fullVersion: string,
+): { version: string; release: string } {
+  const [version, wrapper] = fullVersion.split("-");
+  const release = wrapper ?? pkg.release?.toString();
+  if (!release) throw new Error(`${pkg.name} ${fullVersion} has no release`);
+  return { version, release };
+}
+
 export function fileName(
   pkg: Package,
-  version: string,
-  release: number,
+  fullVersion: string,
   format: Format,
   arch: Arch,
 ): string {
+  const { version, release } = linuxVersion(pkg, fullVersion);
   if (format === "deb") return `${pkg.name}_${version}-${release}_${arch}.deb`;
   const rpmArch = arch === "amd64" ? "x86_64" : "aarch64";
   return `${pkg.name}-${version}-${release}.${rpmArch}.rpm`;
