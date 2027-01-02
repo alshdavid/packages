@@ -40,6 +40,7 @@ const latest: Array<string> = [
   "terraform",
   "vacpack",
   "vultr-cli",
+  "watchexec",
   "zenith",
 ];
 

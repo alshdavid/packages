@@ -111,6 +111,9 @@ jobs:
       - name: pkg_vultr-cli
         run: bash ./scripts/pkg_vultr-cli.bash
 
+      - name: pkg_watchexec
+        run: bash ./scripts/pkg_watchexec.bash
+
       - name: pkg_zenith
         run: bash ./scripts/pkg_zenith.bash
 
